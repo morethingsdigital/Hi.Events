@@ -85,6 +85,14 @@ class ProductPriceDomainObject extends Generated\ProductPriceDomainObjectAbstrac
         return Currency::round($this->getPrice() + $this->getTaxTotal() + $this->getFeeTotal());
     }
 
+    /**
+     * EMAH: gross price without service fees, exposed as price_including_taxes for external consumers.
+     */
+    public function getPriceIncludingTax(): float
+    {
+        return Currency::round($this->getPrice() + $this->getTaxTotal());
+    }
+
     public function isBeforeSaleStartDate(): bool
     {
         return ! is_null($this->getSaleStartDate())
