@@ -25,9 +25,15 @@ const Root = () => {
     }
 };
 
+// EMAH: the shop's start page is the public page of organizer 1, which lists all upcoming events.
+// publicOrganizerRouteLoader redirects to the organizer's current slug if this one is outdated.
+const EMAH_HOMEPAGE_PATH = "/events/1/emah-events";
+
 export const router: RouteObject[] = [
     {
         path: "",
+        // Requests with query parameters keep upstream's behaviour (login / dashboard redirect)
+        loader: ({request}) => new URL(request.url).search ? null : redirect(EMAH_HOMEPAGE_PATH),
         element: <Root />,
         errorElement: <ErrorPage />
     },
