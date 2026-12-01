@@ -39,6 +39,12 @@ return [
         'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
         'billing_webhook_secret' => env('STRIPE_BILLING_WEBHOOK_SECRET'),
 
+        // EMAH: comma-separated payment method types for online checkout; empty = automatic payment methods
+        'payment_method_types' => array_values(array_filter(array_map(
+            'trim',
+            explode(',', (string) env('STRIPE_PAYMENT_METHOD_TYPES', 'card,paypal,klarna')),
+        ))),
+
         // Canadian platform (Optional)
         'ca_secret_key' => env('STRIPE_CA_SECRET_KEY', env('STRIPE_SECRET_KEY')),
         'ca_public_key' => env('STRIPE_CA_PUBLIC_KEY', env('STRIPE_PUBLIC_KEY')),

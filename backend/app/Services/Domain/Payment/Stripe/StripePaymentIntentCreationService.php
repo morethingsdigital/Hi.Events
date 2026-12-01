@@ -71,9 +71,22 @@ class StripePaymentIntentCreationService
         return $this->createWithPaymentMethodParams(
             stripeClient: $stripeClient,
             paymentIntentDTO: $paymentIntentDTO,
-            paymentMethodParams: ['automatic_payment_methods' => ['enabled' => true]],
+            paymentMethodParams: $this->getOnlinePaymentMethodParams(),
             attachCustomer: true,
         );
+    }
+
+    /**
+     * EMAH: offer a fixed list of payment methods (default card, PayPal, Klarna) instead of whatever is
+     * enabled in the Stripe dashboard. An empty STRIPE_PAYMENT_METHOD_TYPES restores upstream's automatic mode.
+     */
+    private function getOnlinePaymentMethodParams(): array
+    {
+        $types = $this->config->get('services.stripe.payment_method_types', []);
+
+        return $types === []
+            ? ['automatic_payment_methods' => ['enabled' => true]]
+            : ['payment_method_types' => $types];
     }
 
     /**
