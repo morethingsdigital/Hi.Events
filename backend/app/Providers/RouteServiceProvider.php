@@ -158,7 +158,9 @@ class RouteServiceProvider extends ServiceProvider
         });
 
         $this->routes(function () {
+            // EMAH: Forge's nginx passes /api/* to PHP without stripping the prefix (unlike the upstream Docker nginx).
             Route::middleware('api')
+                ->prefix(config('app.api_route_prefix'))
                 ->group(base_path('routes/api.php'));
 
             Route::middleware('web')

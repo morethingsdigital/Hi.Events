@@ -427,6 +427,9 @@ use Illuminate\Routing\Router;
 /** @var Router|Router $router */
 $router = app()->get('router');
 
+// EMAH: simple reachability check for GET /api/
+$router->get('/', fn () => response()->json(['message' => 'HiEvents API']));
+
 $router->middleware('throttle:120,1,oauth-metadata')->group(
     function (Router $router): void {
         $router->get('/.well-known/oauth-protected-resource/{path?}', GetOAuthProtectedResourceMetadataAction::class)->where('path', '.*');

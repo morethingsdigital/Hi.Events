@@ -16,6 +16,7 @@ return [
     'reset_password_token_expiry_in_min' => 15,
     'frontend_url' => env('APP_FRONTEND_URL', 'http://localhost'),
     'api_url' => env('APP_URL', 'https://localhost:8443'),
+    'api_route_prefix' => env('APP_API_ROUTE_PREFIX', 'api'),
     'cdn_url' => env('APP_CDN_URL'),
     'default_timezone' => 'America/Vancouver',
     'default_currency_code' => 'USD',
