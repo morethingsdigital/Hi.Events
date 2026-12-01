@@ -246,6 +246,11 @@ Sitemap: ${frontendUrl}/sitemap.xml
                 <script src="https://cdn.usefathom.com/script.js" data-spa="auto" data-site="${encodeURIComponent(process.env.VITE_FATHOM_SITE_ID)}" defer></script>
             `);
             }
+            // EMAH: Plausible analytics (cookieless) on public pages. Set VITE_PLAUSIBLE_DOMAIN empty to disable.
+            const plausibleDomain = process.env.VITE_PLAUSIBLE_DOMAIN ?? 'tickets.emahevents.de';
+            if (plausibleDomain && !isSsoCallback && !requestPathOf(req).startsWith('/manage')) {
+                headSnippets.push(`<script defer data-domain="${encodeURIComponent(plausibleDomain)}" src="https://plausible.io/js/script.js"></script>`);
+            }
 
             const stylesheetLinks = stylesheets
                 .map((file) => `<link rel="stylesheet" crossorigin href="${base}${file}">`)
