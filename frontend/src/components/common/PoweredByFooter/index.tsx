@@ -6,6 +6,8 @@ import {iHavePurchasedALicence, isHiEvents} from "../../../utilites/helpers.ts";
 import {getConfig} from "../../../utilites/config.ts";
 import {useGetInstanceInfo} from "../../../ee/licensing/queries/useGetInstanceInfo.ts";
 
+const EMAH_IMPRINT_URL = "https://emahevents.de/impressum";
+
 const configuredHost = (): string => {
     const frontendUrl = getConfig("VITE_FRONTEND_URL");
     try {
@@ -60,8 +62,21 @@ export const PoweredByFooter = ({brandingRemoved, ...props}: PoweredByFooterProp
         setLink(poweredByLink(window.location.hostname, window.location.pathname.includes("/widget") ? "widget" : "app"));
     }, []);
 
+    // EMAH: the imprint link is legally required on every public page, so it renders even when the notice is hidden
+    const imprintLink = (
+        <a href={EMAH_IMPRINT_URL} target="_blank" rel="noopener noreferrer">
+            {t`Imprint`}
+        </a>
+    );
+
     if (brandingRemoved || iHavePurchasedALicence() || isPending || (!isError && instance?.white_label)) {
-        return <></>;
+        return (
+            <div {...props} className={classNames(classes.poweredBy, props.className)}>
+                <div className={classes.poweredByText}>
+                    {imprintLink}
+                </div>
+            </div>
+        );
     }
 
     const footerContent = isHiEvents() ? (
@@ -94,6 +109,8 @@ export const PoweredByFooter = ({brandingRemoved, ...props}: PoweredByFooterProp
         <div {...props} className={classNames(classes.poweredBy, props.className)}>
             <div className={classes.poweredByText}>
                 {footerContent}
+                {" · "}
+                {imprintLink}
             </div>
             {instance?.dev_mode && (
                 <div className={classes.devLicence}>
