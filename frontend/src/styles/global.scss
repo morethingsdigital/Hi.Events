@@ -1,6 +1,74 @@
 @use "mixins";
 
+// EMAH brand font, self-hosted
+@font-face {
+  font-family: 'Weissenhof Grotesk';
+  src: url('./../assets/fonts/WeissenhofGrotesk-Light.woff2') format('woff2'), url('./../assets/fonts/WeissenhofGrotesk-Light.woff') format('woff');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Weissenhof Grotesk';
+  src: url('./../assets/fonts/WeissenhofGrotesk-LightItalic.woff2') format('woff2'), url('./../assets/fonts/WeissenhofGrotesk-LightItalic.woff') format('woff');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Weissenhof Grotesk';
+  src: url('./../assets/fonts/WeissenhofGrotesk-Regular.woff2') format('woff2'), url('./../assets/fonts/WeissenhofGrotesk-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Weissenhof Grotesk';
+  src: url('./../assets/fonts/WeissenhofGrotesk-Italic.woff2') format('woff2'), url('./../assets/fonts/WeissenhofGrotesk-Italic.woff') format('woff');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Weissenhof Grotesk';
+  src: url('./../assets/fonts/WeissenhofGrotesk-Medium.woff2') format('woff2'), url('./../assets/fonts/WeissenhofGrotesk-Medium.woff') format('woff');
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Weissenhof Grotesk';
+  src: url('./../assets/fonts/WeissenhofGrotesk-MediumItalic.woff2') format('woff2'), url('./../assets/fonts/WeissenhofGrotesk-MediumItalic.woff') format('woff');
+  font-weight: 500 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Weissenhof Grotesk';
+  src: url('./../assets/fonts/WeissenhofGrotesk-Bold.woff2') format('woff2'), url('./../assets/fonts/WeissenhofGrotesk-Bold.woff') format('woff');
+  font-weight: 700 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Weissenhof Grotesk';
+  src: url('./../assets/fonts/WeissenhofGrotesk-BoldItalic.woff2') format('woff2'), url('./../assets/fonts/WeissenhofGrotesk-BoldItalic.woff') format('woff');
+  font-weight: 700 800;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
+  // EMAH: 16px inputs stop iOS Safari from zooming in on focus
+  --input-fz: 16px;
+
   --hi-text: var(--mantine-color-primary-9);
   --hi-primary: var(--mantine-color-primary-9);
   --hi-secondary:  var(--mantine-color-secondary-1);
@@ -54,7 +122,7 @@ html {
 }
 
 body {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Weissenhof Grotesk', 'Outfit', sans-serif;
   color: var(--hi-text);
   background-color: var(--checkout-background, var(--hi-color-gray)) !important;
   height: auto;

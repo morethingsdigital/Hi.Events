@@ -17,6 +17,8 @@ const displayStack = `Impact, 'Helvetica Neue', sans-serif`;
  * update both when adding or removing fonts.
  */
 export const HOMEPAGE_FONTS: HomepageFontDefinition[] = [
+    // EMAH brand font: self-hosted via @font-face in global.scss, so it is never fetched from Bunny Fonts
+    {value: 'Weissenhof Grotesk', label: 'Weissenhof Grotesk (EMAH)', category: 'sans', bunnyFamily: 'outfit', weights: '400,500,600,700,800', stack: `Outfit, ${sansStack}`},
     {value: 'Outfit', label: 'Outfit', category: 'sans', bunnyFamily: 'outfit', weights: '400,500,600,700,800', stack: sansStack},
     {value: 'Inter', label: 'Inter', category: 'sans', bunnyFamily: 'inter', weights: '400,500,600,700,800', stack: sansStack},
     {value: 'Roboto', label: 'Roboto', category: 'sans', bunnyFamily: 'roboto', weights: '400,500,700', stack: sansStack},
@@ -38,7 +40,7 @@ export const HOMEPAGE_FONTS: HomepageFontDefinition[] = [
     {value: 'Lora', label: 'Lora', category: 'serif', bunnyFamily: 'lora', weights: '400,500,600,700', stack: serifStack},
 ];
 
-export const DEFAULT_HOMEPAGE_FONT = 'Outfit';
+export const DEFAULT_HOMEPAGE_FONT = 'Weissenhof Grotesk';
 
 const FONT_LOOKUP: Record<string, HomepageFontDefinition> = HOMEPAGE_FONTS.reduce(
     (acc, font) => ({...acc, [font.value]: font}),

@@ -64,7 +64,7 @@ export const App: FC<
                 theme={{
                     colors: props.themeColors,
                     primaryColor: "primary",
-                    fontFamily: "Outfit, sans-serif",
+                    fontFamily: "'Weissenhof Grotesk', Outfit, sans-serif",
                     primaryShade: 8,
                     defaultRadius: "sm",
                 }}
@@ -78,7 +78,8 @@ export const App: FC<
                                 <ThirdPartyScripts/>
                                 <ModalsProvider>
                                     <Helmet>
-                                        <title>{getConfig("VITE_APP_NAME", "Hi.Events")}</title>
+                                        {/* eslint-disable-next-line lingui/no-unlocalized-strings */}
+                                        <title>Ticketshop | EMAH Events</title>
                                         <link rel="icon"
                                               type="image/svg+xml"
                                               href={getConfig("VITE_APP_FAVICON", "/favicon.svg")}

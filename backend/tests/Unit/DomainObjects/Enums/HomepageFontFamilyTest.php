@@ -11,6 +11,7 @@ class HomepageFontFamilyTest extends TestCase
     {
         $values = HomepageFontFamily::valuesArray();
 
+        $this->assertContains('Weissenhof Grotesk', $values);
         $this->assertContains('Outfit', $values);
         $this->assertContains('Inter', $values);
         $this->assertContains('Plus Jakarta Sans', $values);

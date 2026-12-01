@@ -10,6 +10,7 @@ enum HomepageFontFamily: string
 {
     use BaseEnum;
 
+    case WeissenhofGrotesk = 'Weissenhof Grotesk'; // EMAH brand font, self-hosted in the frontend
     case Outfit = 'Outfit';
     case Inter = 'Inter';
     case Roboto = 'Roboto';
