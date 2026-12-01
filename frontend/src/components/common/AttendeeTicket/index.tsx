@@ -4,7 +4,7 @@ import {formatCurrency} from "../../../utilites/currency.ts";
 import {t} from "@lingui/macro";
 import {prettyDate} from "../../../utilites/dates.ts";
 import QRCode from "react-qr-code";
-import {IconCopy, IconPrinter, IconLock, IconX} from "@tabler/icons-react";
+import {IconCopy, IconDownload, IconPrinter, IconLock, IconX} from "@tabler/icons-react";
 import {Attendee, Event, EventOccurrence, LocationType, Product} from "../../../types.ts";
 import classes from './AttendeeTicket.module.scss';
 import {imageUrl} from "../../../utilites/urlHelper.ts";
@@ -15,6 +15,42 @@ import {EventDateRange} from "../EventDateRange";
 import {ReactNode} from "react";
 
 const DEFAULT_ACCENT_COLOR = '#6B46C1';
+
+/**
+ * EMAH: save the ticket's QR code as a PNG with a white border, e.g. for showing it from the photo gallery.
+ */
+const downloadQrCode = (svgElementId: string, fileName: string) => {
+    const svg = document.getElementById(svgElementId);
+    if (!svg) {
+        return;
+    }
+
+    const padding = 40;
+    const image = new Image();
+    image.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = image.width + padding * 2;
+        canvas.height = image.height + padding * 2;
+
+        const context = canvas.getContext("2d");
+        if (!context) {
+            return;
+        }
+        context.fillStyle = "#ffffff";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(image, padding, padding);
+
+        const link = document.createElement("a");
+        link.download = fileName;
+        link.href = canvas.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+    };
+
+    const svgData = new XMLSerializer().serializeToString(svg);
+    image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgData);
+};
 
 interface TicketFieldProps {
     label: string;
@@ -153,6 +189,7 @@ export const AttendeeTicket = ({
                                     </div>
                                 ) : (
                                     <QRCode
+                                        id={`qrcode-${attendee.public_id}`}
                                         value={String(attendee.public_id)}
                                         size={200}
                                         level="M"
@@ -180,6 +217,17 @@ export const AttendeeTicket = ({
                     >
                         {t`Print to PDF`}
                     </Button>
+
+                    {!isVoid && (
+                        <Button
+                            variant="default"
+                            size="sm"
+                            onClick={() => downloadQrCode(`qrcode-${attendee.public_id}`, `ticket-${attendee.public_id}.png`)}
+                            leftSection={<IconDownload size={16}/>}
+                        >
+                            {t`Download QR code`}
+                        </Button>
+                    )}
 
                     <CopyButton value={`${window?.location.origin}/product/${event.id}/${attendee.short_id}`}>
                         {({copied, copy}) => (

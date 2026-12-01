@@ -34,6 +34,7 @@ import {Card} from "../../../common/Card";
 import {LoadingMask} from "../../../common/LoadingMask";
 import {HomepageInfoMessage} from "../../../common/HomepageInfoMessage";
 import {PoweredByFooter} from "../../../common/PoweredByFooter";
+import {EmahPromotions} from "../../../common/EmahPromotions";
 import {EventDateRange} from "../../../common/EventDateRange";
 import {OnlineEventDetails} from "../../../common/OnlineEventDetails";
 import {AddToCalendarCTA} from "../../../common/AddToCalendarCTA";
@@ -741,6 +742,8 @@ export const OrderSummaryAndProducts = () => {
                         </Card>
                     </>
                 )}
+
+                <EmahPromotions/>
 
                 <PoweredByFooter brandingRemoved={event.organizer?.branding_removed}/>
             </CheckoutContent>

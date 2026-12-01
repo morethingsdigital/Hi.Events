@@ -7,6 +7,7 @@ import {Container} from "@mantine/core";
 import {t} from "@lingui/macro";
 import {PoweredByFooter} from "../../../common/PoweredByFooter";
 import {OnlineEventDetails} from "../../../common/OnlineEventDetails";
+import {EmahPromotions} from "../../../common/EmahPromotions";
 import {HomepageInfoMessage} from "../../../common/HomepageInfoMessage";
 import classes from './AttendeeProductAndInformation.module.scss';
 
@@ -62,6 +63,8 @@ export const AttendeeProductAndInformation = () => {
             />
 
             <OnlineEventDetails event={event} occurrence={attendee?.event_occurrence ?? null}/>
+
+            <EmahPromotions/>
 
             <PoweredByFooter brandingRemoved={event.organizer?.branding_removed}/>
         </Container>

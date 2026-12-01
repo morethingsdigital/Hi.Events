@@ -15,5 +15,6 @@ export const getAttendeeProductPrice = (attendee: Attendee, product: Product): n
     const productPrice = product.prices
         ?.find(price => price.id === attendee.product_price_id);
 
-    return productPrice?.price ?? 0;
+    // EMAH: show the gross price on the ticket instead of the net price
+    return productPrice?.price_including_taxes_and_fees ?? productPrice?.price ?? 0;
 }
