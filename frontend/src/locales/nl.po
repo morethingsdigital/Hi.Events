@@ -36,7 +36,7 @@ msgstr "(leeg)"
 msgid "(none)"
 msgstr "(geen)"
 
-#: src/components/common/ReportTable/index.tsx:336
+#: src/components/common/ReportTable/index.tsx:332
 msgid "{0}"
 msgstr "{0}"
 
@@ -277,7 +277,7 @@ msgstr "{0} tickets"
 msgid "{0} to {1}"
 msgstr "{0} tot {1}"
 
-#: src/components/routes/oauth/Connect/index.tsx:87
+#: src/components/routes/oauth/Connect/index.tsx:89
 msgid "{0} wants to use your Hi.Events account {1}. It will act as you, with the access you choose below."
 msgstr "{0} wil je Hi.Events-account {1} gebruiken. De app handelt namens jou, met de toegang die je hieronder kiest."
 
@@ -662,6 +662,10 @@ msgstr "{totalCount} tickettypen"
 msgid "{unscheduled} without a time"
 msgstr "{unscheduled} zonder tijd"
 
+#: src/components/common/EmahPromotions/index.tsx:24
+msgid "@emahevents on Instagram"
+msgstr ""
+
 #: src/components/common/Currency/index.tsx:59
 msgid "+ {formattedAmount} fees"
 msgstr "+ {formattedAmount} kosten"
@@ -913,7 +917,7 @@ msgstr "Een knoplabel is vereist wanneer een URL is ingesteld"
 msgid "A button that opens tickets in a pop-up."
 msgstr "Een knop die tickets in een pop-up opent."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:253
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:254
 msgid "A cancellation notice has been sent to"
 msgstr "Een annuleringsmelding is verzonden naar"
 
@@ -1066,7 +1070,7 @@ msgstr "Accepteer creditcardbetalingen met Stripe"
 #: src/components/common/TeamAccessFields/index.tsx:207
 #: src/components/common/TeamAccessPanel/index.tsx:137
 #: src/components/forms/ProductForm/index.tsx:605
-#: src/components/routes/oauth/Connect/index.tsx:115
+#: src/components/routes/oauth/Connect/index.tsx:117
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:237
 #: src/components/routes/settings/Team/index.tsx:218
 #: src/components/routes/settings/Team/MemberRow.tsx:141
@@ -1673,7 +1677,7 @@ msgstr "Automatisch toegevoegd aan nieuwe producten"
 msgid "Additional Fees"
 msgstr "Extra kosten"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:447
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:448
 msgid "Additional Information"
 msgstr "Aanvullende informatie"
 
@@ -1884,7 +1888,7 @@ msgstr "Alle categorieën"
 msgid "All changes saved"
 msgstr "Alle wijzigingen opgeslagen"
 
-#: src/components/common/OrganizerReportTable/index.tsx:302
+#: src/components/common/OrganizerReportTable/index.tsx:296
 msgid "All Currencies"
 msgstr "Alle valuta's"
 
@@ -1950,7 +1954,7 @@ msgstr "Alle overeenkomende datums"
 msgid "All occurrences"
 msgstr "Alle datums"
 
-#: src/components/common/ReportTable/index.tsx:287
+#: src/components/common/ReportTable/index.tsx:281
 msgid "All Occurrences"
 msgstr "Alle datums"
 
@@ -2162,7 +2166,7 @@ msgstr "Ontvangen bedrag"
 msgid "An account with this email already exists. Sign in instead."
 msgstr "Er bestaat al een account met dit e-mailadres. Log in plaats daarvan in."
 
-#: src/components/routes/oauth/Connect/index.tsx:16
+#: src/components/routes/oauth/Connect/index.tsx:18
 msgid "an app on this computer"
 msgstr "een app op deze computer"
 
@@ -2626,11 +2630,11 @@ msgstr "Weet je zeker dat je dit organisatorprofiel wilt publiceren? Eenmaal gep
 msgid "Are you sure you want to remove this entry from the waitlist?"
 msgstr "Weet u zeker dat u dit item van de wachtlijst wilt verwijderen?"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:593
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:594
 msgid "Are you sure you want to resend the order confirmation to {0}?"
 msgstr "Weet u zeker dat u de orderbevestiging opnieuw wilt verzenden naar {0}?"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:568
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:569
 msgid "Are you sure you want to resend the ticket to {0}?"
 msgstr "Weet u zeker dat u het ticket opnieuw wilt verzenden naar {0}?"
 
@@ -2813,7 +2817,7 @@ msgstr "Aanwezigheid en incheckpercentages voor alle evenementen"
 msgid "attendee"
 msgstr "deelnemer"
 
-#: src/components/common/AttendeeTicket/index.tsx:101
+#: src/components/common/AttendeeTicket/index.tsx:137
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:98
 #: src/components/routes/product-widget/CollectInformation/index.tsx:711
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:365
@@ -2881,7 +2885,7 @@ msgstr "Bezoekerskaartje"
 msgid "Attendee Updated"
 msgstr "Deelnemer bijgewerkt"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:516
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:517
 msgid "Attendee updated successfully"
 msgstr "Deelnemer succesvol bijgewerkt"
 
@@ -2992,7 +2996,7 @@ msgstr "beschikbaar"
 msgid "Available"
 msgstr "Beschikbaar"
 
-#: src/components/common/AttendeeTicket/index.tsx:152
+#: src/components/common/AttendeeTicket/index.tsx:188
 msgid "Available once payment completes"
 msgstr "Beschikbaar zodra de betaling is voltooid"
 
@@ -3018,7 +3022,7 @@ msgid "Awaiting offline payment"
 msgstr "In afwachting van offline betaling"
 
 #: src/components/routes/event/orders.tsx:33
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:72
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:73
 msgid "Awaiting Offline Payment"
 msgstr "In afwachting van offline betaling"
 
@@ -3041,7 +3045,7 @@ msgstr "Wacht op betaling"
 #: src/components/common/OrdersTable/index.tsx:366
 #: src/components/common/OrderStatusBadge/index.tsx:10
 #: src/components/routes/event/attendees.tsx:32
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:69
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:70
 msgid "Awaiting Payment"
 msgstr "In afwachting van betaling"
 
@@ -3249,7 +3253,7 @@ msgid "Billing"
 msgstr "Vermelding"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:599
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:336
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:337
 msgid "Billing Address"
 msgstr "Factuuradres"
 
@@ -3307,7 +3311,7 @@ msgstr "Boekingslimiet voor deze datum"
 msgid "Booking or service fee"
 msgstr "Boekings- of servicekosten"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:248
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:249
 msgid "Bookmark this page to manage your order anytime."
 msgstr "Voeg deze pagina toe aan je bladwijzers om je bestelling op elk moment te beheren."
 
@@ -3661,7 +3665,7 @@ msgstr "Kun je je authenticator-app of herstelcodes niet gebruiken?"
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:67
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1173
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:64
-#: src/components/routes/oauth/Connect/index.tsx:164
+#: src/components/routes/oauth/Connect/index.tsx:166
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:69
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:85
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:85
@@ -3749,7 +3753,7 @@ msgstr "Annuleren zal alle deelnemers geassocieerd met deze bestelling annuleren
 
 #: src/components/common/AttendeeStatusBadge/index.tsx:28
 #: src/components/common/AttendeeTable/index.tsx:286
-#: src/components/common/AttendeeTicket/index.tsx:92
+#: src/components/common/AttendeeTicket/index.tsx:128
 #: src/components/common/OrdersTable/index.tsx:378
 #: src/components/common/OrderStatusBadge/index.tsx:9
 #: src/components/common/WaitlistTable/index.tsx:29
@@ -3767,7 +3771,7 @@ msgstr "Annuleren zal alle deelnemers geassocieerd met deze bestelling annuleren
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:21
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:120
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:433
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:114
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:115
 msgid "Cancelled"
 msgstr "Geannuleerd"
 
@@ -4074,7 +4078,7 @@ msgstr "Bekijk dit evenement: {0}"
 msgid "Check out this event!"
 msgstr "Bekijk dit evenement!"
 
-#: src/components/common/ReportTable/index.tsx:251
+#: src/components/common/ReportTable/index.tsx:245
 #: src/components/routes/settings/TaxesAndFees/index.tsx:85
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:84
 msgid "Check your connection and try again."
@@ -4940,7 +4944,7 @@ msgstr "Bevestigingscode"
 msgid "Confirmation email sent! Please check your inbox."
 msgstr "Bevestigingsmail verzonden! Controleer je inbox."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:243
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:244
 msgid "Confirmation sent to"
 msgstr "Bevestiging verzonden naar"
 
@@ -4956,8 +4960,8 @@ msgstr "Gefeliciteerd! Je evenement is nu zichtbaar voor het publiek."
 msgid "Connect"
 msgstr "Koppelen"
 
-#: src/components/routes/oauth/Connect/index.tsx:86
-#: src/components/routes/oauth/Connect/index.tsx:151
+#: src/components/routes/oauth/Connect/index.tsx:88
+#: src/components/routes/oauth/Connect/index.tsx:153
 #: src/components/routes/settings/Security/SignInMethods.tsx:246
 msgid "Connect {0}"
 msgstr "{0} koppelen"
@@ -5182,7 +5186,7 @@ msgstr "Conversie"
 msgid "Cookie settings"
 msgstr "Cookie-instellingen"
 
-#: src/components/common/AttendeeTicket/index.tsx:192
+#: src/components/common/AttendeeTicket/index.tsx:240
 #: src/components/common/CopyButton/index.tsx:14
 #: src/components/common/OfflinePaymentDetails/index.tsx:31
 #: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:84
@@ -5309,7 +5313,7 @@ msgstr "Sleutel kopiëren"
 msgid "Copy link"
 msgstr "Link kopiëren"
 
-#: src/components/common/AttendeeTicket/index.tsx:192
+#: src/components/common/AttendeeTicket/index.tsx:240
 #: src/components/modals/ShareModal/index.tsx:171
 msgid "Copy Link"
 msgstr "Link kopiëren"
@@ -5481,8 +5485,8 @@ msgstr "Kan {fileName} niet uploaden"
 msgid "Couldn't load the API reference."
 msgstr "De API-referentie kon niet worden geladen."
 
-#: src/components/common/OrganizerReportTable/index.tsx:271
-#: src/components/common/ReportTable/index.tsx:249
+#: src/components/common/OrganizerReportTable/index.tsx:265
+#: src/components/common/ReportTable/index.tsx:243
 msgid "Couldn't load this report"
 msgstr "Dit rapport kon niet worden geladen"
 
@@ -5638,7 +5642,7 @@ msgstr "Maak een aankondiging om een bericht aan je gebruikers te tonen."
 msgid "Create and change events, orders, attendees and more."
 msgstr "Evenementen, bestellingen, deelnemers en meer maken en wijzigen."
 
-#: src/components/routes/oauth/Connect/index.tsx:122
+#: src/components/routes/oauth/Connect/index.tsx:124
 msgid "Create and change events, tickets, questions and settings."
 msgstr "Evenementen, tickets, vragen en instellingen maken en wijzigen."
 
@@ -5873,7 +5877,7 @@ msgstr "CTA"
 msgid "CTA label is required"
 msgstr "CTA label is verplicht"
 
-#: src/components/common/OrganizerReportTable/index.tsx:317
+#: src/components/common/OrganizerReportTable/index.tsx:311
 #: src/components/forms/OrganizerForm/index.tsx:51
 #: src/components/modals/CreateEventModal/index.tsx:437
 #: src/components/modals/CreateEventModal/index.tsx:438
@@ -5946,8 +5950,8 @@ msgstr "Aangepaste bestel- en ticketmails voor dit evenement"
 msgid "Custom questions"
 msgstr "Eigen vragen"
 
-#: src/components/common/OrganizerReportTable/index.tsx:61
-#: src/components/common/ReportTable/index.tsx:56
+#: src/components/common/OrganizerReportTable/index.tsx:62
+#: src/components/common/ReportTable/index.tsx:57
 #: src/components/routes/admin/Attribution/index.tsx:82
 msgid "Custom Range"
 msgstr "Aangepast bereik"
@@ -6103,7 +6107,7 @@ msgctxt "Lineup spreadsheet column"
 msgid "Date"
 msgstr "Datum"
 
-#: src/components/common/AttendeeTicket/index.tsx:110
+#: src/components/common/AttendeeTicket/index.tsx:146
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:443
 msgid "Date & Time"
 msgstr "Datum en tijd"
@@ -6582,7 +6586,7 @@ msgstr "Ontwikkeling"
 msgid "Development licence"
 msgstr "Ontwikkellicentie"
 
-#: src/components/common/PoweredByFooter/index.tsx:100
+#: src/components/common/PoweredByFooter/index.tsx:117
 msgid "Development licence, not for production use"
 msgstr "Ontwikkellicentie, niet voor productiegebruik"
 
@@ -6822,6 +6826,10 @@ msgstr "Factuur downloaden"
 #: src/components/layouts/Checkout/index.tsx:450
 msgid "Download Invoice"
 msgstr "Factuur downloaden"
+
+#: src/components/common/AttendeeTicket/index.tsx:228
+msgid "Download QR code"
+msgstr ""
 
 #: src/components/modals/ShareModal/index.tsx:228
 msgid "Download QR Code"
@@ -7089,7 +7097,7 @@ msgstr "Vroege vogel"
 #: src/components/routes/admin/Announcements/index.tsx:211
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:57
 #: src/components/routes/event/Questions/QuestionRow.tsx:165
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:282
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:283
 #: src/components/routes/settings/TaxesAndFees/index.tsx:68
 #: src/components/routes/settings/Team/MemberRow.tsx:177
 #: src/ee/box-office/components/layouts/BoxOffice/CartPanel.tsx:147
@@ -7130,7 +7138,7 @@ msgstr "Aankondiging bewerken"
 msgid "Edit Answer"
 msgstr "Antwoord bewerken"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:145
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:146
 msgid "Edit Attendee"
 msgstr "Deelnemer bewerken"
 
@@ -7326,7 +7334,7 @@ msgstr "In Aanmerking Komende Incheck Lijsten"
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:99
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:70
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:70
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:299
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:300
 #: src/components/routes/settings/Profile/index.tsx:215
 #: src/ee/box-office/components/layouts/BoxOffice/BuyerSheet.tsx:89
 #: src/ee/sso/components/SingleSignOn/TestSignIn.tsx:127
@@ -7909,7 +7917,7 @@ msgstr "Evenementdashboard"
 #: src/components/routes/event/TicketDesigner/index.tsx:165
 #: src/components/routes/my-tickets/index.tsx:79
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:29
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:366
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:367
 msgid "Event Date"
 msgstr "Evenementdatum"
 
@@ -7936,7 +7944,7 @@ msgstr "Evenement succesvol verwijderd"
 
 #: src/components/routes/event/Settings/index.tsx:52
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:72
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:702
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:703
 msgid "Event Details"
 msgstr "Evenement Details"
 
@@ -8276,7 +8284,7 @@ msgstr "Exporteer"
 msgid "Export answers"
 msgstr "Antwoorden exporteren"
 
-#: src/components/common/OrganizerReportTable/index.tsx:358
+#: src/components/common/OrganizerReportTable/index.tsx:352
 msgid "Export CSV"
 msgstr "CSV exporteren"
 
@@ -8292,7 +8300,7 @@ msgstr "Aankopen exporteren"
 msgid "Export started. Preparing file..."
 msgstr "Export gestart. Bestand wordt voorbereid..."
 
-#: src/components/common/OrganizerReportTable/index.tsx:204
+#: src/components/common/OrganizerReportTable/index.tsx:198
 msgid "Export successful"
 msgstr "Export succesvol"
 
@@ -8492,7 +8500,7 @@ msgstr "Geen orders kunnen exporteren"
 msgid "Failed to export purchases. Please try again."
 msgstr "Aankopen exporteren mislukt. Probeer het opnieuw."
 
-#: src/components/common/OrganizerReportTable/index.tsx:206
+#: src/components/common/OrganizerReportTable/index.tsx:200
 msgid "Failed to export report. Please try again."
 msgstr "Export van rapport mislukt. Probeer het opnieuw."
 
@@ -8543,11 +8551,11 @@ msgstr "Datum heropenen mislukt"
 msgid "Failed to reorder questions"
 msgstr "Vragen herschikken mislukt"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:609
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:610
 msgid "Failed to resend order confirmation"
 msgstr "Orderbevestiging opnieuw verzenden mislukt"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:585
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:586
 msgid "Failed to resend ticket"
 msgstr "Ticket opnieuw verzenden mislukt"
 
@@ -8632,7 +8640,7 @@ msgstr "Bijwerken affiliate mislukt"
 msgid "Failed to update answer."
 msgstr "Antwoord niet bijgewerkt."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:525
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:526
 msgid "Failed to update attendee"
 msgstr "Deelnemer bijwerken mislukt"
 
@@ -8656,7 +8664,7 @@ msgstr "Feature flag bijwerken mislukt"
 msgid "Failed to update messaging tier"
 msgstr "Bijwerken van berichtenniveau mislukt"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:560
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:561
 msgid "Failed to update order"
 msgstr "Bestelling bijwerken mislukt"
 
@@ -9010,6 +9018,10 @@ msgstr "Zwevende knop"
 msgid "Flyer"
 msgstr "Flyer"
 
+#: src/components/common/EmahPromotions/index.tsx:14
+msgid "Follow us on Instagram so you don't miss any news!"
+msgstr ""
+
 #: src/components/common/ThemeFontControl/index.tsx:64
 msgid "Font Family"
 msgstr "Lettertype"
@@ -9062,7 +9074,7 @@ msgstr "Vierde"
 msgid "Foyer"
 msgstr "Foyer"
 
-#: src/components/common/AttendeeTicket/index.tsx:138
+#: src/components/common/AttendeeTicket/index.tsx:174
 #: src/components/common/Currency/index.tsx:88
 #: src/components/common/Currency/index.tsx:128
 #: src/components/common/OrderSummary/index.tsx:58
@@ -9326,7 +9338,7 @@ msgstr "Terug"
 msgid "Go back to profile"
 msgstr "Ga terug naar profiel"
 
-#: src/components/routes/oauth/Connect/index.tsx:25
+#: src/components/routes/oauth/Connect/index.tsx:27
 msgid "Go back to the app you were connecting and start again."
 msgstr "Ga terug naar de app die je aan het koppelen was en begin opnieuw."
 
@@ -9435,7 +9447,7 @@ msgstr "Gast"
 msgid "Guest Management"
 msgstr "Gastenbeheer"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:713
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:714
 msgid "Guests"
 msgstr "Gasten"
 
@@ -9551,7 +9563,7 @@ msgstr "Hi.Events Cloud"
 msgid "Hi.Events Fee"
 msgstr "Hi.Events kosten"
 
-#: src/components/routes/oauth/Connect/index.tsx:108
+#: src/components/routes/oauth/Connect/index.tsx:110
 msgid "Hi.Events hasn't verified this app. Only continue if you started connecting it yourself and you trust it."
 msgstr "Hi.Events heeft deze app niet geverifieerd. Ga alleen verder als je de koppeling zelf bent gestart en de app vertrouwt."
 
@@ -9847,7 +9859,7 @@ msgstr "Hoeveel?"
 msgid "How paying later works"
 msgstr "Zo werkt later betalen"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:459
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:460
 msgid "How to pay"
 msgstr "Zo betaal je"
 
@@ -10013,6 +10025,10 @@ msgstr "Belangrijke mededeling"
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:79
 msgid "Important: Changing your email address will update the link to access this order. You will be redirected to the new order link after saving."
 msgstr "Belangrijk: Het wijzigen van uw e-mailadres zal de link naar deze bestelling bijwerken. U wordt na het opslaan doorgestuurd naar de nieuwe bestellink."
+
+#: src/components/common/PoweredByFooter/index.tsx:68
+msgid "Imprint"
+msgstr ""
 
 #: src/ee/seating/components/routes/event/Reports/SeatingSalesReport/index.tsx:55
 #: src/ee/seating/components/routes/event/SeatingSales/index.tsx:151
@@ -10534,55 +10550,55 @@ msgstr "Taal en formaat"
 msgid "Last"
 msgstr "Laatste"
 
-#: src/components/common/OrganizerReportTable/index.tsx:60
-#: src/components/common/ReportTable/index.tsx:55
+#: src/components/common/OrganizerReportTable/index.tsx:61
+#: src/components/common/ReportTable/index.tsx:56
 msgid "Last 12 months"
 msgstr "Laatste 12 maanden"
 
-#: src/components/common/OrganizerReportTable/index.tsx:55
-#: src/components/common/ReportTable/index.tsx:50
+#: src/components/common/OrganizerReportTable/index.tsx:56
+#: src/components/common/ReportTable/index.tsx:51
 msgid "Last 14 days"
 msgstr "Laatste 14 dagen"
 
-#: src/components/common/OrganizerReportTable/index.tsx:52
-#: src/components/common/ReportTable/index.tsx:47
+#: src/components/common/OrganizerReportTable/index.tsx:53
+#: src/components/common/ReportTable/index.tsx:48
 #: src/components/routes/admin/Attribution/index.tsx:77
 #: src/components/routes/admin/Dashboard/index.tsx:31
 #: src/components/routes/admin/EmailDelivery/index.tsx:14
 msgid "Last 24 hours"
 msgstr "Laatste 24 uur"
 
-#: src/components/common/OrganizerReportTable/index.tsx:56
+#: src/components/common/OrganizerReportTable/index.tsx:57
 #: src/components/common/PeriodSelector/index.tsx:34
-#: src/components/common/ReportTable/index.tsx:51
+#: src/components/common/ReportTable/index.tsx:52
 #: src/components/routes/admin/Attribution/index.tsx:79
 #: src/components/routes/admin/Dashboard/index.tsx:33
 #: src/components/routes/admin/EmailDelivery/index.tsx:16
 msgid "Last 30 days"
 msgstr "Laatste 30 dagen"
 
-#: src/components/common/OrganizerReportTable/index.tsx:53
-#: src/components/common/ReportTable/index.tsx:48
+#: src/components/common/OrganizerReportTable/index.tsx:54
+#: src/components/common/ReportTable/index.tsx:49
 msgid "Last 48 hours"
 msgstr "Laatste 48 uur"
 
-#: src/components/common/OrganizerReportTable/index.tsx:58
-#: src/components/common/ReportTable/index.tsx:53
+#: src/components/common/OrganizerReportTable/index.tsx:59
+#: src/components/common/ReportTable/index.tsx:54
 msgid "Last 6 months"
 msgstr "Laatste 6 maanden"
 
-#: src/components/common/OrganizerReportTable/index.tsx:54
+#: src/components/common/OrganizerReportTable/index.tsx:55
 #: src/components/common/PeriodSelector/index.tsx:32
-#: src/components/common/ReportTable/index.tsx:49
+#: src/components/common/ReportTable/index.tsx:50
 #: src/components/routes/admin/Attribution/index.tsx:78
 #: src/components/routes/admin/Dashboard/index.tsx:32
 #: src/components/routes/admin/EmailDelivery/index.tsx:15
 msgid "Last 7 days"
 msgstr "Laatste 7 dagen"
 
-#: src/components/common/OrganizerReportTable/index.tsx:57
+#: src/components/common/OrganizerReportTable/index.tsx:58
 #: src/components/common/PeriodSelector/index.tsx:36
-#: src/components/common/ReportTable/index.tsx:52
+#: src/components/common/ReportTable/index.tsx:53
 #: src/components/routes/admin/Attribution/index.tsx:80
 msgid "Last 90 days"
 msgstr "Laatste 90 dagen"
@@ -10665,6 +10681,10 @@ msgstr "Nieuwste check-ins"
 #: src/components/routes/event/HomepageDesigner/index.tsx:150
 msgid "Layout"
 msgstr "Indeling"
+
+#: src/components/common/EmahPromotions/index.tsx:39
+msgid "Learn more"
+msgstr ""
 
 #: src/hooks/useUnsavedChangesGuard.ts:24
 msgid "Leave"
@@ -11000,8 +11020,8 @@ msgstr "Webhook-logs laden..."
 msgid "Loading Webhooks"
 msgstr "Webhooks laden"
 
-#: src/components/common/OrganizerReportTable/index.tsx:265
-#: src/components/common/ReportTable/index.tsx:219
+#: src/components/common/OrganizerReportTable/index.tsx:259
+#: src/components/common/ReportTable/index.tsx:213
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:89
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:94
 msgid "Loading..."
@@ -11015,8 +11035,8 @@ msgstr "Laden…"
 msgid "Loads content from {service}"
 msgstr "Laadt inhoud van {service}"
 
-#: src/components/common/AttendeeTicket/index.tsx:120
-#: src/components/common/AttendeeTicket/index.tsx:127
+#: src/components/common/AttendeeTicket/index.tsx:156
+#: src/components/common/AttendeeTicket/index.tsx:163
 #: src/components/common/LocationPicker/index.tsx:173
 #: src/components/common/LocationPicker/index.tsx:221
 #: src/components/common/LocationPicker/index.tsx:294
@@ -11026,7 +11046,7 @@ msgstr "Laadt inhoud van {service}"
 #: src/components/routes/event/Settings/index.tsx:64
 #: src/components/routes/event/Settings/Sections/LocationSettings/index.tsx:150
 #: src/components/routes/my-tickets/index.tsx:90
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:379
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:380
 #: src/components/widget/WidgetSections/index.tsx:109
 #: src/utilites/homepageSections.ts:27
 msgid "Location"
@@ -11695,7 +11715,7 @@ msgstr "Mijn Tickets"
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:71
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:81
 #: src/components/routes/organizer/People/index.tsx:119
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:277
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:278
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:226
 #: src/components/routes/settings/Profile/index.tsx:195
 #: src/ee/box-office/components/forms/BoxOfficeForm/index.tsx:91
@@ -12081,15 +12101,15 @@ msgstr "Geen gekoppelde apps"
 msgid "No connections available"
 msgstr "Geen koppelingen beschikbaar"
 
-#: src/components/common/ReportTable/index.tsx:227
+#: src/components/common/ReportTable/index.tsx:221
 msgid "No data available"
 msgstr "Geen gegevens beschikbaar"
 
-#: src/components/common/OrganizerReportTable/index.tsx:283
+#: src/components/common/OrganizerReportTable/index.tsx:277
 msgid "No data found for the selected filters. Try adjusting the date range or currency."
 msgstr "Geen gegevens gevonden voor de geselecteerde filters. Probeer het datumbereik of de valuta aan te passen."
 
-#: src/components/common/ReportTable/index.tsx:223
+#: src/components/common/ReportTable/index.tsx:217
 msgid "No data to show. Please select a date range"
 msgstr "Geen gegevens om weer te geven. Selecteer een datumbereik"
 
@@ -12339,7 +12359,7 @@ msgid "No payment methods are currently available. Please contact the event orga
 msgstr "Er zijn momenteel geen betalingsmethoden beschikbaar. Neem contact op met de organisator van het evenement voor hulp."
 
 #: src/components/common/OrderStatusBadge/index.tsx:14
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:68
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:69
 msgid "No Payment Required"
 msgstr "Geen betaling vereist"
 
@@ -12775,7 +12795,7 @@ msgstr "Nog niets om af te drukken"
 msgid "Nothing to sell here yet. Add products to this box office."
 msgstr "Nog niets te verkopen. Voeg producten toe aan deze kassa."
 
-#: src/components/common/ReportTable/index.tsx:263
+#: src/components/common/ReportTable/index.tsx:257
 msgid "Nothing to show yet"
 msgstr "Nog niets om te laten zien"
 
@@ -12860,7 +12880,7 @@ msgstr "Oneven en even vanaf het midden"
 msgid "Odd numbers only"
 msgstr "Alleen oneven nummers"
 
-#: src/components/common/OrganizerReportTable/index.tsx:367
+#: src/components/common/OrganizerReportTable/index.tsx:361
 msgid "of"
 msgstr "van"
 
@@ -13023,7 +13043,7 @@ msgstr "Eén keer per bestelling"
 msgid "Once you create an event, you'll see it here."
 msgstr "Zodra je een evenement hebt gemaakt, zie je het hier."
 
-#: src/components/common/ReportTable/index.tsx:268
+#: src/components/common/ReportTable/index.tsx:262
 msgid "Once you start collecting data, you'll see it here."
 msgstr "Zodra je gegevens begint te verzamelen, zie je ze hier."
 
@@ -13081,7 +13101,7 @@ msgstr "Online en op locatie"
 msgid "Online & in-person — see schedule"
 msgstr "Online en op locatie — zie de planning"
 
-#: src/components/common/AttendeeTicket/index.tsx:127
+#: src/components/common/AttendeeTicket/index.tsx:163
 #: src/components/modals/ManageOccurrenceModal/index.tsx:151
 #: src/components/widget/WidgetSections/index.tsx:59
 msgid "Online event"
@@ -13136,7 +13156,7 @@ msgstr "Alleen beheerders kunnen teamtoegang beheren."
 msgid "Only available as an add-on"
 msgstr "Alleen beschikbaar als add-on"
 
-#: src/components/routes/oauth/Connect/index.tsx:107
+#: src/components/routes/oauth/Connect/index.tsx:109
 msgid "Only continue if you just started connecting from an app on this computer, such as Claude Code or Cursor."
 msgstr "Ga alleen verder als je net een koppeling bent gestart vanuit een app op deze computer, zoals Claude Code of Cursor."
 
@@ -13407,7 +13427,7 @@ msgid "Order answers"
 msgstr "Bestelantwoorden"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:428
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:420
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:421
 msgid "Order cancelled"
 msgstr "Bestelling geannuleerd"
 
@@ -13417,7 +13437,7 @@ msgstr "Bestelling geannuleerd"
 
 #: src/components/layouts/Checkout/index.tsx:376
 #: src/components/routes/product-widget/CollectInformation/index.tsx:418
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:430
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:431
 msgid "Order complete"
 msgstr "Bestelling voltooid"
 
@@ -13426,7 +13446,7 @@ msgstr "Bestelling voltooid"
 msgid "Order Confirmation"
 msgstr "Bestelling Bevestiging"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:603
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:604
 msgid "Order confirmation resent successfully"
 msgstr "Bestelbevestiging succesvol opnieuw verzonden"
 
@@ -13434,7 +13454,7 @@ msgstr "Bestelbevestiging succesvol opnieuw verzonden"
 msgid "Order Created"
 msgstr "Bestelling aangemaakt"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:316
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:317
 msgid "Order Date"
 msgstr "Bestel Datum"
 
@@ -13443,7 +13463,7 @@ msgid "Order details"
 msgstr "Bestelgegevens"
 
 #: src/components/common/OrdersTable/index.tsx:192
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:688
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:689
 msgid "Order Details"
 msgstr "Bestel Details"
 
@@ -13480,7 +13500,7 @@ msgstr "Bestelling gemarkeerd als betaald"
 msgid "Order not found"
 msgstr "Bestelling niet gevonden"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:620
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:621
 msgid "Order Not Found"
 msgstr "Bestelling niet gevonden"
 
@@ -13500,7 +13520,7 @@ msgstr "Bestel eigenaars met een specifiek product"
 msgid "Order owners with products"
 msgstr "Besteleigenaars met producten"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:199
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:200
 msgid "Order placed, payment pending"
 msgstr "Bestelling geplaatst, betaling in afwachting"
 
@@ -13512,7 +13532,7 @@ msgstr "Alleen bestelvragen. Deelnemersvragen vereisen producten."
 msgid "Order Ref"
 msgstr "Bestelref."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:293
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:294
 msgid "Order Reference"
 msgstr "Bestelreferentie"
 
@@ -13549,7 +13569,7 @@ msgstr "Bestelling Totaal"
 msgid "Order Updated"
 msgstr "Bijgewerkte bestelling"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:542
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:543
 msgid "Order updated successfully"
 msgstr "Bestelling succesvol bijgewerkt"
 
@@ -13625,7 +13645,7 @@ msgstr "Naam organisatie"
 #: src/components/routes/admin/SpamEvents/index.tsx:166
 #: src/components/routes/admin/SpamEvents/index.tsx:327
 #: src/components/routes/events/Dashboard/index.tsx:198
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:398
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:399
 #: src/components/widget/WidgetSections/index.tsx:135
 #: src/utilites/homepageSections.ts:29
 msgid "Organizer"
@@ -13781,7 +13801,7 @@ msgstr "Is eigenaar van een ander Hi.Events-account en blijft daarom met een wac
 msgid "Padding"
 msgstr "Opvulling"
 
-#: src/components/common/OrganizerReportTable/index.tsx:367
+#: src/components/common/OrganizerReportTable/index.tsx:361
 msgid "Page"
 msgstr "Pagina"
 
@@ -13873,7 +13893,7 @@ msgstr "Gedeeltelijk terugbetaald"
 
 #: src/components/common/OrderStatusBadge/index.tsx:17
 #: src/components/routes/event/orders.tsx:38
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:83
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:84
 msgid "Partially Refunded"
 msgstr "Gedeeltelijk Terugbetaald"
 
@@ -14020,7 +14040,7 @@ msgstr "Later betalen"
 msgid "Pay now"
 msgstr "Nu betalen"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:233
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:234
 msgid "Pay using the instructions below. {registrantName} has been emailed the order details, and the organizer will confirm the order once your payment arrives."
 msgstr "Betaal volgens de onderstaande instructies. {registrantName} heeft de bestelgegevens per e-mail ontvangen en de organisator bevestigt de bestelling zodra je betaling binnen is."
 
@@ -14047,7 +14067,7 @@ msgstr "Betaling & facturering"
 msgid "Payment & Invoicing Settings"
 msgstr "Instellingen voor betaling en facturering"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:196
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:197
 msgid "Payment complete"
 msgstr "Betaling voltooid"
 
@@ -14068,7 +14088,7 @@ msgid "Payment failed"
 msgstr "Betaling mislukt"
 
 #: src/components/common/OrderStatusBadge/index.tsx:15
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:70
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:71
 msgid "Payment Failed"
 msgstr "Betaling mislukt"
 
@@ -14107,7 +14127,7 @@ msgid "Payment received"
 msgstr "Betaling ontvangen"
 
 #: src/components/common/OrderStatusBadge/index.tsx:13
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:71
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:72
 msgid "Payment Received"
 msgstr "Ontvangen betaling"
 
@@ -14132,7 +14152,7 @@ msgstr "Betaalverzoek"
 msgid "Payment request: {0}"
 msgstr "Betaalverzoek: {0}"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:329
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:330
 msgid "Payment Status"
 msgstr "Betalingsstatus"
 
@@ -14442,7 +14462,7 @@ msgstr "Geplaatst"
 msgid "Plan"
 msgstr "Abonnement"
 
-#: src/components/common/PoweredByFooter/index.tsx:69
+#: src/components/common/PoweredByFooter/index.tsx:84
 msgid "Planning an event?"
 msgstr "Een evenement plannen?"
 
@@ -14570,7 +14590,7 @@ msgstr "Ga terug naar de evenementpagina om opnieuw te beginnen."
 msgid "Please select a date and time"
 msgstr "Kies een datum en tijd"
 
-#: src/components/common/OrganizerReportTable/index.tsx:280
+#: src/components/common/OrganizerReportTable/index.tsx:274
 msgid "Please select a date range"
 msgstr "Selecteer een datumbereik"
 
@@ -14642,7 +14662,7 @@ msgid "Post Checkout message"
 msgstr "Post Checkout-bericht"
 
 #: src/components/common/BrandingUpsell/BrandingAnimation.tsx:28
-#: src/components/common/PoweredByFooter/index.tsx:81
+#: src/components/common/PoweredByFooter/index.tsx:96
 msgid "Powered by"
 msgstr "Mogelijk gemaakt door"
 
@@ -14712,7 +14732,7 @@ msgstr "Vorige maand"
 msgid "Previous photo"
 msgstr "Vorige foto"
 
-#: src/components/common/AttendeeTicket/index.tsx:137
+#: src/components/common/AttendeeTicket/index.tsx:173
 #: src/components/common/ProductsTable/index.tsx:93
 #: src/components/forms/ProductForm/index.tsx:319
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:173
@@ -14765,7 +14785,7 @@ msgstr "Prijzen"
 msgid "Print"
 msgstr "Afdrukken"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:722
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:723
 msgid "Print All Tickets"
 msgstr "Alle tickets afdrukken"
 
@@ -14781,7 +14801,7 @@ msgstr "Afdrukvoorbeeld"
 msgid "Print preview uses your last saved design"
 msgstr "Het afdrukvoorbeeld gebruikt je laatst opgeslagen ontwerp"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:132
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:133
 msgid "Print Ticket"
 msgstr "Ticket afdrukken"
 
@@ -14790,7 +14810,7 @@ msgstr "Ticket afdrukken"
 msgid "Print Tickets"
 msgstr "Tickets afdrukken"
 
-#: src/components/common/AttendeeTicket/index.tsx:181
+#: src/components/common/AttendeeTicket/index.tsx:218
 msgid "Print to PDF"
 msgstr "Afdrukken naar PDF"
 
@@ -14811,7 +14831,7 @@ msgstr "Privacybeleid"
 msgid "Process Refund"
 msgstr "Terugbetaling verwerken"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:439
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:440
 msgid "Processing order"
 msgstr "Bestelling verwerken"
 
@@ -15178,10 +15198,10 @@ msgstr "Sneller afrekenen, maar alle tickets staan op naam van de koper."
 msgid "Rate"
 msgstr "Tarief"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:523
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:558
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:583
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:607
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:524
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:559
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:584
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:608
 msgid "Rate limit exceeded. Please try again later."
 msgstr "Limiet overschreden. Probeer het later opnieuw."
 
@@ -15202,7 +15222,7 @@ msgstr "Opnieuw activeren"
 msgid "Reactivate this date? It will be reopened for future sales."
 msgstr "Deze datum opnieuw activeren? Hij wordt weer opengesteld voor toekomstige verkoop."
 
-#: src/components/routes/oauth/Connect/index.tsx:121
+#: src/components/routes/oauth/Connect/index.tsx:123
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:52
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:73
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:250
@@ -15214,7 +15234,7 @@ msgstr "Lezen en schrijven"
 msgid "Read more"
 msgstr "Meer lezen"
 
-#: src/components/routes/oauth/Connect/index.tsx:127
+#: src/components/routes/oauth/Connect/index.tsx:129
 msgid "Read only"
 msgstr "Alleen lezen"
 
@@ -15428,7 +15448,7 @@ msgstr "Terugbetalingsbedrag"
 msgid "Refund failed"
 msgstr "Terugbetaling mislukt"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:81
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:82
 msgid "Refund Failed"
 msgstr "Terugbetaling mislukt"
 
@@ -15446,7 +15466,7 @@ msgid "Refund pending"
 msgstr "Terugbetaling in behandeling"
 
 #: src/components/common/OrderStatusBadge/index.tsx:18
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:80
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:81
 msgid "Refund Pending"
 msgstr "Restitutie in behandeling"
 
@@ -15455,7 +15475,7 @@ msgid "Refund recorded successfully."
 msgstr "Terugbetaling succesvol geregistreerd."
 
 #: src/components/routes/event/orders.tsx:80
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:322
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:323
 msgid "Refund Status"
 msgstr "Restitutie Status"
 
@@ -15470,7 +15490,7 @@ msgstr "Terugbetalen, annuleren met terugbetaling en bestellingen als betaald ma
 #: src/components/modals/ProductPurchasesModal/index.tsx:248
 #: src/components/routes/event/orders.tsx:37
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:436
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:82
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:83
 #: src/ee/box-office/components/modals/BoxOfficeStatsModal/index.tsx:37
 #: src/ee/box-office/components/modals/BoxOfficeStatsModal/index.tsx:104
 msgid "Refunded"
@@ -15842,7 +15862,7 @@ msgstr "Opnieuw versturen"
 msgid "Resend code"
 msgstr "Code opnieuw verzenden"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:304
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:305
 msgid "Resend Confirmation"
 msgstr "Bevestiging opnieuw verzenden"
 
@@ -15879,7 +15899,7 @@ msgstr "Uitnodiging opnieuw versturen naar {displayName}"
 msgid "Resend order email"
 msgstr "E-mail met bestelling opnieuw verzenden"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:155
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:156
 msgid "Resend Ticket"
 msgstr "Ticket opnieuw verzenden"
 
@@ -16019,11 +16039,11 @@ msgstr "Terug naar evenement"
 msgid "Return to Event Page"
 msgstr "Terug naar evenementpagina"
 
-#: src/components/routes/oauth/Connect/index.tsx:77
+#: src/components/routes/oauth/Connect/index.tsx:79
 msgid "Returning you to {leavingTo}…"
 msgstr "Je wordt teruggestuurd naar {leavingTo}…"
 
-#: src/components/routes/oauth/Connect/index.tsx:92
+#: src/components/routes/oauth/Connect/index.tsx:94
 msgid "Returns you to"
 msgstr "Stuurt je terug naar"
 
@@ -16779,7 +16799,7 @@ msgstr "Zoeken..."
 msgid "Seasonal"
 msgstr "Seizoensgebonden"
 
-#: src/components/common/AttendeeTicket/index.tsx:133
+#: src/components/common/AttendeeTicket/index.tsx:169
 #: src/components/modals/ManageAttendeeModal/index.tsx:170
 #: src/ee/seating/components/ManualSeatField/index.tsx:42
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:339
@@ -17098,8 +17118,8 @@ msgstr "Selecteer ticket"
 msgid "Select tickets"
 msgstr "Kies tickets"
 
-#: src/components/common/OrganizerReportTable/index.tsx:328
-#: src/components/common/ReportTable/index.tsx:294
+#: src/components/common/OrganizerReportTable/index.tsx:322
+#: src/components/common/ReportTable/index.tsx:288
 msgid "Select time period"
 msgstr "Selecteer tijdsperiode"
 
@@ -17718,7 +17738,7 @@ msgstr "Deze vraag tonen"
 msgid "Show tickets"
 msgstr "Tickets tonen"
 
-#: src/components/common/OrganizerReportTable/index.tsx:366
+#: src/components/common/OrganizerReportTable/index.tsx:360
 msgid "Showing {0} of {totalRows} records"
 msgstr "Toont {0} van {totalRows} records"
 
@@ -18225,8 +18245,8 @@ msgstr "Er is iets misgegaan. Probeer het later opnieuw."
 #: src/components/routes/auth/Login/index.tsx:132
 #: src/components/routes/auth/Register/index.tsx:81
 #: src/components/routes/my-tickets/index.tsx:162
-#: src/components/routes/oauth/Connect/index.tsx:63
-#: src/components/routes/oauth/Connect/index.tsx:70
+#: src/components/routes/oauth/Connect/index.tsx:65
+#: src/components/routes/oauth/Connect/index.tsx:72
 #: src/components/routes/product-widget/SelectProducts/index.tsx:383
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:79
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:30
@@ -18933,7 +18953,7 @@ msgstr "Webhook succesvol bijgewerkt"
 
 #: src/components/common/ProgressStepper/index.tsx:20
 #: src/components/common/ProgressStepper/index.tsx:24
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:642
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:643
 msgid "Summary"
 msgstr "Samenvatting"
 
@@ -19240,7 +19260,7 @@ msgstr "Tekst"
 msgid "Thank you for attending!"
 msgstr "Bedankt voor uw aanwezigheid!"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:228
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:229
 msgid "Thank you. {registrantName}'s order is confirmed and their confirmation has been emailed to"
 msgstr "Bedankt. De bestelling van {registrantName} is bevestigd en de bevestiging is per e-mail verstuurd naar"
 
@@ -19842,11 +19862,11 @@ msgstr "Deze check-inlijst hoort bij een sessie die is geannuleerd en kan daarom
 msgid "This code will be used to track sales. Only letters, numbers, hyphens, and underscores allowed."
 msgstr "Deze code wordt gebruikt om verkopen bij te houden. Alleen letters, cijfers, streepjes en underscores toegestaan."
 
-#: src/components/routes/oauth/Connect/index.tsx:24
+#: src/components/routes/oauth/Connect/index.tsx:26
 msgid "This connection link doesn't work"
 msgstr "Deze koppellink werkt niet"
 
-#: src/components/routes/oauth/Connect/index.tsx:24
+#: src/components/routes/oauth/Connect/index.tsx:26
 msgid "This connection request has expired"
 msgstr "Dit koppelverzoek is verlopen"
 
@@ -20072,7 +20092,7 @@ msgstr "Deze bestelling is al betaald."
 msgid "This order has already been refunded."
 msgstr "Deze bestelling is al terugbetaald."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:421
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:422
 msgid "This order has been cancelled."
 msgstr "Deze bestelling is geannuleerd."
 
@@ -20080,11 +20100,11 @@ msgstr "Deze bestelling is geannuleerd."
 msgid "This order has expired. Please start again."
 msgstr "Deze bestelling is verlopen. Begin opnieuw."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:440
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:441
 msgid "This order is being processed."
 msgstr "Deze bestelling wordt verwerkt."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:431
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:432
 msgid "This order is complete."
 msgstr "Deze bestelling is compleet."
 
@@ -20189,7 +20209,7 @@ msgstr "Deze inlogoptie is niet beschikbaar"
 msgid "This space is reserved for wheelchair users and guests with access needs."
 msgstr "Deze plek is gereserveerd voor rolstoelgebruikers en gasten met een toegankelijkheidsbehoefte."
 
-#: src/components/common/AttendeeTicket/index.tsx:152
+#: src/components/common/AttendeeTicket/index.tsx:188
 msgid "This ticket is no longer valid"
 msgstr "Dit ticket is niet langer geldig"
 
@@ -20256,7 +20276,7 @@ msgstr "Vink \"Dit apparaat vertrouwen\" aan bij het inloggen om de code in die 
 msgid "ticket"
 msgstr "ticket"
 
-#: src/components/common/AttendeeTicket/index.tsx:130
+#: src/components/common/AttendeeTicket/index.tsx:166
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:442
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:580
 #: src/components/forms/ProductForm/index.tsx:227
@@ -20300,7 +20320,7 @@ msgstr "Tickethouders"
 msgid "Ticket Holders"
 msgstr "Tickethouders"
 
-#: src/components/common/AttendeeTicket/index.tsx:166
+#: src/components/common/AttendeeTicket/index.tsx:203
 msgid "Ticket ID"
 msgstr "Ticket-ID"
 
@@ -20308,7 +20328,7 @@ msgstr "Ticket-ID"
 msgid "Ticket logo"
 msgstr "Ticketlogo"
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:22
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:23
 msgid "Ticket Not Found"
 msgstr "Ticket niet gevonden"
 
@@ -20324,7 +20344,7 @@ msgstr "Ticketvoorbeeld voor"
 msgid "Ticket price"
 msgstr "Ticketprijs"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:579
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:580
 msgid "Ticket resent successfully"
 msgstr "Ticket succesvol opnieuw verzonden"
 
@@ -20520,7 +20540,7 @@ msgstr "Tijdschema"
 #: src/components/routes/auth/AcceptInvitation/index.tsx:243
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:147
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:146
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:393
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:394
 #: src/components/routes/settings/Account/index.tsx:96
 #: src/components/routes/settings/Profile/index.tsx:239
 msgid "Timezone"
@@ -20737,8 +20757,8 @@ msgstr "Probeer een andere zoekterm of een ander filter"
 msgid "Try adjusting your filters to see more dates."
 msgstr "Pas je filters aan om meer datums te zien."
 
-#: src/components/common/OrganizerReportTable/index.tsx:273
-#: src/components/common/ReportTable/index.tsx:254
+#: src/components/common/OrganizerReportTable/index.tsx:267
+#: src/components/common/ReportTable/index.tsx:248
 #: src/components/routes/product-widget/SelectProducts/index.tsx:1121
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:54
 #: src/components/routes/settings/ApiKeys/index.tsx:189
@@ -20761,7 +20781,7 @@ msgstr "Opnieuw proberen"
 msgid "Try another email"
 msgstr "Probeer een ander e-mailadres"
 
-#: src/components/common/PoweredByFooter/index.tsx:76
+#: src/components/common/PoweredByFooter/index.tsx:91
 msgid "Try Hi.Events Free"
 msgstr "Probeer Hi.Events Gratis"
 
@@ -21149,7 +21169,7 @@ msgstr "Naamloze locatie"
 msgid "Unnamed venue"
 msgstr "Naamloze locatie"
 
-#: src/components/common/AttendeeTicket/index.tsx:92
+#: src/components/common/AttendeeTicket/index.tsx:128
 #: src/components/modals/ManageOrderModal/index.tsx:162
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:26
 msgid "Unpaid"
@@ -21689,7 +21709,7 @@ msgstr "Verificatie-e-mail verzonden. Controleer je inbox."
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:216
 #: src/components/routes/admin/Attribution/index.tsx:198
 #: src/components/routes/admin/Dashboard/index.tsx:396
-#: src/components/routes/oauth/Connect/index.tsx:97
+#: src/components/routes/oauth/Connect/index.tsx:99
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:17
 msgid "Verified"
 msgstr "Geverifieerd"
@@ -21849,7 +21869,7 @@ msgstr "Evenementpagina bekijken"
 msgid "View Event Page"
 msgstr "Evenementpagina bekijken"
 
-#: src/components/routes/oauth/Connect/index.tsx:128
+#: src/components/routes/oauth/Connect/index.tsx:130
 msgid "View events, tickets and sales, without changing anything."
 msgstr "Evenementen, tickets en verkopen bekijken, zonder iets te wijzigen."
 
@@ -21911,7 +21931,7 @@ msgstr "Verkoop bekijken"
 
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:59
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:72
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:124
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:125
 msgid "View Ticket"
 msgstr "Ticket Bekijken"
 
@@ -22030,6 +22050,10 @@ msgstr "Waarschuwing: dit is de standaardconfiguratie voor {0}. Wijzigingen zijn
 msgid "Warning: This is the system default configuration. Changes will affect all accounts that don't have a specific configuration assigned."
 msgstr "Waarschuwing: dit is de standaardsysteemconfiguratie. Wijzigingen zijn van invloed op alle accounts die geen specifieke configuratie toegewezen hebben."
 
+#: src/components/common/EmahPromotions/index.tsx:29
+msgid "We also rent out event equipment! Whether it's a small birthday party or a big open-air festival: get in touch now!"
+msgstr ""
+
 #: src/components/routes/product-widget/PaymentReturn/index.tsx:89
 msgid "We could not process your payment. Please try again or contact support."
 msgstr "We konden je betaling niet verwerken. Probeer het opnieuw of neem contact op met de klantenservice."
@@ -22075,11 +22099,11 @@ msgstr "We konden nu geen stoelen vinden. Probeer het opnieuw."
 msgid "We couldn't find that many seats together. Try fewer seats or pick them on the map."
 msgstr "We konden niet zoveel stoelen bij elkaar vinden. Probeer minder stoelen of kies ze op de kaart."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:621
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:622
 msgid "We couldn't find the order you're looking for. The link may have expired or the order details may have changed."
 msgstr "We konden de bestelling die u zoekt niet vinden. De link is mogelijk verlopen of de bestelgegevens zijn gewijzigd."
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:23
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:24
 msgid "We couldn't find the ticket you're looking for. The link may have expired or the ticket details may have changed."
 msgstr "We konden het ticket dat u zoekt niet vinden. De link is mogelijk verlopen of de ticketgegevens zijn gewijzigd."
 
@@ -22674,9 +22698,9 @@ msgstr "X (Twitter)"
 msgid "year"
 msgstr "jaar"
 
-#: src/components/common/OrganizerReportTable/index.tsx:59
+#: src/components/common/OrganizerReportTable/index.tsx:60
 #: src/components/common/PeriodSelector/index.tsx:38
-#: src/components/common/ReportTable/index.tsx:54
+#: src/components/common/ReportTable/index.tsx:55
 msgid "Year to date"
 msgstr "Jaar tot nu toe"
 
@@ -22792,7 +22816,7 @@ msgstr "U kunt extra servicekosten en belastingen configureren in uw accountinst
 msgid "You can create a promo code which targets this product on the"
 msgstr "Je kunt een promotiecode maken die gericht is op dit product op de"
 
-#: src/components/routes/oauth/Connect/index.tsx:167
+#: src/components/routes/oauth/Connect/index.tsx:169
 msgid "You can disconnect it at any time from Settings → API keys."
 msgstr "Je kunt de koppeling op elk moment verbreken via Instellingen → API-sleutels."
 
@@ -23011,7 +23035,7 @@ msgstr "Je stelt de data en het schema in nadat het evenement is aangemaakt."
 msgid "You're changing session times"
 msgstr "Je wijzigt sessietijden"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:196
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:197
 msgid "You're going to {0}!"
 msgstr "Je gaat naar {0}!"
 
@@ -23248,11 +23272,11 @@ msgstr "Uw nieuwe wachtwoord moet minimaal 8 tekens lang zijn."
 msgid "Your new recovery codes"
 msgstr "Je nieuwe herstelcodes"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:663
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:664
 msgid "Your order details have been updated. A confirmation email has been sent to the new email address."
 msgstr "Uw bestelgegevens zijn bijgewerkt. Er is een bevestigingsmail verzonden naar het nieuwe e-mailadres."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:197
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:198
 msgid "Your order has been cancelled"
 msgstr "Uw bestelling is geannuleerd"
 
@@ -23260,7 +23284,7 @@ msgstr "Uw bestelling is geannuleerd"
 msgid "Your order has been cancelled."
 msgstr "Uw bestelling is geannuleerd."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:199
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:200
 msgid "Your order is awaiting payment"
 msgstr "Je bestelling wacht op betaling"
 
@@ -23352,7 +23376,7 @@ msgstr "Je plaatsen worden maximaal {0} vastgehouden terwijl je op de betaling w
 msgid "Your places are held until {0}. Whoever has the link can pay, or you can still pay yourself below."
 msgstr "Je plaatsen zijn gereserveerd tot {0}. Iedereen met de link kan betalen, of je kunt hieronder nog steeds zelf betalen."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:238
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:239
 msgid "Your places are reserved. The organizer will confirm your order once your payment arrives."
 msgstr "Je plaatsen zijn gereserveerd. De organisator bevestigt je bestelling zodra je betaling binnen is."
 
@@ -23404,7 +23428,7 @@ msgstr "Je Stripe-account zelf blijft ongewijzigd en er gaan geen gegevens verlo
 msgid "Your team can now sign in with {providerName}"
 msgstr "Je team kan nu inloggen met {providerName}"
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:56
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:57
 msgid "Your ticket for"
 msgstr "Uw ticket voor"
 

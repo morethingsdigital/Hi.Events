@@ -35,7 +35,7 @@ msgstr "(prázdné)"
 msgid "(none)"
 msgstr "(žádná)"
 
-#: src/components/common/ReportTable/index.tsx:336
+#: src/components/common/ReportTable/index.tsx:332
 msgid "{0}"
 msgstr "{0}"
 
@@ -276,7 +276,7 @@ msgstr "{0} vstupenek"
 msgid "{0} to {1}"
 msgstr "{0} – {1}"
 
-#: src/components/routes/oauth/Connect/index.tsx:87
+#: src/components/routes/oauth/Connect/index.tsx:89
 msgid "{0} wants to use your Hi.Events account {1}. It will act as you, with the access you choose below."
 msgstr "{0} chce používat váš účet Hi.Events {1}. Bude jednat vaším jménem s přístupem, který níže zvolíte."
 
@@ -661,6 +661,10 @@ msgstr "{totalCount} typů vstupenek"
 msgid "{unscheduled} without a time"
 msgstr "Bez času: {unscheduled}"
 
+#: src/components/common/EmahPromotions/index.tsx:24
+msgid "@emahevents on Instagram"
+msgstr ""
+
 #: src/components/common/Currency/index.tsx:59
 msgid "+ {formattedAmount} fees"
 msgstr "+ {formattedAmount} poplatky"
@@ -912,7 +916,7 @@ msgstr "Pokud je zadána URL adresa, je vyžadován popisek tlačítka"
 msgid "A button that opens tickets in a pop-up."
 msgstr "Tlačítko, které otevře vstupenky ve vyskakovacím okně."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:253
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:254
 msgid "A cancellation notice has been sent to"
 msgstr "Oznámení o zrušení bylo odesláno na"
 
@@ -1065,7 +1069,7 @@ msgstr "Přijímejte platby kartou přes Stripe"
 #: src/components/common/TeamAccessFields/index.tsx:207
 #: src/components/common/TeamAccessPanel/index.tsx:137
 #: src/components/forms/ProductForm/index.tsx:605
-#: src/components/routes/oauth/Connect/index.tsx:115
+#: src/components/routes/oauth/Connect/index.tsx:117
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:237
 #: src/components/routes/settings/Team/index.tsx:218
 #: src/components/routes/settings/Team/MemberRow.tsx:141
@@ -1672,7 +1676,7 @@ msgstr "Automaticky přidáváno k novým produktům"
 msgid "Additional Fees"
 msgstr "Další poplatky"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:447
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:448
 msgid "Additional Information"
 msgstr "Další informace"
 
@@ -1883,7 +1887,7 @@ msgstr "Všechny kategorie"
 msgid "All changes saved"
 msgstr "Všechny změny uloženy"
 
-#: src/components/common/OrganizerReportTable/index.tsx:302
+#: src/components/common/OrganizerReportTable/index.tsx:296
 msgid "All Currencies"
 msgstr "Všechny měny"
 
@@ -1949,7 +1953,7 @@ msgstr "Všechny odpovídající termíny"
 msgid "All occurrences"
 msgstr "Všechny termíny"
 
-#: src/components/common/ReportTable/index.tsx:287
+#: src/components/common/ReportTable/index.tsx:281
 msgid "All Occurrences"
 msgstr "Všechny termíny"
 
@@ -2161,7 +2165,7 @@ msgstr "Přijatá částka"
 msgid "An account with this email already exists. Sign in instead."
 msgstr "Účet s tímto e-mailem již existuje. Přihlaste se."
 
-#: src/components/routes/oauth/Connect/index.tsx:16
+#: src/components/routes/oauth/Connect/index.tsx:18
 msgid "an app on this computer"
 msgstr "aplikace v tomto počítači"
 
@@ -2625,11 +2629,11 @@ msgstr "Opravdu chcete tento profil organizátora zveřejnit? Po zveřejnění b
 msgid "Are you sure you want to remove this entry from the waitlist?"
 msgstr "Opravdu chcete tuto položku odebrat z pořadníku?"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:593
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:594
 msgid "Are you sure you want to resend the order confirmation to {0}?"
 msgstr "Opravdu chcete znovu odeslat potvrzení objednávky na {0}?"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:568
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:569
 msgid "Are you sure you want to resend the ticket to {0}?"
 msgstr "Opravdu chcete znovu odeslat vstupenku na {0}?"
 
@@ -2812,7 +2816,7 @@ msgstr "Účast a míra odbavení napříč všemi událostmi"
 msgid "attendee"
 msgstr "účastník"
 
-#: src/components/common/AttendeeTicket/index.tsx:101
+#: src/components/common/AttendeeTicket/index.tsx:137
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:98
 #: src/components/routes/product-widget/CollectInformation/index.tsx:711
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:365
@@ -2880,7 +2884,7 @@ msgstr "Vstupenka účastníka"
 msgid "Attendee Updated"
 msgstr "Účastník aktualizován"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:516
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:517
 msgid "Attendee updated successfully"
 msgstr "Účastník byl úspěšně aktualizován"
 
@@ -2991,7 +2995,7 @@ msgstr "volné"
 msgid "Available"
 msgstr "Dostupné"
 
-#: src/components/common/AttendeeTicket/index.tsx:152
+#: src/components/common/AttendeeTicket/index.tsx:188
 msgid "Available once payment completes"
 msgstr "K dispozici po dokončení platby"
 
@@ -3017,7 +3021,7 @@ msgid "Awaiting offline payment"
 msgstr "Čeká na offline platbu"
 
 #: src/components/routes/event/orders.tsx:33
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:72
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:73
 msgid "Awaiting Offline Payment"
 msgstr "Čeká na offline platbu"
 
@@ -3040,7 +3044,7 @@ msgstr "Čeká na platbu"
 #: src/components/common/OrdersTable/index.tsx:366
 #: src/components/common/OrderStatusBadge/index.tsx:10
 #: src/components/routes/event/attendees.tsx:32
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:69
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:70
 msgid "Awaiting Payment"
 msgstr "Čeká na platbu"
 
@@ -3248,7 +3252,7 @@ msgid "Billing"
 msgstr "Zařazení"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:599
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:336
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:337
 msgid "Billing Address"
 msgstr "Fakturační adresa"
 
@@ -3306,7 +3310,7 @@ msgstr "Limit rezervací pro tento termín"
 msgid "Booking or service fee"
 msgstr "Rezervační nebo servisní poplatek"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:248
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:249
 msgid "Bookmark this page to manage your order anytime."
 msgstr "Přidejte si tuto stránku do záložek a spravujte svou objednávku kdykoli."
 
@@ -3660,7 +3664,7 @@ msgstr "Nemůžete použít ověřovací aplikaci ani záložní kódy?"
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:67
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1173
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:64
-#: src/components/routes/oauth/Connect/index.tsx:164
+#: src/components/routes/oauth/Connect/index.tsx:166
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:69
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:85
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:85
@@ -3748,7 +3752,7 @@ msgstr "Zrušením se zruší všichni účastníci spojení s touto objednávko
 
 #: src/components/common/AttendeeStatusBadge/index.tsx:28
 #: src/components/common/AttendeeTable/index.tsx:286
-#: src/components/common/AttendeeTicket/index.tsx:92
+#: src/components/common/AttendeeTicket/index.tsx:128
 #: src/components/common/OrdersTable/index.tsx:378
 #: src/components/common/OrderStatusBadge/index.tsx:9
 #: src/components/common/WaitlistTable/index.tsx:29
@@ -3766,7 +3770,7 @@ msgstr "Zrušením se zruší všichni účastníci spojení s touto objednávko
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:21
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:120
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:433
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:114
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:115
 msgid "Cancelled"
 msgstr "Zrušeno"
 
@@ -4073,7 +4077,7 @@ msgstr "Podívejte se na tuto událost: {0}"
 msgid "Check out this event!"
 msgstr "Podívejte se na tuto událost!"
 
-#: src/components/common/ReportTable/index.tsx:251
+#: src/components/common/ReportTable/index.tsx:245
 #: src/components/routes/settings/TaxesAndFees/index.tsx:85
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:84
 msgid "Check your connection and try again."
@@ -4939,7 +4943,7 @@ msgstr "Potvrzovací kód"
 msgid "Confirmation email sent! Please check your inbox."
 msgstr "Potvrzovací e-mail byl odeslán! Zkontrolujte prosím svou schránku."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:243
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:244
 msgid "Confirmation sent to"
 msgstr "Potvrzení odesláno na"
 
@@ -4955,8 +4959,8 @@ msgstr "Gratulujeme! Vaše událost je nyní viditelná pro veřejnost."
 msgid "Connect"
 msgstr "Připojit"
 
-#: src/components/routes/oauth/Connect/index.tsx:86
-#: src/components/routes/oauth/Connect/index.tsx:151
+#: src/components/routes/oauth/Connect/index.tsx:88
+#: src/components/routes/oauth/Connect/index.tsx:153
 #: src/components/routes/settings/Security/SignInMethods.tsx:246
 msgid "Connect {0}"
 msgstr "Připojit {0}"
@@ -5181,7 +5185,7 @@ msgstr "Konverze"
 msgid "Cookie settings"
 msgstr "Nastavení cookies"
 
-#: src/components/common/AttendeeTicket/index.tsx:192
+#: src/components/common/AttendeeTicket/index.tsx:240
 #: src/components/common/CopyButton/index.tsx:14
 #: src/components/common/OfflinePaymentDetails/index.tsx:31
 #: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:84
@@ -5308,7 +5312,7 @@ msgstr "Kopírovat klíč"
 msgid "Copy link"
 msgstr "Kopírovat odkaz"
 
-#: src/components/common/AttendeeTicket/index.tsx:192
+#: src/components/common/AttendeeTicket/index.tsx:240
 #: src/components/modals/ShareModal/index.tsx:171
 msgid "Copy Link"
 msgstr "Kopírovat odkaz"
@@ -5480,8 +5484,8 @@ msgstr "Soubor {fileName} se nepodařilo nahrát"
 msgid "Couldn't load the API reference."
 msgstr "Referenci API se nepodařilo načíst."
 
-#: src/components/common/OrganizerReportTable/index.tsx:271
-#: src/components/common/ReportTable/index.tsx:249
+#: src/components/common/OrganizerReportTable/index.tsx:265
+#: src/components/common/ReportTable/index.tsx:243
 msgid "Couldn't load this report"
 msgstr "Tento report se nepodařilo načíst"
 
@@ -5637,7 +5641,7 @@ msgstr "Vytvořte oznámení a zobrazte svým uživatelům zprávu."
 msgid "Create and change events, orders, attendees and more."
 msgstr "Vytvářet a měnit události, objednávky, účastníky a další."
 
-#: src/components/routes/oauth/Connect/index.tsx:122
+#: src/components/routes/oauth/Connect/index.tsx:124
 msgid "Create and change events, tickets, questions and settings."
 msgstr "Vytvářet a měnit akce, vstupenky, otázky a nastavení."
 
@@ -5872,7 +5876,7 @@ msgstr "CTA"
 msgid "CTA label is required"
 msgstr "Popisek výzvy k akci je povinný"
 
-#: src/components/common/OrganizerReportTable/index.tsx:317
+#: src/components/common/OrganizerReportTable/index.tsx:311
 #: src/components/forms/OrganizerForm/index.tsx:51
 #: src/components/modals/CreateEventModal/index.tsx:437
 #: src/components/modals/CreateEventModal/index.tsx:438
@@ -5945,8 +5949,8 @@ msgstr "Vlastní e-maily k objednávkám a vstupenkám pro tuto událost"
 msgid "Custom questions"
 msgstr "Vlastní otázky"
 
-#: src/components/common/OrganizerReportTable/index.tsx:61
-#: src/components/common/ReportTable/index.tsx:56
+#: src/components/common/OrganizerReportTable/index.tsx:62
+#: src/components/common/ReportTable/index.tsx:57
 #: src/components/routes/admin/Attribution/index.tsx:82
 msgid "Custom Range"
 msgstr "Vlastní rozsah"
@@ -6102,7 +6106,7 @@ msgctxt "Lineup spreadsheet column"
 msgid "Date"
 msgstr "Datum"
 
-#: src/components/common/AttendeeTicket/index.tsx:110
+#: src/components/common/AttendeeTicket/index.tsx:146
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:443
 msgid "Date & Time"
 msgstr "Datum a čas"
@@ -6581,7 +6585,7 @@ msgstr "Vývojová"
 msgid "Development licence"
 msgstr "Vývojová licence"
 
-#: src/components/common/PoweredByFooter/index.tsx:100
+#: src/components/common/PoweredByFooter/index.tsx:117
 msgid "Development licence, not for production use"
 msgstr "Vývojová licence, není určena pro produkční použití"
 
@@ -6821,6 +6825,10 @@ msgstr "Stáhnout fakturu"
 #: src/components/layouts/Checkout/index.tsx:450
 msgid "Download Invoice"
 msgstr "Stáhnout fakturu"
+
+#: src/components/common/AttendeeTicket/index.tsx:228
+msgid "Download QR code"
+msgstr ""
 
 #: src/components/modals/ShareModal/index.tsx:228
 msgid "Download QR Code"
@@ -7088,7 +7096,7 @@ msgstr "Zvýhodněná cena"
 #: src/components/routes/admin/Announcements/index.tsx:211
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:57
 #: src/components/routes/event/Questions/QuestionRow.tsx:165
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:282
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:283
 #: src/components/routes/settings/TaxesAndFees/index.tsx:68
 #: src/components/routes/settings/Team/MemberRow.tsx:177
 #: src/ee/box-office/components/layouts/BoxOffice/CartPanel.tsx:147
@@ -7129,7 +7137,7 @@ msgstr "Upravit oznámení"
 msgid "Edit Answer"
 msgstr "Upravit odpověď"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:145
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:146
 msgid "Edit Attendee"
 msgstr "Upravit účastníka"
 
@@ -7325,7 +7333,7 @@ msgstr "Způsobilé seznamy pro odbavení"
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:99
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:70
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:70
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:299
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:300
 #: src/components/routes/settings/Profile/index.tsx:215
 #: src/ee/box-office/components/layouts/BoxOffice/BuyerSheet.tsx:89
 #: src/ee/sso/components/SingleSignOn/TestSignIn.tsx:127
@@ -7908,7 +7916,7 @@ msgstr "Přehled události"
 #: src/components/routes/event/TicketDesigner/index.tsx:165
 #: src/components/routes/my-tickets/index.tsx:79
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:29
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:366
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:367
 msgid "Event Date"
 msgstr "Datum události"
 
@@ -7935,7 +7943,7 @@ msgstr "Událost byla úspěšně smazána"
 
 #: src/components/routes/event/Settings/index.tsx:52
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:72
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:702
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:703
 msgid "Event Details"
 msgstr "Podrobnosti události"
 
@@ -8275,7 +8283,7 @@ msgstr "Exportovat"
 msgid "Export answers"
 msgstr "Exportovat odpovědi"
 
-#: src/components/common/OrganizerReportTable/index.tsx:358
+#: src/components/common/OrganizerReportTable/index.tsx:352
 msgid "Export CSV"
 msgstr "Exportovat CSV"
 
@@ -8291,7 +8299,7 @@ msgstr "Exportovat nákupy"
 msgid "Export started. Preparing file..."
 msgstr "Export byl zahájen. Připravuje se soubor..."
 
-#: src/components/common/OrganizerReportTable/index.tsx:204
+#: src/components/common/OrganizerReportTable/index.tsx:198
 msgid "Export successful"
 msgstr "Export proběhl úspěšně"
 
@@ -8491,7 +8499,7 @@ msgstr "Objednávky se nepodařilo exportovat"
 msgid "Failed to export purchases. Please try again."
 msgstr "Nákupy se nepodařilo exportovat. Zkuste to prosím znovu."
 
-#: src/components/common/OrganizerReportTable/index.tsx:206
+#: src/components/common/OrganizerReportTable/index.tsx:200
 msgid "Failed to export report. Please try again."
 msgstr "Sestavu se nepodařilo exportovat. Zkuste to prosím znovu."
 
@@ -8542,11 +8550,11 @@ msgstr "Termín se nepodařilo znovu otevřít"
 msgid "Failed to reorder questions"
 msgstr "Otázky se nepodařilo přeuspořádat"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:609
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:610
 msgid "Failed to resend order confirmation"
 msgstr "Potvrzení objednávky se nepodařilo znovu odeslat"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:585
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:586
 msgid "Failed to resend ticket"
 msgstr "Vstupenku se nepodařilo znovu odeslat"
 
@@ -8631,7 +8639,7 @@ msgstr "Affiliate partnera se nepodařilo aktualizovat"
 msgid "Failed to update answer."
 msgstr "Odpověď se nepodařilo aktualizovat."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:525
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:526
 msgid "Failed to update attendee"
 msgstr "Účastníka se nepodařilo aktualizovat"
 
@@ -8655,7 +8663,7 @@ msgstr "Přepínač funkce se nepodařilo aktualizovat"
 msgid "Failed to update messaging tier"
 msgstr "Úroveň zasílání zpráv se nepodařilo aktualizovat"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:560
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:561
 msgid "Failed to update order"
 msgstr "Objednávku se nepodařilo aktualizovat"
 
@@ -9009,6 +9017,10 @@ msgstr "Plovoucí tlačítko"
 msgid "Flyer"
 msgstr "Leták"
 
+#: src/components/common/EmahPromotions/index.tsx:14
+msgid "Follow us on Instagram so you don't miss any news!"
+msgstr ""
+
 #: src/components/common/ThemeFontControl/index.tsx:64
 msgid "Font Family"
 msgstr "Rodina písma"
@@ -9061,7 +9073,7 @@ msgstr "4."
 msgid "Foyer"
 msgstr "Foyer"
 
-#: src/components/common/AttendeeTicket/index.tsx:138
+#: src/components/common/AttendeeTicket/index.tsx:174
 #: src/components/common/Currency/index.tsx:88
 #: src/components/common/Currency/index.tsx:128
 #: src/components/common/OrderSummary/index.tsx:58
@@ -9325,7 +9337,7 @@ msgstr "Zpět"
 msgid "Go back to profile"
 msgstr "Zpět na profil"
 
-#: src/components/routes/oauth/Connect/index.tsx:25
+#: src/components/routes/oauth/Connect/index.tsx:27
 msgid "Go back to the app you were connecting and start again."
 msgstr "Vraťte se do aplikace, kterou jste připojovali, a začněte znovu."
 
@@ -9434,7 +9446,7 @@ msgstr "Host"
 msgid "Guest Management"
 msgstr "Správa hostů"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:713
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:714
 msgid "Guests"
 msgstr "Hosté"
 
@@ -9550,7 +9562,7 @@ msgstr "Hi.Events Cloud"
 msgid "Hi.Events Fee"
 msgstr "Poplatek Hi.Events"
 
-#: src/components/routes/oauth/Connect/index.tsx:108
+#: src/components/routes/oauth/Connect/index.tsx:110
 msgid "Hi.Events hasn't verified this app. Only continue if you started connecting it yourself and you trust it."
 msgstr "Hi.Events tuto aplikaci neověřil. Pokračujte jen tehdy, pokud jste připojení zahájili sami a aplikaci důvěřujete."
 
@@ -9846,7 +9858,7 @@ msgstr "Kolik?"
 msgid "How paying later works"
 msgstr "Jak funguje platba později"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:459
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:460
 msgid "How to pay"
 msgstr "Jak zaplatit"
 
@@ -10012,6 +10024,10 @@ msgstr "Důležité upozornění"
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:79
 msgid "Important: Changing your email address will update the link to access this order. You will be redirected to the new order link after saving."
 msgstr "Důležité: Změna e-mailové adresy aktualizuje odkaz pro přístup k této objednávce. Po uložení budete přesměrováni na nový odkaz objednávky."
+
+#: src/components/common/PoweredByFooter/index.tsx:68
+msgid "Imprint"
+msgstr ""
 
 #: src/ee/seating/components/routes/event/Reports/SeatingSalesReport/index.tsx:55
 #: src/ee/seating/components/routes/event/SeatingSales/index.tsx:151
@@ -10533,55 +10549,55 @@ msgstr "Jazyk a velikost"
 msgid "Last"
 msgstr "Poslední"
 
-#: src/components/common/OrganizerReportTable/index.tsx:60
-#: src/components/common/ReportTable/index.tsx:55
+#: src/components/common/OrganizerReportTable/index.tsx:61
+#: src/components/common/ReportTable/index.tsx:56
 msgid "Last 12 months"
 msgstr "Posledních 12 měsíců"
 
-#: src/components/common/OrganizerReportTable/index.tsx:55
-#: src/components/common/ReportTable/index.tsx:50
+#: src/components/common/OrganizerReportTable/index.tsx:56
+#: src/components/common/ReportTable/index.tsx:51
 msgid "Last 14 days"
 msgstr "Posledních 14 dní"
 
-#: src/components/common/OrganizerReportTable/index.tsx:52
-#: src/components/common/ReportTable/index.tsx:47
+#: src/components/common/OrganizerReportTable/index.tsx:53
+#: src/components/common/ReportTable/index.tsx:48
 #: src/components/routes/admin/Attribution/index.tsx:77
 #: src/components/routes/admin/Dashboard/index.tsx:31
 #: src/components/routes/admin/EmailDelivery/index.tsx:14
 msgid "Last 24 hours"
 msgstr "Posledních 24 hodin"
 
-#: src/components/common/OrganizerReportTable/index.tsx:56
+#: src/components/common/OrganizerReportTable/index.tsx:57
 #: src/components/common/PeriodSelector/index.tsx:34
-#: src/components/common/ReportTable/index.tsx:51
+#: src/components/common/ReportTable/index.tsx:52
 #: src/components/routes/admin/Attribution/index.tsx:79
 #: src/components/routes/admin/Dashboard/index.tsx:33
 #: src/components/routes/admin/EmailDelivery/index.tsx:16
 msgid "Last 30 days"
 msgstr "Posledních 30 dní"
 
-#: src/components/common/OrganizerReportTable/index.tsx:53
-#: src/components/common/ReportTable/index.tsx:48
+#: src/components/common/OrganizerReportTable/index.tsx:54
+#: src/components/common/ReportTable/index.tsx:49
 msgid "Last 48 hours"
 msgstr "Posledních 48 hodin"
 
-#: src/components/common/OrganizerReportTable/index.tsx:58
-#: src/components/common/ReportTable/index.tsx:53
+#: src/components/common/OrganizerReportTable/index.tsx:59
+#: src/components/common/ReportTable/index.tsx:54
 msgid "Last 6 months"
 msgstr "Posledních 6 měsíců"
 
-#: src/components/common/OrganizerReportTable/index.tsx:54
+#: src/components/common/OrganizerReportTable/index.tsx:55
 #: src/components/common/PeriodSelector/index.tsx:32
-#: src/components/common/ReportTable/index.tsx:49
+#: src/components/common/ReportTable/index.tsx:50
 #: src/components/routes/admin/Attribution/index.tsx:78
 #: src/components/routes/admin/Dashboard/index.tsx:32
 #: src/components/routes/admin/EmailDelivery/index.tsx:15
 msgid "Last 7 days"
 msgstr "Posledních 7 dní"
 
-#: src/components/common/OrganizerReportTable/index.tsx:57
+#: src/components/common/OrganizerReportTable/index.tsx:58
 #: src/components/common/PeriodSelector/index.tsx:36
-#: src/components/common/ReportTable/index.tsx:52
+#: src/components/common/ReportTable/index.tsx:53
 #: src/components/routes/admin/Attribution/index.tsx:80
 msgid "Last 90 days"
 msgstr "Posledních 90 dní"
@@ -10664,6 +10680,10 @@ msgstr "Nejnovější odbavení"
 #: src/components/routes/event/HomepageDesigner/index.tsx:150
 msgid "Layout"
 msgstr "Rozložení"
+
+#: src/components/common/EmahPromotions/index.tsx:39
+msgid "Learn more"
+msgstr ""
 
 #: src/hooks/useUnsavedChangesGuard.ts:24
 msgid "Leave"
@@ -10999,8 +11019,8 @@ msgstr "Načítání protokolů Webhooků..."
 msgid "Loading Webhooks"
 msgstr "Načítání Webhooků"
 
-#: src/components/common/OrganizerReportTable/index.tsx:265
-#: src/components/common/ReportTable/index.tsx:219
+#: src/components/common/OrganizerReportTable/index.tsx:259
+#: src/components/common/ReportTable/index.tsx:213
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:89
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:94
 msgid "Loading..."
@@ -11014,8 +11034,8 @@ msgstr "Načítání…"
 msgid "Loads content from {service}"
 msgstr "Načítá obsah ze služby {service}"
 
-#: src/components/common/AttendeeTicket/index.tsx:120
-#: src/components/common/AttendeeTicket/index.tsx:127
+#: src/components/common/AttendeeTicket/index.tsx:156
+#: src/components/common/AttendeeTicket/index.tsx:163
 #: src/components/common/LocationPicker/index.tsx:173
 #: src/components/common/LocationPicker/index.tsx:221
 #: src/components/common/LocationPicker/index.tsx:294
@@ -11025,7 +11045,7 @@ msgstr "Načítá obsah ze služby {service}"
 #: src/components/routes/event/Settings/index.tsx:64
 #: src/components/routes/event/Settings/Sections/LocationSettings/index.tsx:150
 #: src/components/routes/my-tickets/index.tsx:90
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:379
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:380
 #: src/components/widget/WidgetSections/index.tsx:109
 #: src/utilites/homepageSections.ts:27
 msgid "Location"
@@ -11694,7 +11714,7 @@ msgstr "Mé vstupenky"
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:71
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:81
 #: src/components/routes/organizer/People/index.tsx:119
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:277
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:278
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:226
 #: src/components/routes/settings/Profile/index.tsx:195
 #: src/ee/box-office/components/forms/BoxOfficeForm/index.tsx:91
@@ -12080,15 +12100,15 @@ msgstr "Žádné připojené aplikace"
 msgid "No connections available"
 msgstr "Nejsou k dispozici žádná propojení"
 
-#: src/components/common/ReportTable/index.tsx:227
+#: src/components/common/ReportTable/index.tsx:221
 msgid "No data available"
 msgstr "Nejsou k dispozici žádná data"
 
-#: src/components/common/OrganizerReportTable/index.tsx:283
+#: src/components/common/OrganizerReportTable/index.tsx:277
 msgid "No data found for the selected filters. Try adjusting the date range or currency."
 msgstr "Pro zvolené filtry nebyla nalezena žádná data. Zkuste upravit rozsah dat nebo měnu."
 
-#: src/components/common/ReportTable/index.tsx:223
+#: src/components/common/ReportTable/index.tsx:217
 msgid "No data to show. Please select a date range"
 msgstr "Žádná data k zobrazení. Vyberte prosím rozsah dat"
 
@@ -12338,7 +12358,7 @@ msgid "No payment methods are currently available. Please contact the event orga
 msgstr "Momentálně nejsou k dispozici žádné platební metody. O pomoc požádejte prosím organizátora akce."
 
 #: src/components/common/OrderStatusBadge/index.tsx:14
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:68
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:69
 msgid "No Payment Required"
 msgstr "Platba není vyžadována"
 
@@ -12774,7 +12794,7 @@ msgstr "Zatím není co tisknout"
 msgid "Nothing to sell here yet. Add products to this box office."
 msgstr "Zatím tu není co prodávat. Přidejte do této pokladny na místě produkty."
 
-#: src/components/common/ReportTable/index.tsx:263
+#: src/components/common/ReportTable/index.tsx:257
 msgid "Nothing to show yet"
 msgstr "Zatím není co zobrazit"
 
@@ -12859,7 +12879,7 @@ msgstr "Lichá a sudá od středu"
 msgid "Odd numbers only"
 msgstr "Pouze lichá čísla"
 
-#: src/components/common/OrganizerReportTable/index.tsx:367
+#: src/components/common/OrganizerReportTable/index.tsx:361
 msgid "of"
 msgstr "z"
 
@@ -13022,7 +13042,7 @@ msgstr "Jednou za objednávku"
 msgid "Once you create an event, you'll see it here."
 msgstr "Jakmile vytvoříte akci, uvidíte ji zde."
 
-#: src/components/common/ReportTable/index.tsx:268
+#: src/components/common/ReportTable/index.tsx:262
 msgid "Once you start collecting data, you'll see it here."
 msgstr "Jakmile začnete shromažďovat data, uvidíte je zde."
 
@@ -13080,7 +13100,7 @@ msgstr "Online i osobně"
 msgid "Online & in-person — see schedule"
 msgstr "Online i osobně — viz přehled termínů"
 
-#: src/components/common/AttendeeTicket/index.tsx:127
+#: src/components/common/AttendeeTicket/index.tsx:163
 #: src/components/modals/ManageOccurrenceModal/index.tsx:151
 #: src/components/widget/WidgetSections/index.tsx:59
 msgid "Online event"
@@ -13135,7 +13155,7 @@ msgstr "Přístup týmu mohou spravovat pouze administrátoři."
 msgid "Only available as an add-on"
 msgstr "Dostupné pouze jako doplněk"
 
-#: src/components/routes/oauth/Connect/index.tsx:107
+#: src/components/routes/oauth/Connect/index.tsx:109
 msgid "Only continue if you just started connecting from an app on this computer, such as Claude Code or Cursor."
 msgstr "Pokračujte, jen pokud jste právě zahájili připojení z aplikace v tomto počítači, například Claude Code nebo Cursor."
 
@@ -13406,7 +13426,7 @@ msgid "Order answers"
 msgstr "Odpovědi k objednávce"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:428
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:420
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:421
 msgid "Order cancelled"
 msgstr "Objednávka zrušena"
 
@@ -13416,7 +13436,7 @@ msgstr "Objednávka zrušena"
 
 #: src/components/layouts/Checkout/index.tsx:376
 #: src/components/routes/product-widget/CollectInformation/index.tsx:418
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:430
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:431
 msgid "Order complete"
 msgstr "Objednávka dokončena"
 
@@ -13425,7 +13445,7 @@ msgstr "Objednávka dokončena"
 msgid "Order Confirmation"
 msgstr "Potvrzení objednávky"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:603
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:604
 msgid "Order confirmation resent successfully"
 msgstr "Potvrzení objednávky bylo úspěšně znovu odesláno"
 
@@ -13433,7 +13453,7 @@ msgstr "Potvrzení objednávky bylo úspěšně znovu odesláno"
 msgid "Order Created"
 msgstr "Objednávka vytvořena"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:316
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:317
 msgid "Order Date"
 msgstr "Datum objednávky"
 
@@ -13442,7 +13462,7 @@ msgid "Order details"
 msgstr "Podrobnosti objednávky"
 
 #: src/components/common/OrdersTable/index.tsx:192
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:688
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:689
 msgid "Order Details"
 msgstr "Podrobnosti objednávky"
 
@@ -13479,7 +13499,7 @@ msgstr "Objednávka označena jako zaplacená"
 msgid "Order not found"
 msgstr "Objednávka nebyla nalezena"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:620
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:621
 msgid "Order Not Found"
 msgstr "Objednávka nebyla nalezena"
 
@@ -13499,7 +13519,7 @@ msgstr "Vlastníci objednávek s konkrétním produktem"
 msgid "Order owners with products"
 msgstr "Vlastníci objednávek s produkty"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:199
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:200
 msgid "Order placed, payment pending"
 msgstr "Objednávka vytvořena, čeká se na platbu"
 
@@ -13511,7 +13531,7 @@ msgstr "Pouze otázky k objednávce. Otázky k účastníkům vyžadují produkt
 msgid "Order Ref"
 msgstr "Ref. objednávky"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:293
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:294
 msgid "Order Reference"
 msgstr "Referenční číslo objednávky"
 
@@ -13548,7 +13568,7 @@ msgstr "Celkem za objednávku"
 msgid "Order Updated"
 msgstr "Objednávka aktualizována"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:542
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:543
 msgid "Order updated successfully"
 msgstr "Objednávka byla úspěšně aktualizována"
 
@@ -13624,7 +13644,7 @@ msgstr "Název organizace"
 #: src/components/routes/admin/SpamEvents/index.tsx:166
 #: src/components/routes/admin/SpamEvents/index.tsx:327
 #: src/components/routes/events/Dashboard/index.tsx:198
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:398
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:399
 #: src/components/widget/WidgetSections/index.tsx:135
 #: src/utilites/homepageSections.ts:29
 msgid "Organizer"
@@ -13780,7 +13800,7 @@ msgstr "Vlastní jiný účet Hi.Events, a proto se nadále přihlašuje heslem,
 msgid "Padding"
 msgstr "Odsazení"
 
-#: src/components/common/OrganizerReportTable/index.tsx:367
+#: src/components/common/OrganizerReportTable/index.tsx:361
 msgid "Page"
 msgstr "Stránka"
 
@@ -13872,7 +13892,7 @@ msgstr "Částečně refundováno"
 
 #: src/components/common/OrderStatusBadge/index.tsx:17
 #: src/components/routes/event/orders.tsx:38
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:83
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:84
 msgid "Partially Refunded"
 msgstr "Částečně refundováno"
 
@@ -14019,7 +14039,7 @@ msgstr "Zaplatit později"
 msgid "Pay now"
 msgstr "Zaplatit nyní"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:233
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:234
 msgid "Pay using the instructions below. {registrantName} has been emailed the order details, and the organizer will confirm the order once your payment arrives."
 msgstr "Zaplaťte podle pokynů níže. {registrantName} obdržel(a) podrobnosti objednávky e-mailem a organizátor objednávku potvrdí, jakmile vaše platba dorazí."
 
@@ -14046,7 +14066,7 @@ msgstr "Platby a fakturace"
 msgid "Payment & Invoicing Settings"
 msgstr "Nastavení plateb a fakturace"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:196
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:197
 msgid "Payment complete"
 msgstr "Platba dokončena"
 
@@ -14067,7 +14087,7 @@ msgid "Payment failed"
 msgstr "Platba selhala"
 
 #: src/components/common/OrderStatusBadge/index.tsx:15
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:70
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:71
 msgid "Payment Failed"
 msgstr "Platba selhala"
 
@@ -14106,7 +14126,7 @@ msgid "Payment received"
 msgstr "Platba přijata"
 
 #: src/components/common/OrderStatusBadge/index.tsx:13
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:71
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:72
 msgid "Payment Received"
 msgstr "Platba přijata"
 
@@ -14131,7 +14151,7 @@ msgstr "Žádost o platbu"
 msgid "Payment request: {0}"
 msgstr "Žádost o platbu: {0}"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:329
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:330
 msgid "Payment Status"
 msgstr "Stav platby"
 
@@ -14441,7 +14461,7 @@ msgstr "Vytvořeno"
 msgid "Plan"
 msgstr "Tarif"
 
-#: src/components/common/PoweredByFooter/index.tsx:69
+#: src/components/common/PoweredByFooter/index.tsx:84
 msgid "Planning an event?"
 msgstr "Plánujete událost?"
 
@@ -14569,7 +14589,7 @@ msgstr "Vraťte se prosím na stránku události a začněte znovu."
 msgid "Please select a date and time"
 msgstr "Vyberte prosím datum a čas"
 
-#: src/components/common/OrganizerReportTable/index.tsx:280
+#: src/components/common/OrganizerReportTable/index.tsx:274
 msgid "Please select a date range"
 msgstr "Vyberte prosím rozsah dat"
 
@@ -14641,7 +14661,7 @@ msgid "Post Checkout message"
 msgstr "Zpráva po dokončení objednávky"
 
 #: src/components/common/BrandingUpsell/BrandingAnimation.tsx:28
-#: src/components/common/PoweredByFooter/index.tsx:81
+#: src/components/common/PoweredByFooter/index.tsx:96
 msgid "Powered by"
 msgstr "Poháněno"
 
@@ -14711,7 +14731,7 @@ msgstr "Předchozí měsíc"
 msgid "Previous photo"
 msgstr "Předchozí fotka"
 
-#: src/components/common/AttendeeTicket/index.tsx:137
+#: src/components/common/AttendeeTicket/index.tsx:173
 #: src/components/common/ProductsTable/index.tsx:93
 #: src/components/forms/ProductForm/index.tsx:319
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:173
@@ -14764,7 +14784,7 @@ msgstr "Ceny"
 msgid "Print"
 msgstr "Tisk"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:722
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:723
 msgid "Print All Tickets"
 msgstr "Vytisknout všechny vstupenky"
 
@@ -14780,7 +14800,7 @@ msgstr "Náhled tisku"
 msgid "Print preview uses your last saved design"
 msgstr "Náhled tisku používá váš naposledy uložený design"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:132
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:133
 msgid "Print Ticket"
 msgstr "Vytisknout vstupenku"
 
@@ -14789,7 +14809,7 @@ msgstr "Vytisknout vstupenku"
 msgid "Print Tickets"
 msgstr "Vytisknout vstupenky"
 
-#: src/components/common/AttendeeTicket/index.tsx:181
+#: src/components/common/AttendeeTicket/index.tsx:218
 msgid "Print to PDF"
 msgstr "Tisk do PDF"
 
@@ -14810,7 +14830,7 @@ msgstr "Zásady ochrany osobních údajů"
 msgid "Process Refund"
 msgstr "Zpracovat refundaci"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:439
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:440
 msgid "Processing order"
 msgstr "Zpracování objednávky"
 
@@ -15177,10 +15197,10 @@ msgstr "Rychlejší nákup, ale každá vstupenka je vystavena na jméno kupují
 msgid "Rate"
 msgstr "Sazba"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:523
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:558
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:583
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:607
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:524
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:559
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:584
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:608
 msgid "Rate limit exceeded. Please try again later."
 msgstr "Byl překročen limit požadavků. Zkuste to prosím později."
 
@@ -15201,7 +15221,7 @@ msgstr "Znovu aktivovat"
 msgid "Reactivate this date? It will be reopened for future sales."
 msgstr "Znovu aktivovat tento termín? Bude znovu otevřen pro budoucí prodej."
 
-#: src/components/routes/oauth/Connect/index.tsx:121
+#: src/components/routes/oauth/Connect/index.tsx:123
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:52
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:73
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:250
@@ -15213,7 +15233,7 @@ msgstr "Čtení a zápis"
 msgid "Read more"
 msgstr "Číst dál"
 
-#: src/components/routes/oauth/Connect/index.tsx:127
+#: src/components/routes/oauth/Connect/index.tsx:129
 msgid "Read only"
 msgstr "Pouze čtení"
 
@@ -15427,7 +15447,7 @@ msgstr "Částka refundace"
 msgid "Refund failed"
 msgstr "Refundace selhala"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:81
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:82
 msgid "Refund Failed"
 msgstr "Refundace selhala"
 
@@ -15445,7 +15465,7 @@ msgid "Refund pending"
 msgstr "Refundace čeká na vyřízení"
 
 #: src/components/common/OrderStatusBadge/index.tsx:18
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:80
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:81
 msgid "Refund Pending"
 msgstr "Refundace čeká na vyřízení"
 
@@ -15454,7 +15474,7 @@ msgid "Refund recorded successfully."
 msgstr "Refundace byla úspěšně zaznamenána."
 
 #: src/components/routes/event/orders.tsx:80
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:322
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:323
 msgid "Refund Status"
 msgstr "Stav refundace"
 
@@ -15469,7 +15489,7 @@ msgstr "Vracet peníze, rušit s vrácením peněz a označovat objednávky jako
 #: src/components/modals/ProductPurchasesModal/index.tsx:248
 #: src/components/routes/event/orders.tsx:37
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:436
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:82
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:83
 #: src/ee/box-office/components/modals/BoxOfficeStatsModal/index.tsx:37
 #: src/ee/box-office/components/modals/BoxOfficeStatsModal/index.tsx:104
 msgid "Refunded"
@@ -15841,7 +15861,7 @@ msgstr "Odeslat znovu"
 msgid "Resend code"
 msgstr "Odeslat kód znovu"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:304
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:305
 msgid "Resend Confirmation"
 msgstr "Odeslat potvrzení znovu"
 
@@ -15878,7 +15898,7 @@ msgstr "Znovu odeslat pozvánku pro {displayName}"
 msgid "Resend order email"
 msgstr "Odeslat e-mail s objednávkou znovu"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:155
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:156
 msgid "Resend Ticket"
 msgstr "Odeslat vstupenku znovu"
 
@@ -16018,11 +16038,11 @@ msgstr "Zpět na událost"
 msgid "Return to Event Page"
 msgstr "Zpět na stránku události"
 
-#: src/components/routes/oauth/Connect/index.tsx:77
+#: src/components/routes/oauth/Connect/index.tsx:79
 msgid "Returning you to {leavingTo}…"
 msgstr "Vracíme vás na {leavingTo}…"
 
-#: src/components/routes/oauth/Connect/index.tsx:92
+#: src/components/routes/oauth/Connect/index.tsx:94
 msgid "Returns you to"
 msgstr "Vrátí vás na"
 
@@ -16778,7 +16798,7 @@ msgstr "Vyhledávání..."
 msgid "Seasonal"
 msgstr "Sezónní"
 
-#: src/components/common/AttendeeTicket/index.tsx:133
+#: src/components/common/AttendeeTicket/index.tsx:169
 #: src/components/modals/ManageAttendeeModal/index.tsx:170
 #: src/ee/seating/components/ManualSeatField/index.tsx:42
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:339
@@ -17097,8 +17117,8 @@ msgstr "Vybrat vstupenku"
 msgid "Select tickets"
 msgstr "Vyberte vstupenky"
 
-#: src/components/common/OrganizerReportTable/index.tsx:328
-#: src/components/common/ReportTable/index.tsx:294
+#: src/components/common/OrganizerReportTable/index.tsx:322
+#: src/components/common/ReportTable/index.tsx:288
 msgid "Select time period"
 msgstr "Vyberte časové období"
 
@@ -17717,7 +17737,7 @@ msgstr "Zobrazit tuto otázku"
 msgid "Show tickets"
 msgstr "Zobrazit vstupenky"
 
-#: src/components/common/OrganizerReportTable/index.tsx:366
+#: src/components/common/OrganizerReportTable/index.tsx:360
 msgid "Showing {0} of {totalRows} records"
 msgstr "Zobrazeno {0} z {totalRows} záznamů"
 
@@ -18224,8 +18244,8 @@ msgstr "Něco se pokazilo. Zkuste to prosím znovu později."
 #: src/components/routes/auth/Login/index.tsx:132
 #: src/components/routes/auth/Register/index.tsx:81
 #: src/components/routes/my-tickets/index.tsx:162
-#: src/components/routes/oauth/Connect/index.tsx:63
-#: src/components/routes/oauth/Connect/index.tsx:70
+#: src/components/routes/oauth/Connect/index.tsx:65
+#: src/components/routes/oauth/Connect/index.tsx:72
 #: src/components/routes/product-widget/SelectProducts/index.tsx:383
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:79
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:30
@@ -18932,7 +18952,7 @@ msgstr "Webhook byl úspěšně aktualizován"
 
 #: src/components/common/ProgressStepper/index.tsx:20
 #: src/components/common/ProgressStepper/index.tsx:24
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:642
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:643
 msgid "Summary"
 msgstr "Souhrn"
 
@@ -19239,7 +19259,7 @@ msgstr "Text"
 msgid "Thank you for attending!"
 msgstr "Děkujeme za účast!"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:228
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:229
 msgid "Thank you. {registrantName}'s order is confirmed and their confirmation has been emailed to"
 msgstr "Děkujeme. Objednávka pro {registrantName} je potvrzena a potvrzení bylo odesláno e-mailem na"
 
@@ -19841,11 +19861,11 @@ msgstr "Tento seznam odbavení patří k termínu, který byl zrušen, takže ho
 msgid "This code will be used to track sales. Only letters, numbers, hyphens, and underscores allowed."
 msgstr "Tento kód bude použit ke sledování prodejů. Povolena jsou pouze písmena, číslice, pomlčky a podtržítka."
 
-#: src/components/routes/oauth/Connect/index.tsx:24
+#: src/components/routes/oauth/Connect/index.tsx:26
 msgid "This connection link doesn't work"
 msgstr "Tento odkaz pro připojení nefunguje"
 
-#: src/components/routes/oauth/Connect/index.tsx:24
+#: src/components/routes/oauth/Connect/index.tsx:26
 msgid "This connection request has expired"
 msgstr "Tento požadavek na připojení vypršel"
 
@@ -20071,7 +20091,7 @@ msgstr "Tato objednávka již byla zaplacena."
 msgid "This order has already been refunded."
 msgstr "U této objednávky již byla platba vrácena."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:421
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:422
 msgid "This order has been cancelled."
 msgstr "Tato objednávka byla zrušena."
 
@@ -20079,11 +20099,11 @@ msgstr "Tato objednávka byla zrušena."
 msgid "This order has expired. Please start again."
 msgstr "Platnost této objednávky vypršela. Začněte prosím znovu."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:440
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:441
 msgid "This order is being processed."
 msgstr "Tato objednávka se zpracovává."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:431
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:432
 msgid "This order is complete."
 msgstr "Tato objednávka je dokončena."
 
@@ -20188,7 +20208,7 @@ msgstr "Tato možnost přihlášení není k dispozici"
 msgid "This space is reserved for wheelchair users and guests with access needs."
 msgstr "Toto místo je vyhrazeno pro osoby na invalidním vozíku a hosty se zvláštními potřebami."
 
-#: src/components/common/AttendeeTicket/index.tsx:152
+#: src/components/common/AttendeeTicket/index.tsx:188
 msgid "This ticket is no longer valid"
 msgstr "Tato vstupenka již není platná"
 
@@ -20255,7 +20275,7 @@ msgstr "Při přihlášení zaškrtněte „Důvěřovat tomuto zařízení“ a
 msgid "ticket"
 msgstr "vstupenka"
 
-#: src/components/common/AttendeeTicket/index.tsx:130
+#: src/components/common/AttendeeTicket/index.tsx:166
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:442
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:580
 #: src/components/forms/ProductForm/index.tsx:227
@@ -20299,7 +20319,7 @@ msgstr "Držitelé vstupenek"
 msgid "Ticket Holders"
 msgstr "Držitelé vstupenek"
 
-#: src/components/common/AttendeeTicket/index.tsx:166
+#: src/components/common/AttendeeTicket/index.tsx:203
 msgid "Ticket ID"
 msgstr "ID vstupenky"
 
@@ -20307,7 +20327,7 @@ msgstr "ID vstupenky"
 msgid "Ticket logo"
 msgstr "Logo vstupenky"
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:22
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:23
 msgid "Ticket Not Found"
 msgstr "Vstupenka nenalezena"
 
@@ -20323,7 +20343,7 @@ msgstr "Náhled vstupenky pro"
 msgid "Ticket price"
 msgstr "Cena vstupenky"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:579
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:580
 msgid "Ticket resent successfully"
 msgstr "Vstupenka byla úspěšně odeslána znovu"
 
@@ -20519,7 +20539,7 @@ msgstr "Časový harmonogram"
 #: src/components/routes/auth/AcceptInvitation/index.tsx:243
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:147
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:146
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:393
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:394
 #: src/components/routes/settings/Account/index.tsx:96
 #: src/components/routes/settings/Profile/index.tsx:239
 msgid "Timezone"
@@ -20736,8 +20756,8 @@ msgstr "Zkuste jiný hledaný výraz nebo filtr"
 msgid "Try adjusting your filters to see more dates."
 msgstr "Zkuste upravit filtry, abyste viděli více termínů."
 
-#: src/components/common/OrganizerReportTable/index.tsx:273
-#: src/components/common/ReportTable/index.tsx:254
+#: src/components/common/OrganizerReportTable/index.tsx:267
+#: src/components/common/ReportTable/index.tsx:248
 #: src/components/routes/product-widget/SelectProducts/index.tsx:1121
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:54
 #: src/components/routes/settings/ApiKeys/index.tsx:189
@@ -20760,7 +20780,7 @@ msgstr "Zkusit znovu"
 msgid "Try another email"
 msgstr "Zkusit jiný e-mail"
 
-#: src/components/common/PoweredByFooter/index.tsx:76
+#: src/components/common/PoweredByFooter/index.tsx:91
 msgid "Try Hi.Events Free"
 msgstr "Vyzkoušet Hi.Events zdarma"
 
@@ -21148,7 +21168,7 @@ msgstr "Místo bez názvu"
 msgid "Unnamed venue"
 msgstr "Místo bez názvu"
 
-#: src/components/common/AttendeeTicket/index.tsx:92
+#: src/components/common/AttendeeTicket/index.tsx:128
 #: src/components/modals/ManageOrderModal/index.tsx:162
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:26
 msgid "Unpaid"
@@ -21688,7 +21708,7 @@ msgstr "Ověřovací e-mail byl odeslán. Zkontrolujte svou doručenou poštu."
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:216
 #: src/components/routes/admin/Attribution/index.tsx:198
 #: src/components/routes/admin/Dashboard/index.tsx:396
-#: src/components/routes/oauth/Connect/index.tsx:97
+#: src/components/routes/oauth/Connect/index.tsx:99
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:17
 msgid "Verified"
 msgstr "Ověřeno"
@@ -21848,7 +21868,7 @@ msgstr "Zobrazit stránku události"
 msgid "View Event Page"
 msgstr "Zobrazit stránku události"
 
-#: src/components/routes/oauth/Connect/index.tsx:128
+#: src/components/routes/oauth/Connect/index.tsx:130
 msgid "View events, tickets and sales, without changing anything."
 msgstr "Zobrazovat akce, vstupenky a prodeje, bez jakýchkoli změn."
 
@@ -21910,7 +21930,7 @@ msgstr "Zobrazit prodej"
 
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:59
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:72
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:124
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:125
 msgid "View Ticket"
 msgstr "Zobrazit vstupenku"
 
@@ -22029,6 +22049,10 @@ msgstr "Upozornění: Toto je výchozí konfigurace pro {0}. Změny ovlivní vš
 msgid "Warning: This is the system default configuration. Changes will affect all accounts that don't have a specific configuration assigned."
 msgstr "Upozornění: Toto je výchozí systémová konfigurace. Změny ovlivní všechny účty, které nemají přiřazenou vlastní konfiguraci."
 
+#: src/components/common/EmahPromotions/index.tsx:29
+msgid "We also rent out event equipment! Whether it's a small birthday party or a big open-air festival: get in touch now!"
+msgstr ""
+
 #: src/components/routes/product-widget/PaymentReturn/index.tsx:89
 msgid "We could not process your payment. Please try again or contact support."
 msgstr "Vaši platbu se nepodařilo zpracovat. Zkuste to prosím znovu nebo kontaktujte podporu."
@@ -22074,11 +22098,11 @@ msgstr "Momentálně se nám nepodařilo najít místa. Zkuste to prosím znovu.
 msgid "We couldn't find that many seats together. Try fewer seats or pick them on the map."
 msgstr "Nepodařilo se nám najít tolik míst vedle sebe. Zkuste méně míst nebo si je vyberte na plánku."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:621
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:622
 msgid "We couldn't find the order you're looking for. The link may have expired or the order details may have changed."
 msgstr "Objednávku, kterou hledáte, se nepodařilo najít. Odkaz mohl vypršet nebo se údaje o objednávce mohly změnit."
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:23
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:24
 msgid "We couldn't find the ticket you're looking for. The link may have expired or the ticket details may have changed."
 msgstr "Vstupenku, kterou hledáte, se nepodařilo najít. Odkaz mohl vypršet nebo se údaje o vstupence mohly změnit."
 
@@ -22673,9 +22697,9 @@ msgstr "X (Twitter)"
 msgid "year"
 msgstr "rok"
 
-#: src/components/common/OrganizerReportTable/index.tsx:59
+#: src/components/common/OrganizerReportTable/index.tsx:60
 #: src/components/common/PeriodSelector/index.tsx:38
-#: src/components/common/ReportTable/index.tsx:54
+#: src/components/common/ReportTable/index.tsx:55
 msgid "Year to date"
 msgstr "Od začátku roku"
 
@@ -22791,7 +22815,7 @@ msgstr "Další servisní poplatky a daně můžete nastavit v nastavení svého
 msgid "You can create a promo code which targets this product on the"
 msgstr "Promo kód zaměřený na tento produkt můžete vytvořit na"
 
-#: src/components/routes/oauth/Connect/index.tsx:167
+#: src/components/routes/oauth/Connect/index.tsx:169
 msgid "You can disconnect it at any time from Settings → API keys."
 msgstr "Kdykoli ji můžete odpojit v Nastavení → API klíče."
 
@@ -23010,7 +23034,7 @@ msgstr "Data a harmonogram nastavíte po vytvoření události."
 msgid "You're changing session times"
 msgstr "Měníte časy termínů"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:196
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:197
 msgid "You're going to {0}!"
 msgstr "Jdete na {0}!"
 
@@ -23247,11 +23271,11 @@ msgstr "Vaše nové heslo musí mít alespoň 8 znaků."
 msgid "Your new recovery codes"
 msgstr "Vaše nové záložní kódy"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:663
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:664
 msgid "Your order details have been updated. A confirmation email has been sent to the new email address."
 msgstr "Údaje o vaší objednávce byly aktualizovány. Na novou e-mailovou adresu byl odeslán potvrzovací e-mail."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:197
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:198
 msgid "Your order has been cancelled"
 msgstr "Vaše objednávka byla zrušena"
 
@@ -23259,7 +23283,7 @@ msgstr "Vaše objednávka byla zrušena"
 msgid "Your order has been cancelled."
 msgstr "Vaše objednávka byla zrušena."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:199
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:200
 msgid "Your order is awaiting payment"
 msgstr "Vaše objednávka čeká na platbu"
 
@@ -23351,7 +23375,7 @@ msgstr "Vaše místa jsou po dobu čekání na platbu rezervována až {0}. Poku
 msgid "Your places are held until {0}. Whoever has the link can pay, or you can still pay yourself below."
 msgstr "Vaše místa jsou rezervována do {0}. Zaplatit může kdokoli s odkazem, nebo můžete stále zaplatit sami níže."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:238
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:239
 msgid "Your places are reserved. The organizer will confirm your order once your payment arrives."
 msgstr "Vaše místa jsou rezervována. Organizátor vaši objednávku potvrdí, jakmile dorazí vaše platba."
 
@@ -23403,7 +23427,7 @@ msgstr "Samotný váš účet Stripe tím není dotčen a žádná data se neztr
 msgid "Your team can now sign in with {providerName}"
 msgstr "Váš tým se nyní může přihlašovat přes {providerName}"
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:56
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:57
 msgid "Your ticket for"
 msgstr "Vaše vstupenka na"
 
