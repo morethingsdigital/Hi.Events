@@ -10,6 +10,17 @@ import {
     QueryFilters,
 } from "../types";
 import {queryParamsHelper} from "../utilites/queryParamsHelper";
+import axios from "axios";
+
+// EMAH: mirror every public check-in and check-out to the external visitor counter.
+// A failing counter is only logged and never blocks the check-in.
+const VISITOR_COUNTER_API_URL = 'https://visitors.emahevents.de/api';
+
+const notifyVisitorCounter = async (endpoint: 'checkin' | 'checkout', payload: object) => {
+    await axios.post(`${VISITOR_COUNTER_API_URL}/${endpoint}`, payload).catch((error) => {
+        console.warn('Check-in counter API failed', error);
+    });
+};
 
 export const publicCheckInClient = {
     getCheckInList: async (checkInListShortId: IdParam) => {
@@ -42,10 +53,20 @@ export const publicCheckInClient = {
                 }
             ]
         });
+
+        await notifyVisitorCounter('checkin', {
+            attendee_public_ids: [attendeePublicId],
+            // The counter was built against the pre-v2 payload, where product_id was called ticket_id
+            checkin_data: response.data.data?.map((checkIn) => ({...checkIn, ticket_id: checkIn.product_id})),
+        });
+
         return response.data;
     },
     deleteCheckIn: async (checkInListShortId: IdParam, checkInShortId: IdParam) => {
         const response = await publicApi.delete<GenericDataResponse<PublicCheckIn>>(`/check-in-lists/${checkInListShortId}/check-ins/${checkInShortId}`);
+
+        await notifyVisitorCounter('checkout', {checkInShortId});
+
         return response.data;
     },
 };
