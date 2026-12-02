@@ -1,50 +1,30 @@
-import {Navigate, Outlet} from "react-router-dom";
-import classes from "./Auth.module.scss";
-import {t} from "@lingui/macro";
+import {Navigate, Outlet, useLocation} from "react-router";
 import {useGetMe} from "../../../queries/useGetMe.ts";
-import {PoweredByFooter} from "../../common/PoweredByFooter";
-import {LanguageSwitcher} from "../../common/LanguageSwitcher";
+import {useEffect} from "react";
+import {captureUtmData} from "../../../utilites/utm.ts";
+import {TWO_FACTOR_SETUP_PATH} from "../../../api/client.ts";
+import {AuthShell} from "./AuthShell.tsx";
+
+const SIGNED_IN_PATHS = [TWO_FACTOR_SETUP_PATH, '/auth/accept-invitation'];
 
 const AuthLayout = () => {
     const me = useGetMe();
-    if (me.isSuccess) {
-        return <Navigate to={'/manage/events'}/>
+    const location = useLocation();
+
+    useEffect(() => {
+        captureUtmData();
+    }, []);
+
+    const allowsSignedInUsers = SIGNED_IN_PATHS.some(path => location.pathname.startsWith(path));
+
+    if (me.isSuccess && !allowsSignedInUsers) {
+        return <Navigate to={me.data?.two_factor_setup_required ? TWO_FACTOR_SETUP_PATH : '/manage/events'} />
     }
 
     return (
-        <>
-            <header>
-                <div className={classes.languageSwitcher}>
-                    <LanguageSwitcher/>
-                </div>
-
-            </header>
-            <main className={classes.container}>
-                <div className={classes.logo}>
-                    <img src={'/logo-dark.svg'} alt={t`hi.events logo`}/>
-                </div>
-                <div className={classes.wrapper}>
-                    <Outlet/>
-                    {
-                        /*
-                        * (c) Hi.Events Ltd 2024
-                        *
-                        * PLEASE NOTE:
-                        *
-                        * Hi.Events is licensed under the GNU Affero General Public License (AGPL) version 3.
-                        *
-                        * You can find the full license text at: https://github.com/HiEventsDev/hi.events/blob/main/LICENCE
-                        *
-                        * In accordance with Section 7(b) of the AGPL, we ask that you retain the "Powered by Hi.Events" notice.
-                        *
-                        * If you wish to remove this notice, a commercial license is available at: https://hi.events/licensing
-                        */
-                    }
-                    <PoweredByFooter/>
-                </div>
-            </main>
-        </>
-
+        <AuthShell>
+            <Outlet />
+        </AuthShell>
     );
 };
 

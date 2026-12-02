@@ -3,11 +3,8 @@
 namespace HiEvents\Repository\Interfaces;
 
 use HiEvents\DomainObjects\QuestionAnswerDomainObject;
-use HiEvents\Repository\Eloquent\BaseRepository;
 
 /**
- * @extends BaseRepository<QuestionAnswerDomainObject>
+ * @extends RepositoryInterface<QuestionAnswerDomainObject>
  */
-interface QuestionAnswerRepositoryInterface extends RepositoryInterface
-{
-}
+interface QuestionAnswerRepositoryInterface extends RepositoryInterface {}

@@ -1,71 +1,86 @@
-@php use HiEvents\Helper\DateHelper; @endphp
-@php /** @uses /backend/app/Mail/OrderSummary.php */ @endphp
+@php use Carbon\Carbon; use HiEvents\Helper\DateHelper; @endphp
 @php /** @var \HiEvents\DomainObjects\EventDomainObject $event */ @endphp
 @php /** @var \HiEvents\DomainObjects\EventSettingDomainObject $eventSettings */ @endphp
 @php /** @var \HiEvents\DomainObjects\OrganizerDomainObject $organizer */ @endphp
-@php /** @var \HiEvents\DomainObjects\AttendeeDomainObject $attendee */ @endphp
-@php /** @var string $ticketUrl */ @endphp
+@php /** @var \HiEvents\DomainObjects\OrderDomainObject $order */ @endphp
+@php /** @var array<int, array{attendee: \HiEvents\DomainObjects\AttendeeDomainObject, occurrence: ?\HiEvents\DomainObjects\EventOccurrenceDomainObject, startDate: ?string, endDate: ?string, venueName: ?string, addressString: ?string, ticketUrl: string}> $tickets */ @endphp
+@php /** @var \HiEvents\Services\Domain\Lineup\DTO\EmailLineupHighlightsDTO|null $lineup */ @endphp
 @php /** @see \HiEvents\Mail\Attendee\AttendeeTicketMail */ @endphp
+
+@php
+    $tz = $event->getTimezone();
+
+    $formatDateTime = static fn(?string $utc) => $utc
+        ? (new Carbon(DateHelper::convertFromUTC($utc, $tz)))->format('D, M j, Y · g:i A')
+        : null;
+    $formatTime = static fn(?string $utc) => $utc
+        ? (new Carbon(DateHelper::convertFromUTC($utc, $tz)))->format('g:i A')
+        : null;
+@endphp
 
 <x-mail::message>
 # {{ __('You\'re going to') }} {{ $event->getTitle() }}! 🎉
-<br>
-<br>
+
+@if($order->isOrderAwaitingOfflinePayment())
+<div style="border-radius: 4px; background-color: #f8d7da; color: #842029; margin-bottom: 1.5rem; padding: 1rem;">
+<p>
+{{ __('ℹ️ Your order is pending payment. Tickets have been issued but will not be valid until payment is received.') }}
+</p>
+</div>
+@endif
 
 {{ __('Please find your ticket details below.') }}
 
-<x-mail::button :url="$ticketUrl">
+@foreach($tickets as $ticket)
+@php
+    $attendee = $ticket['attendee'];
+    $occurrence = $ticket['occurrence'];
+    $venueName = $ticket['venueName'];
+    $addressString = $ticket['addressString'];
+    $displayStart = $ticket['startDate'];
+    $displayEnd = $ticket['endDate'];
+
+    $startFormatted = $formatDateTime($displayStart);
+    $endFormatted = null;
+    if ($displayStart && $displayEnd) {
+        $sameDay = substr($displayStart, 0, 10) === substr($displayEnd, 0, 10);
+        $endFormatted = $sameDay ? $formatTime($displayEnd) : $formatDateTime($displayEnd);
+    }
+
+    $productTitle = $attendee->getProduct()?->getTitle();
+@endphp
+@if($startFormatted || $venueName || $addressString || $productTitle)
+<div style="border: 1px solid #e5e7eb; border-radius: 6px; padding: 16px; margin: 16px 0; line-height: 1.6;">
+@if($startFormatted)
+<strong>{{ __('Date & Time:') }}</strong> {{ $startFormatted }}@if($endFormatted) – {{ $endFormatted }}@endif<br>
+@if($occurrence?->getLabel())
+<strong>{{ __('Session:') }}</strong> {{ $occurrence->getLabel() }}<br>
+@endif
+@endif
+@if($venueName || $addressString)
+<strong>{{ __('Location:') }}</strong> {{ trim(($venueName ? $venueName . ($addressString ? ', ' : '') : '') . ($addressString ?? '')) }}<br>
+@endif
+@if($productTitle)
+<strong>{{ __('Ticket:') }}</strong> {{ $productTitle }}<br>
+@endif
+@if($attendee->getSeatLabel())
+<strong>{{ __('Seat:') }}</strong> {{ $attendee->getSeatLabel() }}<br>
+@endif
+<strong>{{ __('Attendee:') }}</strong> {{ trim($attendee->getFirstName() . ' ' . $attendee->getLastName()) }}
+</div>
+@endif
+
+<x-mail::button :url="$ticket['ticketUrl']">
 {{ __('View Ticket') }}
 </x-mail::button>
+
+@endforeach
+@include('emails.partials.lineup-highlights', ['lineup' => $lineup])
 
 {{ __('If you have any questions or need assistance, please reply to this email or contact the event organizer') }}
 {{ __('at') }} <a href="mailto:{{$eventSettings->getSupportEmail()}}">{{$eventSettings->getSupportEmail()}}</a>.
 
 {{ __('Best regards,') }}<br>
-{{ config('app.name') }}
+{{ $organizer->getName() ?: config('app.name') }}
 
-<script type="application/ld+json">
-        {
-  "@context": "http://schema.org",
-  "@type": "EventReservation",
-  "reservationNumber": "{{ $attendee->getPublicId() }}",
-  "reservationStatus": "http://schema.org/Confirmed",
-  "underName": {
-    "@type": "Person",
-    "name": "{{ $attendee->getFirstName() }} {{ $attendee->getLastName() }}"
-  },
-  "reservationFor": {
-    "@type": "Event",
-    "name": "{{ $event->getTitle() }}",
-    "performer": {
-      "@type": "Organization",
-      "name": "{{ $organizer->getName() }}",
-    },
-    "startDate": "{{ DateHelper::convertFromUTC($event->getStartDate(), $event->getTimezone()) }}",
-
-    @if($event->getEndDate())
-      "endDate": "{{ DateHelper::convertFromUTC($event->getEndDate(), $event->getTimezone()) }}",
-    @endif
-
-    @if ($eventSettings->getLocationDetails())
-    "location": {
-      "@type": "Place",
-      "name": "{{ $eventSettings->getAddress()->venue_name }}",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "{{ $eventSettings->getAddress()->address_line_1 . ' ' . $eventSettings->getAddress()->address_line_2 }}",
-        "addressLocality": "{{ $eventSettings->getAddress()->city }}",
-        "addressRegion": "{{ $eventSettings->getAddress()->state_or_region }}",
-        "postalCode": "{{ $eventSettings->getAddress()->zip_or_postal_code }}",
-        "addressCountry": "{{ $eventSettings->getAddress()->country }}"
-      }
-    }
-  },
-  @endif
-
-  "ticketToken": "qrCode:{{ $attendee->getPublicId() }}",
-  "ticketNumber": "{{ $attendee->getPublicId() }}",
-  "ticketPrintUrl": "{{ $ticketUrl }}",
-}
-</script>
 </x-mail::message>

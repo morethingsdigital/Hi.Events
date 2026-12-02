@@ -1,4 +1,4 @@
-import {useNavigate, useParams} from "react-router-dom";
+import {useNavigate, useParams} from "react-router";
 import {useGetMe} from "../../../../queries/useGetMe";
 import {Card} from "../../../common/Card";
 import {showError, showSuccess} from "../../../../utilites/notifications";
@@ -32,7 +32,7 @@ const ConfirmEmailAddress = () => {
     useEffect(() => confirmEmail(), [isFetched]);
 
     return (
-        <Card style={{marginTop: 'var(--tk-spacing-lg)'}}>
+        <Card style={{marginTop: 'var(--hi-spacing-lg)'}}>
             <p>{t`Confirming email address...`}</p>
         </Card>
     );

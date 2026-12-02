@@ -1,11 +1,11 @@
-import {CheckInListRequest, GenericModalProps, IdParam, Ticket} from "../../../types.ts";
-import {Modal} from "../../common/Modal";
+import {CheckInListRequest, EventType, GenericModalProps, IdParam, ProductCategory} from "../../../types.ts";
+import {Modal, ModalFooter} from "../../common/Modal";
 import {t} from "@lingui/macro";
 import {CheckInListForm} from "../../forms/CheckInListForm";
 import {useForm} from "@mantine/form";
 import {Alert, Button, Center, Loader} from "@mantine/core";
 import {showSuccess} from "../../../utilites/notifications.tsx";
-import {useParams} from "react-router-dom";
+import {useParams} from "react-router";
 import {useFormErrorResponseHandler} from "../../../hooks/useFormErrorResponseHandler.tsx";
 import {useGetEvent} from "../../../queries/useGetEvent.ts";
 import {useEditCheckInList} from "../../../mutations/useEditCheckInList.ts";
@@ -34,7 +34,11 @@ export const EditCheckInListModal = ({
             expires_at: '',
             activates_at: '',
             description: '',
-            ticket_ids: [],
+            product_ids: [],
+            event_occurrence_id: null,
+            public_show_attendee_notes: true,
+            public_show_question_answers: true,
+            public_show_order_details: true,
         }
     });
     const editMutation = useEditCheckInList();
@@ -60,7 +64,11 @@ export const EditCheckInListModal = ({
                 description: checkInList.description,
                 expires_at: utcToTz(checkInList.expires_at, event.timezone),
                 activates_at: utcToTz(checkInList.activates_at, event.timezone),
-                ticket_ids: checkInList.tickets?.map(ticket => String(ticket.id)),
+                product_ids: checkInList.products?.map(product => String(product.id)),
+                event_occurrence_id: checkInList.event_occurrence_id ?? null,
+                public_show_attendee_notes: checkInList.public_show_attendee_notes ?? true,
+                public_show_question_answers: checkInList.public_show_question_answers ?? true,
+                public_show_order_details: checkInList.public_show_order_details ?? true,
             });
         }
     }, [checkInList]);
@@ -82,14 +90,23 @@ export const EditCheckInListModal = ({
 
             {event && checkInList && (
                 <form onSubmit={form.onSubmit(handleSubmit)}>
-                    <CheckInListForm form={form} tickets={event.tickets as Ticket[]}/>
-                    <Button
-                        type={'submit'}
-                        fullWidth
-                        loading={editMutation.isPending}
-                    >
-                        {t`Edit Check-In List`}
-                    </Button>
+                    <CheckInListForm
+                        form={form}
+                        productCategories={event.product_categories as ProductCategory[]}
+                        eventType={event.type as EventType}
+                        occurrences={event.occurrences}
+                        timezone={event.timezone}
+                        hideIntro
+                    />
+                    <ModalFooter>
+                        <Button variant="default" onClick={onClose}>{t`Cancel`}</Button>
+                        <Button
+                            type={'submit'}
+                            loading={editMutation.isPending}
+                        >
+                            {t`Save Changes`}
+                        </Button>
+                    </ModalFooter>
                 </form>
             )}
         </Modal>

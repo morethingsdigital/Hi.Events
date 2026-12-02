@@ -3,43 +3,43 @@
 namespace HiEvents\Http\Actions\Attendees;
 
 use HiEvents\DomainObjects\Generated\AttendeeDomainObjectAbstract;
-use HiEvents\DomainObjects\TicketDomainObject;
-use HiEvents\DomainObjects\TicketPriceDomainObject;
+use HiEvents\DomainObjects\ProductDomainObject;
+use HiEvents\DomainObjects\ProductPriceDomainObject;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
 use HiEvents\Resources\Attendee\AttendeeCheckinLimitedResourcePublic;
-use HiEvents\Resources\Attendee\AttendeeResourcePublic;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
 
+/**
+ * EMAH: limited ticket info for a scanned attendee (looked up by the public ID in the QR code),
+ * used by the external visitor counter.
+ */
 class GetAttendeeTicketInfoActionPublic extends BaseAction
 {
-    private AttendeeRepositoryInterface $attendeeRepository;
-
-    public function __construct(AttendeeRepositoryInterface $attendeeRepository)
-    {
-        $this->attendeeRepository = $attendeeRepository;
+    public function __construct(
+        private readonly AttendeeRepositoryInterface $attendeeRepository,
+    ) {
     }
 
-    /**
-     * @todo move to handler
-     */
     public function __invoke(string $attendeePublicId): JsonResponse|Response
     {
         $attendee = $this->attendeeRepository
             ->loadRelation(new Relationship(
-                domainObject: TicketDomainObject::class,
+                domainObject: ProductDomainObject::class,
                 nested: [
                     new Relationship(
-                        domainObject: TicketPriceDomainObject::class,
+                        domainObject: ProductPriceDomainObject::class,
                     ),
-                ], name: 'ticket'))
+                ],
+                name: 'product',
+            ))
             ->findFirstWhere([
-                AttendeeDomainObjectAbstract::PUBLIC_ID => $attendeePublicId
+                AttendeeDomainObjectAbstract::PUBLIC_ID => $attendeePublicId,
             ]);
 
-        if (!$attendee) {
+        if (! $attendee) {
             return $this->notFoundResponse();
         }
 

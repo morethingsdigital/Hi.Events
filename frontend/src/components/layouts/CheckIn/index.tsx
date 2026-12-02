@@ -1,207 +1,88 @@
-import {useParams} from "react-router-dom";
+import {useParams} from "react-router";
 import {useGetCheckInListPublic} from "../../../queries/useGetCheckInListPublic.ts";
-import {useState} from "react";
-import {useDebouncedValue, useDisclosure, useNetwork} from "@mantine/hooks";
-import {Attendee, QueryFilters} from "../../../types.ts";
-import {showError, showSuccess} from "../../../utilites/notifications.tsx";
+import {useEffect, useState} from "react";
+import {useDisclosure, useNetwork} from "@mantine/hooks";
+import {EventOccurrenceStatus, EventType} from "../../../types.ts";
 import {t, Trans} from "@lingui/macro";
-import {AxiosError} from "axios";
 import classes from "./CheckIn.module.scss";
-import {ActionIcon, Button, Loader, Modal, Progress} from "@mantine/core";
-import {SearchBar} from "../../common/SearchBar";
-import {IconInfoCircle, IconQrcode, IconTicket} from "@tabler/icons-react";
-import {QRScannerComponent} from "../../common/AttendeeCheckInTable/QrScanner.tsx";
-import {useGetCheckInListAttendees} from "../../../queries/useGetCheckInListAttendeesPublic.ts";
-import {useCreateCheckInPublic} from "../../../mutations/useCreateCheckInPublic.ts";
-import {useDeleteCheckInPublic} from "../../../mutations/useDeleteCheckInPublic.ts";
+import {ActionIcon} from "@mantine/core";
+import {IconCalendarEvent, IconChartBar, IconInfoCircle, IconQrcode, IconSearch, IconWifiOff} from "@tabler/icons-react";
+import {formatDateWithLocale} from "../../../utilites/dates.ts";
+import {useGetCheckInListStatsPublic} from "../../../queries/useGetCheckInListStatsPublic.ts";
 import {NoResultsSplash} from "../../common/NoResultsSplash";
 import {Countdown} from "../../common/Countdown";
 import Truncate from "../../common/Truncate";
-import {Header} from "../../common/Header";
-import axios from 'axios';
+import {isSsr} from "../../../utilites/helpers.ts";
+import {CheckInInfoModal} from "../../common/CheckIn/CheckInInfoModal";
+import {CheckInDescriptionModal} from "../../common/CheckIn/CheckInDescriptionModal";
+import {BottomNav, BottomNavTab} from "./BottomNav.tsx";
+import {ScanTab} from "./tabs/ScanTab.tsx";
+import {SearchTab} from "./tabs/SearchTab.tsx";
+import {StatsTab} from "./tabs/StatsTab.tsx";
+import {OccurrenceFilterPill} from "./OccurrenceFilterPill.tsx";
+import {CheckInModals} from "./CheckInModals.tsx";
+import {useCheckInController} from "../../../hooks/useCheckInController.tsx";
+import {useHashTab} from "../../../hooks/useHashTab.ts";
+
+type CheckInTab = "scan" | "search" | "stats";
+
+const CHECK_IN_TABS: readonly CheckInTab[] = ["scan", "search", "stats"];
 
 const CheckIn = () => {
     const networkStatus = useNetwork();
     const {checkInListShortId} = useParams();
     const CheckInListQuery = useGetCheckInListPublic(checkInListShortId);
     const checkInList = CheckInListQuery?.data?.data;
-    const [searchQuery, setSearchQuery] = useState('');
-    const [searchQueryDebounced] = useDebouncedValue(searchQuery, 200);
-    const [qrScannerOpen, setQrScannerOpen] = useState(false);
+    const event = checkInList?.event;
+
+    const [activeTab, setActiveTab] = useHashTab(CHECK_IN_TABS, "scan");
+    const [descriptionModalOpen, setDescriptionModalOpen] = useState(false);
     const [infoModalOpen, infoModalHandlers] = useDisclosure(false, {
-            onOpen: () => {
-                CheckInListQuery.refetch();
-            }
-        }
-    );
-    const tickets = checkInList?.tickets;
-    const queryFilters: QueryFilters = {
-        pageNumber: 1,
-        query: searchQueryDebounced,
-        perPage: 100,
-        filterFields: {
-            status: {operator: 'eq', value: 'ACTIVE'},
+        onOpen: () => {
+            CheckInListQuery.refetch();
         },
-    };
-    const attendeesQuery = useGetCheckInListAttendees(
+    });
+
+    const controller = useCheckInController({
         checkInListShortId,
-        queryFilters,
-        checkInList?.is_active && !checkInList?.is_expired,
+        checkInList,
+        hidListeningEnabled: activeTab === "scan",
+    });
+
+    const progressStatsQuery = useGetCheckInListStatsPublic(
+        checkInListShortId,
+        !!checkInList?.is_active && !checkInList?.is_expired && controller.showOccurrenceFilter && controller.occurrenceFilter !== null,
+        controller.occurrenceFilter,
     );
-    const attendees = attendeesQuery?.data?.data;
-    const checkInMutation = useCreateCheckInPublic(queryFilters);
-    const deleteCheckInMutation = useDeleteCheckInPublic(queryFilters);
 
-    const handleCheckInToggle = (attendee: Attendee) => {
-        if (attendee.check_in) {
-            deleteCheckInMutation.mutate({
-                checkInListShortId: checkInListShortId,
-                checkInShortId: attendee.check_in.short_id,
-            }, {
-                onSuccess: () => {
-                    showSuccess(<Trans>{attendee.first_name} <b>checked out</b> successfully</Trans>);
-                },
-                onError: (error) => {
-                    if (!networkStatus.online) {
-                        showError(t`You are offline`);
-                        return;
-                    }
-
-                    showError(error?.response?.data.message || t`Unable to check out attendee`);
-                }
-            })
-            return;
+    useEffect(() => {
+        if (isSsr()) return;
+        if (!checkInListShortId) return;
+        if (!checkInList?.description) return;
+        const key = `checkInDescriptionSeen:${checkInListShortId}`;
+        if (!localStorage.getItem(key)) {
+            setDescriptionModalOpen(true);
         }
+    }, [checkInListShortId, checkInList?.description]);
 
-        checkInMutation.mutate({
-                checkInListShortId: checkInListShortId,
-                attendeePublicId: attendee.public_id,
-            }, {
-                onSuccess: ({errors}) => {
-                    // Show error if there is an error for this specific attendee
-                    // It's a bulk endpoint, so even if there's an error it returns a 200
-                    if (errors && errors[attendee.public_id]) {
-                        showError(errors[attendee.public_id]);
-                        return;
-                    }
-
-                    showSuccess(<Trans>{attendee.first_name} <b>checked in</b> successfully</Trans>);
-                },
-                onError: (error) => {
-                    if (!networkStatus.online) {
-                        showError(t`You are offline`);
-                        return;
-                    }
-
-                    if (error instanceof AxiosError) {
-                        showError(error?.response?.data.message || t`Unable to check in attendee`);
-                    }
-                }
-            }
-        )
-    }
-
-    const handleQrCheckIn = (attendeePublicId: string, onRequestComplete: (didSucceed: boolean) => void, onFailure: () => void) => {
-        checkInMutation.mutate({
-            checkInListShortId: checkInListShortId,
-            attendeePublicId: attendeePublicId,
-        }, {
-            onSuccess: ({errors}) => {
-                if (onRequestComplete) {
-                    onRequestComplete(!(errors && errors[attendeePublicId]))
-                }
-                // Show error if there is an error for this specific attendee
-                // It's a bulk endpoint, so even if there's an error it returns a 200
-                if (errors && errors[attendeePublicId]) {
-                    showError(errors[attendeePublicId]);
-                    return;
-                }
-
-                showSuccess(t`Checked in successfully`);
-            },
-            onError: (error) => {
-                onFailure();
-
-                if (!networkStatus.online) {
-                    showError(t`You are offline`);
-                    return;
-                }
-
-                if (error instanceof AxiosError) {
-                    showError(error?.response?.data.message || t`Unable to check in attendee`);
-                }
-            }
-        })
-    }
-
-    const Attendees = () => {
-        const Container = () => {
-            if (attendeesQuery.isFetching || !attendees || !tickets) {
-                return (
-                    <div className={classes.loading}>
-                        <Loader size={40}/>
-                    </div>
-                )
-            }
-
-            if (attendees.length === 0) {
-                return (
-                    <div className={classes.noResults}>
-                        No attendees to show.
-                    </div>
-                );
-            }
-
-            return (
-                <div className={classes.attendees}>
-                    {attendees.map(attendee => {
-                        return (
-                            <div className={classes.attendee} key={attendee.public_id}>
-                                <div className={classes.details}>
-                                    <div>
-                                        {attendee.first_name} {attendee.last_name}
-                                    </div>
-                                    <div>
-                                        <b>{attendee.public_id}</b>
-                                    </div>
-                                    <div className={classes.ticket}>
-                                       <IconTicket size={15}/> {tickets.find(ticket => ticket.id === attendee.ticket_id)?.title}
-                                    </div>
-                                </div>
-                                <div className={classes.actions}>
-                                    <Button
-                                        onClick={() => handleCheckInToggle(attendee)}
-                                        disabled={checkInMutation.isPending || deleteCheckInMutation.isPending}
-                                        loading={checkInMutation.isPending || deleteCheckInMutation.isPending}
-                                        color={attendee.check_in ? 'red' : 'teal'}
-                                    >
-                                        {attendee.check_in ? t`Check Out` : t`Check In`}
-                                    </Button>
-                                    {/*{attendee.check_in && (*/}
-                                    {/*    <div style={{color: 'gray', fontSize: 12, marginTop: 10}}>*/}
-                                    {/*        checked in {relativeDate(attendee.check_in.checked_in_at)}*/}
-                                    {/*    </div>*/}
-                                    {/*)}*/}
-                                </div>
-                            </div>
-                        )
-                    })}
-                </div>
-            )
+    const dismissDescription = () => {
+        setDescriptionModalOpen(false);
+        if (!isSsr() && checkInListShortId) {
+            localStorage.setItem(`checkInDescriptionSeen:${checkInListShortId}`, "1");
         }
+    };
 
-        return (
-            <div style={{position: 'relative'}}>
-                <Container/>
-            </div>
-        );
-    }
+    const tabs: BottomNavTab<CheckInTab>[] = [
+        {id: "scan", label: t`Scan`, icon: <IconQrcode size={22} stroke={1.7}/>},
+        {id: "search", label: t`Search`, icon: <IconSearch size={20} stroke={1.8}/>},
+        {id: "stats", label: t`Stats`, icon: <IconChartBar size={20} stroke={1.8}/>},
+    ];
 
-    if (CheckInListQuery.error && CheckInListQuery.error.response?.status === 404) {
+    if (CheckInListQuery.error && (CheckInListQuery.error as any).response?.status === 404) {
         return (
             <NoResultsSplash
                 heading={t`Check-in list not found`}
-                imageHref={'/blank-slate/check-in-lists.svg'}
+                imageHref={"/blank-slate/check-in-lists.svg"}
                 subHeading={(
                     <>
                         <p>
@@ -209,14 +90,14 @@ const CheckIn = () => {
                         </p>
                     </>
                 )}
-            />)
+            />);
     }
 
     if (checkInList?.is_expired) {
         return (
             <NoResultsSplash
                 heading={t`Check-in list has expired`}
-                imageHref={'/blank-slate/check-in-lists.svg'}
+                imageHref={"/blank-slate/check-in-lists.svg"}
                 subHeading={(
                     <>
                         <p>
@@ -226,21 +107,43 @@ const CheckIn = () => {
                         </p>
                     </>
                 )}
-            />)
+            />);
+    }
+
+    if (checkInList?.event_occurrence?.status === EventOccurrenceStatus.CANCELLED) {
+        return (
+            <NoResultsSplash
+                heading={t`Session cancelled`}
+                imageHref={"/blank-slate/check-in-lists.svg"}
+                subHeading={(
+                    <>
+                        <p>
+                            <Trans>
+                                This check-in list is scoped to a session that has been cancelled, so it can no longer be used for check-ins.
+                            </Trans>
+                        </p>
+                        <p>
+                            <Trans>
+                                Create a new check-in list for an active session, or contact the organizer if you think this is a mistake.
+                            </Trans>
+                        </p>
+                    </>
+                )}
+            />);
     }
 
     if (checkInList && !checkInList?.is_active) {
         return (
             <NoResultsSplash
                 heading={t`Check-in list is not active`}
-                imageHref={'/blank-slate/check-in-lists.svg'}
+                imageHref={"/blank-slate/check-in-lists.svg"}
                 subHeading={(
                     <>
                         <p>
                             {t`This check-in list is not yet active and is not available for check-ins.`}
                         </p>
                         <p>
-                            Check-in list will activate in{' '}<br/>
+                            Check-in list will activate in{" "}<br/>
                             <b>
                                 <Countdown
                                     targetDate={checkInList.activates_at as string}
@@ -248,126 +151,132 @@ const CheckIn = () => {
                                 />
                             </b>
                         </p>
-
                     </>
                 )}
-            />)
+            />);
     }
 
+    const filteredStats = progressStatsQuery.data?.data;
+    const totalAttendees = filteredStats?.total_attendees ?? checkInList?.total_attendees ?? 0;
+    const checkedInCount = filteredStats?.checked_in_attendees ?? checkInList?.checked_in_attendees ?? 0;
+
     return (
-        <div className={classes.container}>
-            <Header
-                fullWidth
-                rightContent={(
-                    <>
-                        {!networkStatus.online && (
-                            <div className={classes.offline}>
-                                {/*<IconNetworkOff color={'red'}/>*/}
-                            </div>
-                        )}
-                        <ActionIcon
-                            onClick={() => infoModalHandlers.open()}
-                        >
-                            <IconInfoCircle/>
-                        </ActionIcon>
-                    </>
-                )}/>
-            <div className={classes.header}>
-                <div>
-                    <h4 className={classes.title}>
-                        <Truncate text={checkInList?.name} length={30}/>
-                    </h4>
-                </div>
-                <div className={classes.search}>
-                    <div className={classes.searchBar}>
-                        <SearchBar
-                            className={classes.searchInput}
-                            mb={20}
-                            value={searchQuery}
-                            onChange={(event) => setSearchQuery(event.target.value)}
-                            onClear={() => setSearchQuery('')}
-                            placeholder={t`Seach by name, order #, attendee # or email...`}
-                        />
-                        <Button variant={'light'} size={'md'} className={classes.scanButton}
-                                onClick={() => setQrScannerOpen(true)} leftSection={<IconQrcode/>}>
-                            {t`Scan QR Code`}
-                        </Button>
-                        <ActionIcon aria-label={t`Scan QR Code`} variant={'light'} size={'xl'}
-                                    className={classes.scanIcon}
-                                    onClick={() => setQrScannerOpen(true)}>
-                            <IconQrcode size={32}/>
-                        </ActionIcon>
+        <div className={classes.app}>
+            <header className={classes.topBar}>
+                <div className={classes.topBarMain}>
+                    <div className={classes.topLabel}>{t`Check-in`}</div>
+                    <div className={classes.topTitle}>
+                        <Truncate text={checkInList?.name ?? ""} length={26}/>
                     </div>
-                </div>
-            </div>
-            <Attendees/>
-            {qrScannerOpen && (
-                <Modal.Root
-                    opened
-                    onClose={() => setQrScannerOpen(false)}
-                    fullScreen
-                    radius={0}
-                    transitionProps={{transition: 'fade', duration: 200}}
-                    padding={'none'}
-                >
-                    <Modal.Overlay/>
-                    <Modal.Content>
-                        <QRScannerComponent
-                            onCheckIn={handleQrCheckIn}
-                            onClose={() => setQrScannerOpen(false)}
-                        />
-                    </Modal.Content>
-                </Modal.Root>
-            )}
-            {infoModalOpen && (
-                <Modal.Root
-                    opened
-                    radius={0}
-                    onClose={infoModalHandlers.close}
-                    transitionProps={{transition: 'fade', duration: 200}}
-                    padding={'none'}
-                >
-                    <Modal.Overlay/>
-
-                    <Modal.Content>
-                        <Modal.Header>
-                            <Modal.Title>
-                                <Truncate text={checkInList?.name} length={30}/> </Modal.Title>
-                            <Modal.CloseButton/>
-                        </Modal.Header>
-                        <div className={classes.infoModal}>
-                            <div className={classes.checkInCount}>
-                                {checkInList && (
-                                    <>
-                                        <h4>
-                                            <Trans>
-                                                {`${checkInList.checked_in_attendees}/${checkInList.total_attendees}`} checked
-                                                in
-                                            </Trans>
-                                        </h4>
-
-                                        <Progress
-                                            value={checkInList.checked_in_attendees / checkInList.total_attendees * 100}
-                                            color={'teal'}
-                                            size={'xl'}
-                                            className={classes.progressBar}
-                                        />
-
-                                    </>
-                                )}
-                            </div>
-
-                            {checkInList?.description && (
-                                <div className={classes.description}>
-                                    {checkInList.description}
-                                </div>
-                            )}
+                    {checkInList?.event_occurrence && event?.timezone && (
+                        <div className={classes.topScope}>
+                            <IconCalendarEvent size={12}/>
+                            <span>
+                                {formatDateWithLocale(checkInList.event_occurrence.start_date, 'shortDate', event.timezone)}
+                                {' · '}
+                                {formatDateWithLocale(checkInList.event_occurrence.start_date, 'timeOnly', event.timezone)}
+                                {checkInList.event_occurrence.label ? ` · ${checkInList.event_occurrence.label}` : ''}
+                            </span>
                         </div>
-                    </Modal.Content>
-                </Modal.Root>
+                    )}
+                </div>
+                <div className={classes.topRight}>
+                    {totalAttendees > 0 && (
+                        <div className={classes.progressChip} aria-label={t`Check-in progress`}>
+                            <span className={classes.progressValue}>{checkedInCount}</span>
+                            <span className={classes.progressOf}>/{totalAttendees}</span>
+                        </div>
+                    )}
+                    {!networkStatus.online && (
+                        <div className={classes.offlineBadge} aria-label={t`Offline`}>
+                            <IconWifiOff size={14}/>
+                            <span>{t`Offline`}</span>
+                        </div>
+                    )}
+                    <ActionIcon
+                        variant="subtle"
+                        color="gray"
+                        radius="xl"
+                        onClick={() => infoModalHandlers.open()}
+                        aria-label={t`Check-in list info`}
+                        className={classes.infoBtn}
+                    >
+                        <IconInfoCircle size={20}/>
+                    </ActionIcon>
+                </div>
+            </header>
+
+            {controller.showOccurrenceFilter && event?.timezone && (
+                <div className={classes.occurrenceFilterBar}>
+                    <OccurrenceFilterPill
+                        occurrences={controller.pillOccurrences ?? []}
+                        activeOccurrenceId={controller.occurrenceFilter}
+                        timezone={event.timezone}
+                        onSelect={controller.setOccurrenceFilter}
+                    />
+                </div>
             )}
+
+            <main className={classes.content}>
+                {activeTab === "scan" && (
+                    <ScanTab
+                        mode={controller.scanMode}
+                        onModeChange={controller.setScanMode}
+                        hidPageHasFocus={controller.pageHasFocus}
+                        hidBuffer={controller.hidBuffer}
+                        isSoundOn={controller.isSoundOn}
+                        onSoundToggle={controller.toggleSound}
+                        onAttendeeScanned={controller.handleQrCheckIn}
+                        onOpenRecentScan={controller.setDetailAttendeePublicId}
+                        recentScans={controller.recentScans}
+                    />
+                )}
+                {activeTab === "search" && (
+                    <SearchTab
+                        attendees={controller.attendees}
+                        products={controller.products}
+                        searchQuery={controller.searchQuery}
+                        onSearchChange={controller.setSearchQuery}
+                        onCheckInToggle={controller.handleCheckInToggle}
+                        onOpenDetail={controller.setDetailAttendeePublicId}
+                        isLoading={controller.isAttendeesLoading}
+                        isCheckInPending={controller.isCheckInPending}
+                        isDeletePending={controller.isDeletePending}
+                        allowOrdersAwaitingOfflinePaymentToCheckIn={controller.allowOrdersAwaitingOfflinePaymentToCheckIn}
+                        eventType={event?.type as EventType | undefined}
+                        timezone={event?.timezone}
+                        showRowOccurrences={controller.showOccurrenceFilter}
+                    />
+                )}
+                {activeTab === "stats" && (
+                    <StatsTab
+                        checkInListShortId={checkInListShortId}
+                        enabled={!!checkInList?.is_active && !checkInList?.is_expired}
+                        eventOccurrenceId={controller.activeOccurrenceId}
+                    />
+                )}
+            </main>
+
+            <BottomNav tabs={tabs} active={activeTab} onChange={setActiveTab} ariaLabel={t`Check-in navigation`}/>
+
+            <CheckInInfoModal
+                isOpen={infoModalOpen}
+                checkInList={checkInList}
+                onClose={infoModalHandlers.close}
+            />
+            <CheckInDescriptionModal
+                isOpen={descriptionModalOpen}
+                description={checkInList?.description}
+                onDismiss={dismissDescription}
+            />
+            <CheckInModals
+                controller={controller}
+                checkInListShortId={checkInListShortId}
+                eventType={event?.type}
+                timezone={event?.timezone}
+            />
         </div>
     );
-}
+};
 
-export default CheckIn
+export default CheckIn;

@@ -2,6 +2,9 @@
 
 namespace HiEvents\Repository\Interfaces;
 
-interface TaxAndFeeRepositoryInterface extends RepositoryInterface
-{
-}
+use HiEvents\DomainObjects\TaxAndFeesDomainObject;
+
+/**
+ * @extends RepositoryInterface<TaxAndFeesDomainObject>
+ */
+interface TaxAndFeeRepositoryInterface extends RepositoryInterface {}

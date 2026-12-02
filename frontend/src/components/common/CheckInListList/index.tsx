@@ -1,16 +1,8 @@
 import {CheckInList, IdParam} from "../../../types";
-import {Badge, Button, Progress} from "@mantine/core";
+import {CreateButton} from "../CreateButton";
+import {Badge, Progress} from "@mantine/core";
 import {t, Trans} from "@lingui/macro";
-import {
-    IconCopy,
-    IconExternalLink,
-    IconHelp,
-    IconLink,
-    IconPencil,
-    IconPlus,
-    IconTrash,
-    IconUsers
-} from "@tabler/icons-react";
+import {IconCopy, IconExternalLink, IconHelp, IconPencil, IconPlus, IconTrash, IconUsers} from "@tabler/icons-react";
 import Truncate from "../Truncate";
 import {NoResultsSplash} from "../NoResultsSplash";
 import classes from './CheckInListList.module.scss';
@@ -23,7 +15,7 @@ import {EditCheckInListModal} from "../../modals/EditCheckInListModal";
 import {useDeleteCheckInList} from "../../../mutations/useDeleteCheckInList";
 import {showError, showSuccess} from "../../../utilites/notifications.tsx";
 import {confirmationDialog} from "../../../utilites/confirmationDialog.tsx";
-import { useParams } from "react-router-dom";
+import {useParams} from "react-router";
 
 interface CheckInListListProps {
     checkInLists: CheckInList[];
@@ -57,18 +49,16 @@ export const CheckInListList = ({checkInLists, openCreateModal}: CheckInListList
                         <p>
                             <Trans>
                                 <p>
-                                    Check-in lists help manage attendee entry for your event. You can associate multiple
-                                    tickets with a check-in list and ensure only those with valid tickets can enter.
-                                </p>
+                                    Check-in lists help you manage event entry by day, area, or ticket type. You can link tickets to specific lists such as VIP zones or Day 1 passes and share a secure check-in link with staff. No account is required. Check-in works on mobile, desktop, or tablet, using a device camera or HID USB scanner.                                </p>
                             </Trans>
                         </p>
-                        <Button
+                        <CreateButton
                             loading={deleteMutation.isPending}
                             size={'xs'}
                             leftSection={<IconPlus/>}
                             color={'green'}
                             onClick={() => openCreateModal()}>{t`Create Check-In List`}
-                        </Button>
+                        </CreateButton>
                     </>
                 )}
             />
@@ -96,11 +86,11 @@ export const CheckInListList = ({checkInLists, openCreateModal}: CheckInListList
                         <Card className={classes.checkInListCard} key={list.id}>
                             <div className={classes.checkInListHeader}>
                                 <div className={classes.checkInListAppliesTo}>
-                                    {list.tickets && (
+                                    {list.products && (
                                         <Popover
-                                            title={list.tickets.map((ticket) => (
-                                                <div key={ticket.id}>
-                                                    {ticket.title}
+                                            title={list.products.map((product) => (
+                                                <div key={product.id}>
+                                                    {product.title}
                                                 </div>
                                             ))}
                                             position={'bottom'}
@@ -108,9 +98,9 @@ export const CheckInListList = ({checkInLists, openCreateModal}: CheckInListList
                                         >
                                             <div className={classes.appliesToText}>
                                                 <div>
-                                                    {list.tickets.length > 1 &&
-                                                        <Trans>Includes {list.tickets.length} tickets</Trans>}
-                                                    {list.tickets.length === 1 && t`Includes 1 ticket`}
+                                                    {list.products.length > 1 &&
+                                                        <Trans>Includes {list.products.length} products</Trans>}
+                                                    {list.products.length === 1 && t`Includes 1 product`}
                                                 </div>
                                                 &nbsp;
                                                 <IconHelp size={16}/>
@@ -139,7 +129,7 @@ export const CheckInListList = ({checkInLists, openCreateModal}: CheckInListList
                                     <Progress
                                         value={checkInLists.length === 0 ? 0 : (list.checked_in_attendees / list.total_attendees) * 100}
                                         radius={'xl'}
-                                        color={list.checked_in_attendees === list.total_attendees ? 'purple' : 'green'}
+                                        color={list.checked_in_attendees === list.total_attendees ? 'primary' : 'green'}
                                         size={'xl'}
                                         style={{marginTop: '10px'}}
                                     />
@@ -155,6 +145,7 @@ export const CheckInListList = ({checkInLists, openCreateModal}: CheckInListList
                                                 items: [
                                                     {
                                                         label: t`Edit Check-In List`,
+                                                        requiresEdit: true,
                                                         icon: <IconPencil size={14}/>,
                                                         onClick: () => {
                                                             setSelectedCheckInListId(list.id as IdParam);
@@ -186,6 +177,7 @@ export const CheckInListList = ({checkInLists, openCreateModal}: CheckInListList
                                                 items: [
                                                     {
                                                         label: t`Delete Check-In List`,
+                                                        requiresEdit: true,
                                                         icon: <IconTrash size={14}/>,
                                                         onClick: () => {
                                                             confirmationDialog(

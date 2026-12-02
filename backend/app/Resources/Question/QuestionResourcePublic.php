@@ -22,9 +22,16 @@ class QuestionResourcePublic extends BaseResource
             'required' => $this->getRequired(),
             'event_id' => $this->getEventId(),
             'belongs_to' => $this->getBelongsTo(),
-            'ticket_ids' => $this->when(
-                !is_null($this->getTickets()),
-                fn() => $this->getTickets()->map(fn($ticket) => $ticket->getId())
+            'order' => $this->getOrder(),
+            'condition_question_id' => $this->getConditionQuestionId(),
+            /** @var string[] */
+            'condition_values' => $this->getConditionValuesList(),
+            /** @var string[] */
+            'disqualifying_options' => $this->getDisqualifyingOptionsList(),
+            'disqualification_message' => $this->getDisqualificationMessage(),
+            'product_ids' => $this->when(
+                ! is_null($this->getProducts()),
+                fn () => $this->getProducts()->map(fn ($product) => $product->getId())
             ),
         ];
     }

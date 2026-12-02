@@ -1,4 +1,4 @@
-import {useNavigate, useParams} from "react-router-dom";
+import {useNavigate, useParams} from "react-router";
 import {useGetMe} from "../../../../queries/useGetMe.ts";
 import {useConfirmEmailChange} from "../../../../mutations/useConfirmEmailChange.ts";
 import {Anchor, Button} from "@mantine/core";
@@ -7,7 +7,7 @@ import {showError, showSuccess} from "../../../../utilites/notifications.tsx";
 import {t, Trans} from "@lingui/macro";
 
 const MessageCard = ({message, linkText, linkHref}: { message: string, linkText: string, linkHref: string }) => (
-    <Card style={{marginTop: 'var(--tk-spacing-lg)'}}>
+    <Card style={{marginTop: 'var(--hi-spacing-lg)'}}>
         {message} <Anchor href={linkHref}>{linkText}</Anchor>.
     </Card>
 );
@@ -21,7 +21,7 @@ export const ConfirmEmailChange = () => {
     if (!token) {
         return <MessageCard message={t`The link you clicked is invalid.`}
                             linkText={t`Go back to profile`}
-                            linkHref="/manage/profile"
+                            linkHref="/settings/profile"
         />;
     }
 
@@ -29,7 +29,7 @@ export const ConfirmEmailChange = () => {
         mutate({token: token, userId: userData?.id}, {
             onSuccess: () => {
                 showSuccess(t`Successfully confirmed email change`);
-                navigate('/manage/profile');
+                navigate('/settings/profile');
             },
             onError: () => {
                 showError(t`Error confirming email change`);
@@ -40,7 +40,7 @@ export const ConfirmEmailChange = () => {
     if (isFetched && !userData?.pending_email) {
         return <MessageCard message={t`You have no pending email change.`}
                             linkText={t`Go back to profile`}
-                            linkHref="/manage/profile"
+                            linkHref="/settings/profile"
         />;
     }
 
@@ -49,7 +49,7 @@ export const ConfirmEmailChange = () => {
             {isFetched && (
                 <>
                     <h2>{t`Confirm Email Change`}</h2>
-                    <Card style={{marginTop: 'var(--tk-spacing-lg)'}}>
+                    <Card style={{marginTop: 'var(--hi-spacing-lg)'}}>
                         <Trans>You are changing your email to <b>{userData?.pending_email}</b>.</Trans>
                         <p>
                             <Button onClick={confirmChange}>

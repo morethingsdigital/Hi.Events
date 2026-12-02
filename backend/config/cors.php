@@ -1,5 +1,7 @@
 <?php
 
+use HiEvents\Helper\CorsAllowedOrigins;
+
 return [
 
     /*
@@ -19,16 +21,15 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => [env('APP_FRONTEND_URL', '*')],
+    'allowed_origins' => CorsAllowedOrigins::resolve(env('CORS_ALLOWED_ORIGINS'), env('APP_FRONTEND_URL')),
 
     'allowed_origins_patterns' => [],
 
     'allowed_headers' => ['*'],
 
-    'exposed_headers' => ['X-Auth-Token'],
+    'exposed_headers' => ['X-Auth-Token', 'Set-Cookie'],
 
     'max_age' => 0,
 
     'supports_credentials' => true,
 ];
-

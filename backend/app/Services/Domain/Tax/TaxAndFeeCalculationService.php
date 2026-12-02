@@ -3,9 +3,8 @@
 namespace HiEvents\Services\Domain\Tax;
 
 use HiEvents\DomainObjects\Enums\TaxCalculationType;
+use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\TaxAndFeesDomainObject;
-use HiEvents\DomainObjects\TicketDomainObject;
-use HiEvents\DomainObjects\TicketPriceDomainObject;
 use HiEvents\Services\Domain\Tax\DTO\TaxCalculationResponse;
 use InvalidArgumentException;
 
@@ -18,27 +17,18 @@ class TaxAndFeeCalculationService
         $this->taxRollupService = $taxRollupService;
     }
 
-    public function calculateTaxAndFeesForTicketPrice(
-        TicketDomainObject      $ticket,
-        TicketPriceDomainObject $price,
-    ): TaxCalculationResponse
-    {
-        return $this->calculateTaxAndFeesForTicket($ticket, $price->getPrice());
-    }
-
-    public function calculateTaxAndFeesForTicket(
-        TicketDomainObject $ticket,
-        float              $price,
-        int                $quantity = 1
-    ): TaxCalculationResponse
-    {
+    public function calculateTaxAndFeesForProduct(
+        ProductDomainObject $product,
+        float $price,
+        int $quantity = 1
+    ): TaxCalculationResponse {
         $this->taxRollupService->resetRollUp();
 
-        $fees = $ticket->getFees()
-            ?->sum(fn($taxOrFee) => $this->calculateFee($taxOrFee, $price, $quantity)) ?: 0.00;
+        $fees = $product->getFees()
+            ?->sum(fn ($taxOrFee) => $this->calculateFee($taxOrFee, $price, $quantity)) ?: 0.00;
 
-        $taxFees = $ticket->getTaxRates()
-            ?->sum(fn($taxOrFee) => $this->calculateFee($taxOrFee, $price + $fees, $quantity));
+        $taxFees = $product->getTaxRates()
+            ?->sum(fn ($taxOrFee) => $this->calculateFee($taxOrFee, $price + $fees, $quantity));
 
         return new TaxCalculationResponse(
             feeTotal: $fees ? ($fees * $quantity) : 0.00,
@@ -49,6 +39,13 @@ class TaxAndFeeCalculationService
 
     private function calculateFee(TaxAndFeesDomainObject $taxOrFee, float $price, int $quantity): float
     {
+        // We do not charge a tax or fee on items which are free of charge
+        if ($price === 0.00) {
+            $this->taxRollupService->addToRollUp($taxOrFee, 0);
+
+            return 0.00;
+        }
+
         $amount = match ($taxOrFee->getCalculationType()) {
             TaxCalculationType::FIXED->name => $taxOrFee->getRate(),
             TaxCalculationType::PERCENTAGE->name => ($price * $taxOrFee->getRate()) / 100,

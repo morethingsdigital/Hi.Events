@@ -6,7 +6,7 @@ use HiEvents\Exceptions\CannotCheckInException;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Http\DTO\QueryParamsDTO;
 use HiEvents\Resources\Attendee\AttendeeWithCheckInPublicResource;
-use HiEvents\Services\Handlers\CheckInList\Public\GetCheckInListAttendeesPublicHandler;
+use HiEvents\Services\Application\Handlers\CheckInList\Public\GetCheckInListAttendeesPublicHandler;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -15,15 +15,13 @@ class GetCheckInListAttendeesPublicAction extends BaseAction
 {
     public function __construct(
         private readonly GetCheckInListAttendeesPublicHandler $getCheckInListAttendeesPublicHandler,
-    )
-    {
-    }
+    ) {}
 
-    public function __invoke(string $uuid, Request $request): JsonResponse
+    public function __invoke(string $checkInListShortId, Request $request): JsonResponse
     {
         try {
             $attendees = $this->getCheckInListAttendeesPublicHandler->handle(
-                shortId: $uuid,
+                shortId: $checkInListShortId,
                 queryParams: QueryParamsDTO::fromArray($request->query->all())
             );
         } catch (CannotCheckInException $e) {

@@ -4,27 +4,41 @@ declare(strict_types=1);
 
 namespace HiEvents\Models;
 
+use HiEvents\DomainObjects\Enums\Role;
 use Illuminate\Auth\Authenticatable;
 use Illuminate\Auth\MustVerifyEmail;
 use Illuminate\Auth\Passwords\CanResetPassword;
 use Illuminate\Contracts\Auth\Access\Authorizable as AuthorizableContract;
 use Illuminate\Contracts\Auth\Authenticatable as AuthenticatableContract;
 use Illuminate\Contracts\Auth\CanResetPassword as CanResetPasswordContract;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasOneThrough;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\Access\Authorizable;
 use Illuminate\Notifications\Notifiable;
+use Lab404\Impersonate\Models\Impersonate;
+use Laravel\Sanctum\HasApiTokens;
 use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
 use RuntimeException;
 
+/**
+ * @property-read AccountUser $currentAccountUser
+ * @property-read Account $currentAccount
+ */
 class User extends BaseModel implements AuthenticatableContract, AuthorizableContract, CanResetPasswordContract, JWTSubject
 {
-    use Notifiable;
     use Authenticatable;
     use Authorizable;
     use CanResetPassword;
+    use HasApiTokens;
+    use HasFactory;
+    use Impersonate;
     use MustVerifyEmail;
+    use Notifiable;
+    use SoftDeletes;
 
     /** @var array */
     protected $guarded = [];
@@ -50,19 +64,7 @@ class User extends BaseModel implements AuthenticatableContract, AuthorizableCon
         return $this->getKey();
     }
 
-    public function getJWTCustomClaims()
-    {
-        return [
-
-        ];
-    }
-
-    protected function getCastMap(): array
-    {
-        return [];
-    }
-
-    protected function getFillableFields(): array
+    public function getJWTCustomClaims(): array
     {
         return [];
     }
@@ -70,8 +72,13 @@ class User extends BaseModel implements AuthenticatableContract, AuthorizableCon
     public function accounts(): BelongsToMany
     {
         return $this->belongsToMany(Account::class, 'account_users')
-            ->withPivot('role')
+            ->withPivot('role', 'is_account_owner', 'last_login_at', 'status')
             ->withTimestamps();
+    }
+
+    public function identities(): HasMany
+    {
+        return $this->hasMany(UserIdentity::class);
     }
 
     public function currentAccount(): HasOneThrough
@@ -91,5 +98,15 @@ class User extends BaseModel implements AuthenticatableContract, AuthorizableCon
     {
         return $this->hasOne(AccountUser::class)
             ->where('account_id', static::getCurrentAccountId());
+    }
+
+    public function canImpersonate(): bool
+    {
+        return $this->currentAccountUser->role === Role::SUPERADMIN->name;
+    }
+
+    public function canBeImpersonated(): bool
+    {
+        return $this->currentAccountUser->role !== Role::SUPERADMIN->name;
     }
 }

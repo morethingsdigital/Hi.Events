@@ -2,12 +2,13 @@
 
 namespace HiEvents\Http\Actions\Events\Images;
 
+use HiEvents\DomainObjects\Enums\ImageType;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Http\Request\Event\CreateEventImageRequest;
 use HiEvents\Resources\Image\ImageResource;
-use HiEvents\Services\Handlers\Event\CreateEventImageHandler;
-use HiEvents\Services\Handlers\Event\DTO\CreateEventImageDTO;
+use HiEvents\Services\Application\Handlers\Event\CreateEventImageHandler;
+use HiEvents\Services\Application\Handlers\Event\DTO\CreateEventImageDTO;
 use Illuminate\Http\JsonResponse;
 
 class CreateEventImageAction extends BaseAction
@@ -27,7 +28,12 @@ class CreateEventImageAction extends BaseAction
             'event_id' => $eventId,
         ]);
 
-        $image = $this->createEventImageHandler->handle(CreateEventImageDTO::fromArray($payload));
+        $image = $this->createEventImageHandler->handle(new CreateEventImageDTO(
+            eventId: $payload['event_id'],
+            accountId: $this->getAuthenticatedAccountId(),
+            image: $request->file('image'),
+            imageType: ImageType::fromName($payload['type']),
+        ));
 
         return $this->resourceResponse(ImageResource::class, $image);
     }

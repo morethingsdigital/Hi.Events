@@ -5,19 +5,26 @@ const config: LinguiConfig = {
         "en", // English
         "zh-cn", // Mandarin Chinese (Simplified)
         "es", // Spanish
+        "fi", // Finnish
         "fr", // French
+        "nl", // Dutch
+		"hu", // Hungarian
         "pt-br", // Portuguese (Brazil)
         "ru", // Russian
         "de", // German
         "pt", // Portuguese (Portugal)
-
-        // "it", // Italian
-        // "pl", // Polish
-        // "ja", // Japanese
-        // "ko", // Korean
+        "vi", // Vietnamese
+        "tr", // Turkish
+        "se", // Swedish
+        "it", // Italian
+        "pl", // Polish
+        "sk", // Slovak
+        "el", // Greek
+        "ja", // Japanese
+        "ko", // Korean
         // "id", // Indonesian
-        // "zh-hk", // Cantonese Chinese (Hong Kong)
-        // "cs", // Czech
+        "zh-hk", // Cantonese Chinese (Hong Kong)
+        "cs", // Czech
         // "ga", // Irish
     ],
     catalogs: [
@@ -29,7 +36,7 @@ const config: LinguiConfig = {
     sourceLocale: "en",
     format: "po",
     fallbackLocales: {
-        "default": "en",
+       default: "en",
     }
 };
 

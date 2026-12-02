@@ -7,8 +7,8 @@ use HiEvents\Exceptions\ResourceNameAlreadyExistsException;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Http\Request\TaxOrFee\CreateTaxOrFeeRequest;
 use HiEvents\Resources\Tax\TaxAndFeeResource;
-use HiEvents\Services\Handlers\TaxAndFee\DTO\UpsertTaxDTO;
-use HiEvents\Services\Handlers\TaxAndFee\EditTaxHandler;
+use HiEvents\Services\Application\Handlers\TaxAndFee\DTO\UpsertTaxDTO;
+use HiEvents\Services\Application\Handlers\TaxAndFee\EditTaxHandler;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Validation\ValidationException;
 
@@ -24,14 +24,14 @@ class EditTaxOrFeeAction extends BaseAction
     /**
      * @throws ValidationException
      */
-    public function __invoke(CreateTaxOrFeeRequest $request, int $accountId, int $taxId): JsonResponse
+    public function __invoke(CreateTaxOrFeeRequest $request, int $accountId, int $taxOrFeeId): JsonResponse
     {
-        $this->isActionAuthorized($taxId, TaxAndFeesDomainObject::class);
+        $this->isActionAuthorized($taxOrFeeId, TaxAndFeesDomainObject::class);
 
         try {
             $payload = array_merge($request->validated(), [
                 'account_id' => $this->getAuthenticatedAccountId(),
-                'id' => $taxId,
+                'id' => $taxOrFeeId,
             ]);
 
             $tax = $this->taxHandler->handle(UpsertTaxDTO::fromArray($payload));

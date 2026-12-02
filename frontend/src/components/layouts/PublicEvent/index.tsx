@@ -1,26 +1,24 @@
-import {useLoaderData} from "react-router-dom";
+import {useLoaderData} from "react-router";
 import EventHomepage from "../EventHomepage";
 import {Event} from "../../../types";
 
 export const PublicEvent = () => {
     const loaderData = useLoaderData();
 
-    const {event, promoCodeValid, promoCode} = loaderData as {
+    const {event, promoCodeValid, promoCode, occurrenceId} = loaderData as {
         event?: Event;
         promoCodeValid?: boolean;
         promoCode?: string;
+        occurrenceId?: number | null;
     };
 
     return (
-        <>
-            <EventHomepage
-                event={event}
-                promoCodeValid={promoCodeValid}
-                promoCode={promoCode}
-                backgroundType={event?.settings?.homepage_background_type}
-            />
-            <script defer data-domain="tickets.emahevents.de" src="https://plausible.io/js/script.js"></script>
-        </>
+        <EventHomepage
+            event={event}
+            promoCodeValid={promoCodeValid}
+            promoCode={promoCode}
+            initialOccurrenceId={occurrenceId}
+        />
     );
 };
 

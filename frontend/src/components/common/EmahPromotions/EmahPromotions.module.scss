@@ -1,0 +1,23 @@
+.promotions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.promotion {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+
+  p {
+    margin: 0;
+  }
+}
+
+@media print {
+  .promotions {
+    display: none;
+  }
+}

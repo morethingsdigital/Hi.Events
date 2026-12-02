@@ -14,7 +14,7 @@ abstract class PromoCodeDomainObjectAbstract extends \HiEvents\DomainObjects\Abs
     final public const EVENT_ID = 'event_id';
     final public const CODE = 'code';
     final public const DISCOUNT = 'discount';
-    final public const APPLICABLE_TICKET_IDS = 'applicable_ticket_ids';
+    final public const APPLICABLE_PRODUCT_IDS = 'applicable_product_ids';
     final public const EXPIRY_DATE = 'expiry_date';
     final public const DISCOUNT_TYPE = 'discount_type';
     final public const ATTENDEE_USAGE_COUNT = 'attendee_usage_count';
@@ -23,12 +23,13 @@ abstract class PromoCodeDomainObjectAbstract extends \HiEvents\DomainObjects\Abs
     final public const CREATED_AT = 'created_at';
     final public const UPDATED_AT = 'updated_at';
     final public const DELETED_AT = 'deleted_at';
+    final public const DISCOUNT_APPLIES_TO = 'discount_applies_to';
 
     protected int $id;
     protected int $event_id;
     protected string $code;
     protected float $discount = 0.0;
-    protected array|string|null $applicable_ticket_ids = null;
+    protected array|string|null $applicable_product_ids = null;
     protected ?string $expiry_date = null;
     protected ?string $discount_type = null;
     protected int $attendee_usage_count = 0;
@@ -37,6 +38,7 @@ abstract class PromoCodeDomainObjectAbstract extends \HiEvents\DomainObjects\Abs
     protected string $created_at;
     protected ?string $updated_at = null;
     protected ?string $deleted_at = null;
+    protected string $discount_applies_to = 'EACH_PRODUCT';
 
     public function toArray(): array
     {
@@ -45,7 +47,7 @@ abstract class PromoCodeDomainObjectAbstract extends \HiEvents\DomainObjects\Abs
                     'event_id' => $this->event_id ?? null,
                     'code' => $this->code ?? null,
                     'discount' => $this->discount ?? null,
-                    'applicable_ticket_ids' => $this->applicable_ticket_ids ?? null,
+                    'applicable_product_ids' => $this->applicable_product_ids ?? null,
                     'expiry_date' => $this->expiry_date ?? null,
                     'discount_type' => $this->discount_type ?? null,
                     'attendee_usage_count' => $this->attendee_usage_count ?? null,
@@ -54,6 +56,7 @@ abstract class PromoCodeDomainObjectAbstract extends \HiEvents\DomainObjects\Abs
                     'created_at' => $this->created_at ?? null,
                     'updated_at' => $this->updated_at ?? null,
                     'deleted_at' => $this->deleted_at ?? null,
+                    'discount_applies_to' => $this->discount_applies_to ?? null,
                 ];
     }
 
@@ -101,15 +104,15 @@ abstract class PromoCodeDomainObjectAbstract extends \HiEvents\DomainObjects\Abs
         return $this->discount;
     }
 
-    public function setApplicableTicketIds(array|string|null $applicable_ticket_ids): self
+    public function setApplicableProductIds(array|string|null $applicable_product_ids): self
     {
-        $this->applicable_ticket_ids = $applicable_ticket_ids;
+        $this->applicable_product_ids = $applicable_product_ids;
         return $this;
     }
 
-    public function getApplicableTicketIds(): array|string|null
+    public function getApplicableProductIds(): array|string|null
     {
-        return $this->applicable_ticket_ids;
+        return $this->applicable_product_ids;
     }
 
     public function setExpiryDate(?string $expiry_date): self
@@ -198,5 +201,16 @@ abstract class PromoCodeDomainObjectAbstract extends \HiEvents\DomainObjects\Abs
     public function getDeletedAt(): ?string
     {
         return $this->deleted_at;
+    }
+
+    public function setDiscountAppliesTo(string $discount_applies_to): self
+    {
+        $this->discount_applies_to = $discount_applies_to;
+        return $this;
+    }
+
+    public function getDiscountAppliesTo(): string
+    {
+        return $this->discount_applies_to;
     }
 }

@@ -4,9 +4,12 @@ namespace HiEvents\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class OrderItem extends BaseModel
 {
+    use SoftDeletes;
+
     public function order(): BelongsTo
     {
         return $this->belongsTo(Order::class);
@@ -31,18 +34,18 @@ class OrderItem extends BaseModel
         ];
     }
 
-    protected function getFillableFields(): array
+    public function product_price(): HasOne
     {
-        return [];
+        return $this->hasOne(ProductPrice::class);
     }
 
-    public function ticket_price(): HasOne
+    public function product(): BelongsTo
     {
-        return $this->hasOne(TicketPrice::class);
+        return $this->belongsTo(Product::class);
     }
 
-    public function ticket(): BelongsTo
+    public function event_occurrence(): BelongsTo
     {
-        return $this->belongsTo(Ticket::class);
+        return $this->belongsTo(EventOccurrence::class, 'event_occurrence_id');
     }
 }

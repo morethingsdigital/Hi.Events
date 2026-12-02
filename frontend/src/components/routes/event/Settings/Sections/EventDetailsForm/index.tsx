@@ -1,13 +1,15 @@
 import {t} from "@lingui/macro";
 import {Button, Select, TextInput} from "@mantine/core";
+import {IconCalendarRepeat} from "@tabler/icons-react";
 import {useForm} from "@mantine/form";
-import {useParams} from "react-router-dom";
+import {NavLink, useParams} from "react-router";
 import {useGetEvent} from "../../../../../../queries/useGetEvent.ts";
 import {useEffect} from "react";
 import {useUpdateEvent} from "../../../../../../mutations/useUpdateEvent.ts";
-import {Event} from "../../../../../../types.ts";
+import {Event, EventType} from "../../../../../../types.ts";
 import {InputGroup} from "../../../../../common/InputGroup";
 import {Card} from "../../../../../common/Card";
+import {Callout} from "../../../../../common/Callout";
 import {Editor} from "../../../../../common/Editor";
 import {utcToTz} from "../../../../../../utilites/dates.ts";
 import {showSuccess} from "../../../../../../utilites/notifications.tsx";
@@ -15,11 +17,14 @@ import {useFormErrorResponseHandler} from "../../../../../../hooks/useFormErrorR
 import {currenciesMap} from "../../../../../../../data/currencies.ts";
 import {timezones} from "../../../../../../../data/timezones.ts";
 import {HeadingWithDescription} from "../../../../../common/Card/CardHeading";
+import {getEventCategories} from "../../../../../../constants/eventCategories.ts";
+import {DateTimeField} from "../../../../../common/DateTimeField";
 
 export const EventDetailsForm = () => {
     const {eventId} = useParams();
     const eventQuery = useGetEvent(eventId);
     const updateMutation = useUpdateEvent();
+    const isRecurring = eventQuery.data?.type === EventType.RECURRING;
     const form = useForm({
         initialValues: {
             title: '',
@@ -28,6 +33,7 @@ export const EventDetailsForm = () => {
             end_date: '',
             timezone: '',
             currency: '',
+            category: '',
         }
     });
     const formErrorHandle = useFormErrorResponseHandler();
@@ -41,6 +47,7 @@ export const EventDetailsForm = () => {
                 end_date: utcToTz(eventQuery.data.end_date, eventQuery.data.timezone),
                 timezone: eventQuery.data.timezone,
                 currency: eventQuery.data.currency,
+                category: eventQuery.data.category,
             });
         }
     }, [eventQuery.isFetched]);
@@ -62,16 +69,30 @@ export const EventDetailsForm = () => {
     return (
         <Card>
             <HeadingWithDescription
-                heading={t`Basic Details`}
-                description={t`Update event name, description and dates`}
+                heading={t`Event Details`}
+                description={isRecurring
+                    ? t`Update event name and description`
+                    : t`Update event name, description and dates`}
             />
             <form onSubmit={form.onSubmit(handleSubmit)}>
                 <fieldset disabled={eventQuery.isLoading || updateMutation.isPending}>
                     <TextInput
                         {...form.getInputProps('title')}
                         label={t`Name`}
-                        placeholder={t`Hi.Events Conference ${new Date().getFullYear()}`}
+                        placeholder={t`Summer Music Festival ${new Date().getFullYear()}`}
                         required
+                    />
+                    
+                    <Select
+                        {...form.getInputProps('category')}
+                        label={t`Category`}
+                        placeholder={t`Select a category`}
+                        data={getEventCategories().map((category) => ({
+                            value: category.id,
+                            label: `${category.emoji} ${category.name}`,
+                        }))}
+                        searchable
+                        clearable
                     />
 
                     <Editor
@@ -81,17 +102,34 @@ export const EventDetailsForm = () => {
                         error={form.errors?.description as string}
                     />
 
-                    <InputGroup>
-                        <TextInput type={'datetime-local'}
-                                   {...form.getInputProps('start_date')}
-                                   label={t`Start Date`}
-                                   required
-                        />
-                        <TextInput type={'datetime-local'}
-                                   {...form.getInputProps('end_date')}
-                                   label={t`End Date`}
-                        />
-                    </InputGroup>
+                    {isRecurring ? (
+                        <Callout variant="info" title={t`Dates are managed per occurrence`}>
+                            {t`This event's dates and times are set on the occurrence schedule.`}
+                            <div style={{marginTop: '0.75rem'}}>
+                                <Button
+                                    component={NavLink}
+                                    to={'/manage/event/' + eventId + '/occurrences'}
+                                    leftSection={<IconCalendarRepeat size={16}/>}
+                                    variant="light"
+                                >
+                                    {t`Manage schedule`}
+                                </Button>
+                            </div>
+                        </Callout>
+                    ) : (
+                        <InputGroup>
+                            <DateTimeField
+                                       {...form.getInputProps('start_date')}
+                                       label={t`Start Date`}
+                                       required
+                            />
+                            <DateTimeField
+                                       {...form.getInputProps('end_date')}
+                                       label={t`End Date`}
+                                       defaultTime="23:59"
+                            />
+                        </InputGroup>
+                    )}
                     <InputGroup>
                         <Select
                             searchable
@@ -99,7 +137,7 @@ export const EventDetailsForm = () => {
                             {...form.getInputProps('currency')}
                             label={t`Currency`}
                             placeholder={t`EUR`}
-                            disabled
+                            description={t`The currency used for this event's ticket prices.`}
                         />
 
                         <Select
@@ -108,6 +146,7 @@ export const EventDetailsForm = () => {
                             {...form.getInputProps('timezone')}
                             label={t`Timezone`}
                             placeholder={t`UTC`}
+                            description={t`The timezone used for this event's dates and times.`}
                         />
                     </InputGroup>
                     <Button loading={updateMutation.isPending} type={'submit'}>

@@ -4,82 +4,92 @@ declare(strict_types=1);
 
 namespace HiEvents\Validators;
 
-use HiEvents\DomainObjects\Enums\QuestionBelongsTo;
+use HiEvents\DomainObjects\EventSettingDomainObject;
+use HiEvents\DomainObjects\Generated\ProductDomainObjectAbstract;
 use HiEvents\DomainObjects\Generated\QuestionDomainObjectAbstract;
-use HiEvents\DomainObjects\Generated\TicketDomainObjectAbstract;
-use HiEvents\DomainObjects\QuestionDomainObject;
-use HiEvents\DomainObjects\TicketDomainObject;
-use HiEvents\DomainObjects\TicketPriceDomainObject;
+use HiEvents\DomainObjects\ProductDomainObject;
+use HiEvents\DomainObjects\ProductPriceDomainObject;
 use HiEvents\Repository\Eloquent\Value\Relationship;
+use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
+use HiEvents\Repository\Interfaces\ProductRepositoryInterface;
 use HiEvents\Repository\Interfaces\QuestionRepositoryInterface;
-use HiEvents\Repository\Interfaces\TicketRepositoryInterface;
-use HiEvents\Validators\Rules\AttendeeQuestionRule;
 use HiEvents\Validators\Rules\OrderQuestionRule;
+use HiEvents\Validators\Rules\PersonNameRule;
+use HiEvents\Validators\Rules\ProductQuestionRule;
 use Illuminate\Routing\Route;
 
 class CompleteOrderValidator extends BaseValidator
 {
     public function __construct(
         private readonly QuestionRepositoryInterface $questionRepository,
-        private readonly TicketRepositoryInterface   $ticketRepository,
-        private readonly Route                       $route
-    )
-    {
-    }
+        private readonly ProductRepositoryInterface $productRepository,
+        private readonly EventSettingsRepositoryInterface $eventSettingsRepository,
+        private readonly Route $route
+    ) {}
 
     public function rules(): array
     {
         $questions = $this->questionRepository
             ->loadRelation(
-                new Relationship(TicketDomainObject::class, [
-                    new Relationship(TicketPriceDomainObject::class)
+                new Relationship(ProductDomainObject::class, [
+                    new Relationship(ProductPriceDomainObject::class),
                 ])
             )
             ->findWhere(
                 [QuestionDomainObjectAbstract::EVENT_ID => $this->route->parameter('event_id')]
             );
-        $orderQuestions = $questions->filter(
-            fn(QuestionDomainObject $question) => $question->getBelongsTo() === QuestionBelongsTo::ORDER->name
-        );
-        $ticketQuestions = $questions->filter(
-            fn(QuestionDomainObject $question) => $question->getBelongsTo() === QuestionBelongsTo::TICKET->name
-        );
 
-        $tickets = $this->ticketRepository
-            ->loadRelation(TicketPriceDomainObject::class)
+        $products = $this->productRepository
+            ->loadRelation(ProductPriceDomainObject::class)
             ->findWhere(
-                [TicketDomainObjectAbstract::EVENT_ID => $this->route->parameter('event_id')]
+                [ProductDomainObjectAbstract::EVENT_ID => $this->route->parameter('event_id')]
             );
 
-        return [
-            'order.first_name' => ['required', 'string', 'max:40'],
-            'order.last_name' => ['required', 'string', 'max:40'],
-            'order.questions' => new OrderQuestionRule($orderQuestions, $tickets),
-            'order.email' => 'required|email',
-            'attendees.*.first_name' => ['required', 'string', 'max:40'],
-            'attendees.*.last_name' => ['required', 'string', 'max:40'],
-            'attendees.*.email' => ['required', 'email'],
-            'attendees' => new AttendeeQuestionRule($ticketQuestions, $tickets),
+        /** @var EventSettingDomainObject $eventSettings */
+        $eventSettings = $this->eventSettingsRepository->findFirstWhere([
+            'event_id' => $this->route->parameter('event_id'),
+        ]);
 
-            // Address validation is intentionally not strict, as we want to support all countries
-            'order.address.address_line_1' => ['string', 'max:255'],
-            'order.address.address_line_2' => ['string', 'max:255', 'nullable'],
-            'order.address.city' => ['string', 'max:85'],
-            'order.address.state_or_region' => ['string', 'max:85'],
-            'order.address.zip_or_postal_code' => ['string', 'max:85'],
-            'order.address.country' => ['string', 'max:2'],
+        $addressRules = $eventSettings->getRequireBillingAddress() ? [
+            'order.address' => 'array',
+            'order.address.address_line_1' => 'required|string|max:255',
+            'order.address.address_line_2' => 'nullable|string|max:255',
+            'order.address.city' => 'required|string|max:85',
+            'order.address.state_or_region' => 'nullable|string|max:85',
+            'order.address.zip_or_postal_code' => 'nullable|string|max:85',
+            'order.address.country' => 'required|string|max:2',
+        ] : [];
+
+        return [
+            'order.first_name' => ['required', 'string', 'max:40', new PersonNameRule],
+            'order.last_name' => ['required', 'string', 'max:40', new PersonNameRule],
+            'order.questions' => new OrderQuestionRule($questions, $products),
+            'order.email' => 'required|email',
+            'order.email_confirmation' => 'required|email|same:order.email',
+            'products' => new ProductQuestionRule(
+                $questions,
+                $products,
+                $eventSettings->getAttendeeDetailsCollectionMethod(),
+            ),
+            'products.*.seat_uid' => ['nullable', 'string', 'max:24'],
+            ...$addressRules,
         ];
     }
 
     public function messages(): array
     {
         return [
-            'order.first_name' => __('First name is required'),
-            'order.last_name' => __('Last name is required'),
+            'order.first_name.max' => 'First name must be under 40 characters',
+            'order.last_name.max' => 'Last name must be under 40 characters',
+            'order.first_name.required' => __('First name is required'),
+            'order.last_name.required' => __('Last name is required'),
             'order.email' => __('A valid email is required'),
-            'attendees.*.first_name' => __('First name is required'),
-            'attendees.*.last_name' => __('Last name is required'),
-            'attendees.*.email' => __('A valid email is required'),
+            'order.email_confirmation.required' => __('Please confirm your email address'),
+            'order.email_confirmation.same' => __('Email addresses do not match'),
+            'order.address.address_line_1.required' => __('Address line 1 is required'),
+            'order.address.city.required' => __('City is required'),
+            'order.address.zip_or_postal_code.required' => __('Zip or postal code is required'),
+            'order.address.country.required' => __('Country is required'),
         ];
     }
 }

@@ -22,11 +22,12 @@ class MessageResource extends JsonResource
             'type' => $this->getType(),
             'attendee_ids' => $this->getAttendeeIds(),
             'order_id' => $this->getOrderId(),
-            'ticket_ids' => $this->getTicketIds(),
-            'sent_at' => $this->getCreatedAt(),
+            'product_ids' => $this->getProductIds(),
+            'sent_at' => $this->getSentAt(),
             'status' => $this->getStatus(),
+            'scheduled_at' => $this->getScheduledAt(),
             'message_preview' => $this->getMessagePreview(),
-            $this->mergeWhen(!is_null($this->getSentByUser()), fn() => [
+            $this->mergeWhen(! is_null($this->getSentByUser()), fn () => [
                 'sent_by_user' => new UserResource($this->getSentByUser()),
             ]),
         ];

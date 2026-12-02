@@ -5,43 +5,50 @@ namespace HiEvents\Services\Domain\CapacityAssignment;
 use HiEvents\DomainObjects\CapacityAssignmentDomainObject;
 use HiEvents\DomainObjects\Enums\CapacityAssignmentAppliesTo;
 use HiEvents\DomainObjects\Generated\CapacityAssignmentDomainObjectAbstract;
+use HiEvents\Exceptions\ResourceNotFoundException;
 use HiEvents\Repository\Interfaces\CapacityAssignmentRepositoryInterface;
-use HiEvents\Services\Domain\Ticket\EventTicketValidationService;
-use HiEvents\Services\Domain\Ticket\Exception\UnrecognizedTicketIdException;
+use HiEvents\Services\Domain\Product\EventProductValidationService;
+use HiEvents\Services\Domain\Product\Exception\UnrecognizedProductIdException;
 use Illuminate\Database\DatabaseManager;
 
 class UpdateCapacityAssignmentService
 {
     public function __construct(
-        private readonly DatabaseManager                            $databaseManager,
-        private readonly CapacityAssignmentRepositoryInterface      $capacityAssignmentRepository,
-        private readonly EventTicketValidationService               $eventTicketValidationService,
-        private readonly CapacityAssignmentTicketAssociationService $capacityAssignmentTicketAssociationService,
-    )
-    {
-    }
+        private readonly DatabaseManager $databaseManager,
+        private readonly CapacityAssignmentRepositoryInterface $capacityAssignmentRepository,
+        private readonly EventProductValidationService $eventProductValidationService,
+        private readonly CapacityAssignmentProductAssociationService $capacityAssignmentProductAssociationService,
+    ) {}
 
     /**
-     * @throws UnrecognizedTicketIdException
+     * @throws UnrecognizedProductIdException
+     * @throws ResourceNotFoundException
      */
     public function updateCapacityAssignment(
         CapacityAssignmentDomainObject $capacityAssignment,
-        ?array                         $ticketIds = null,
-    ): CapacityAssignmentDomainObject
-    {
-        if ($ticketIds !== null) {
-            $this->eventTicketValidationService->validateTicketIds($ticketIds, $capacityAssignment->getEventId());
+        ?array $productIds = null,
+    ): CapacityAssignmentDomainObject {
+        $existingAssignment = $this->capacityAssignmentRepository->findFirstWhere([
+            CapacityAssignmentDomainObjectAbstract::ID => $capacityAssignment->getId(),
+            CapacityAssignmentDomainObjectAbstract::EVENT_ID => $capacityAssignment->getEventId(),
+        ]);
+
+        if ($existingAssignment === null) {
+            throw new ResourceNotFoundException(__('Capacity assignment not found'));
         }
 
-        return $this->updateAssignmentAndAssociateTickets($capacityAssignment, $ticketIds);
+        if ($productIds !== null) {
+            $this->eventProductValidationService->validateProductIds($productIds, $capacityAssignment->getEventId());
+        }
+
+        return $this->updateAssignmentAndAssociateProducts($capacityAssignment, $productIds);
     }
 
-    private function updateAssignmentAndAssociateTickets(
+    private function updateAssignmentAndAssociateProducts(
         CapacityAssignmentDomainObject $capacityAssignment,
-        ?array                         $ticketIds
-    ): CapacityAssignmentDomainObject
-    {
-        return $this->databaseManager->transaction(function () use ($capacityAssignment, $ticketIds) {
+        ?array $productIds
+    ): CapacityAssignmentDomainObject {
+        return $this->databaseManager->transaction(function () use ($capacityAssignment, $productIds) {
             /** @var CapacityAssignmentDomainObject $capacityAssignment */
             $this->capacityAssignmentRepository->updateWhere(
                 attributes: [
@@ -57,10 +64,10 @@ class UpdateCapacityAssignmentService
                 ]
             );
 
-            if ($capacityAssignment->getAppliesTo() === CapacityAssignmentAppliesTo::TICKETS->name) {
-                $this->capacityAssignmentTicketAssociationService->addCapacityToTickets(
+            if ($capacityAssignment->getAppliesTo() === CapacityAssignmentAppliesTo::PRODUCTS->name) {
+                $this->capacityAssignmentProductAssociationService->addCapacityToProducts(
                     capacityAssignmentId: $capacityAssignment->getId(),
-                    ticketIds: $ticketIds,
+                    productIds: $productIds,
                 );
             }
 

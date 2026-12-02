@@ -19,10 +19,15 @@ class AccountResource extends JsonResource
             'currency_code' => $this->getCurrencyCode(),
             'timezone' => $this->getTimezone(),
             'updated_at' => $this->getUpdatedAt(),
-            'stripe_connect_setup_complete' => $this->getStripeConnectSetupComplete(),
+            'require_two_factor_authentication' => $this->getRequireTwoFactorAuthentication(),
+
             'is_account_email_confirmed' => $this->getAccountVerifiedAt() !== null,
-            // this really should not be on the account level
             'is_saas_mode_enabled' => config('app.saas_mode_enabled'),
+            'requires_manual_verification' => config('app.saas_mode_enabled') && ! $this->getIsManuallyVerified(),
+
+            'deletion_request' => $this->getActiveDeletionRequest()
+                ? new AccountDeletionRequestResource($this->getActiveDeletionRequest())
+                : null,
         ];
     }
 }

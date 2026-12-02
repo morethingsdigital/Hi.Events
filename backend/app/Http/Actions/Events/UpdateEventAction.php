@@ -7,8 +7,8 @@ use HiEvents\Exceptions\CannotChangeCurrencyException;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Http\Request\Event\UpdateEventRequest;
 use HiEvents\Resources\Event\EventResource;
-use HiEvents\Services\Handlers\Event\DTO\UpdateEventDTO;
-use HiEvents\Services\Handlers\Event\UpdateEventHandler;
+use HiEvents\Services\Application\Handlers\Event\DTO\UpdateEventDTO;
+use HiEvents\Services\Application\Handlers\Event\UpdateEventHandler;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Validation\ValidationException;
 use Throwable;
@@ -17,9 +17,7 @@ class UpdateEventAction extends BaseAction
 {
     public function __construct(
         private readonly UpdateEventHandler $updateEventHandler
-    )
-    {
-    }
+    ) {}
 
     /**
      * @throws Throwable|ValidationException
@@ -38,6 +36,7 @@ class UpdateEventAction extends BaseAction
                             'id' => $eventId,
                             'account_id' => $this->getAuthenticatedAccountId(),
                             'user_id' => $authorisedUser->getId(),
+                            'description_provided' => $request->exists('description'),
                         ]
                     )
                 )

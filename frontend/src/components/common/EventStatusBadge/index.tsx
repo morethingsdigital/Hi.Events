@@ -23,8 +23,12 @@ export const EventStatusBadge = ({event, showLifecycleStatus = true}: EventLifec
 
     return (
         <>
-            <Badge variant={'outline'} color={event?.status === 'LIVE' ? 'green' : 'gray'}>
-                {event.status} {showLifecycleStatus && (
+            <Badge
+                variant={'outline'}
+                color={event?.status === 'LIVE' ? 'green' : (event?.status === 'DRAFT' || event?.status === 'PENDING_MANUAL_REVIEW') ? 'orange' : 'gray'}
+                size="sm"
+            >
+                {event.status === 'PENDING_MANUAL_REVIEW' ? t`PENDING REVIEW` : event.status} {showLifecycleStatus && (
                 <>
                     &bull; {getLifecycleStatus}
                 </>

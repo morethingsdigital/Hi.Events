@@ -13,6 +13,9 @@ abstract class OrderDomainObjectAbstract extends \HiEvents\DomainObjects\Abstrac
     final public const ID = 'id';
     final public const EVENT_ID = 'event_id';
     final public const PROMO_CODE_ID = 'promo_code_id';
+    final public const AFFILIATE_ID = 'affiliate_id';
+    final public const BOX_OFFICE_ID = 'box_office_id';
+    final public const WIDGET_ID = 'widget_id';
     final public const SHORT_ID = 'short_id';
     final public const TOTAL_BEFORE_ADDITIONS = 'total_before_additions';
     final public const TOTAL_REFUNDED = 'total_refunded';
@@ -39,10 +42,26 @@ abstract class OrderDomainObjectAbstract extends \HiEvents\DomainObjects\Abstrac
     final public const TOTAL_TAX = 'total_tax';
     final public const TOTAL_FEE = 'total_fee';
     final public const LOCALE = 'locale';
+    final public const PAYMENT_PROVIDER = 'payment_provider';
+    final public const NOTES = 'notes';
+    final public const STATISTICS_DECREMENTED_AT = 'statistics_decremented_at';
+    final public const OPTED_INTO_MARKETING_AT = 'opted_into_marketing_at';
+    final public const BOX_OFFICE_OPERATOR_NAME = 'box_office_operator_name';
+    final public const BOX_OFFICE_TENDER = 'box_office_tender';
+    final public const BOX_OFFICE_AMOUNT_TENDERED = 'box_office_amount_tendered';
+    final public const BOX_OFFICE_CHANGE_DUE = 'box_office_change_due';
+    final public const BOX_OFFICE_REFERENCE = 'box_office_reference';
+    final public const BOX_OFFICE_COMPLETED_AT = 'box_office_completed_at';
+    final public const PAYMENT_LINK_CREATED_AT = 'payment_link_created_at';
+    final public const OFFLINE_PAYMENT_REPORTED_AT = 'offline_payment_reported_at';
+    final public const OFFLINE_PAYMENT_NOTE = 'offline_payment_note';
 
     protected int $id;
     protected int $event_id;
     protected ?int $promo_code_id = null;
+    protected ?int $affiliate_id = null;
+    protected ?int $box_office_id = null;
+    protected ?int $widget_id = null;
     protected string $short_id;
     protected float $total_before_additions = 0.0;
     protected float $total_refunded = 0.0;
@@ -69,6 +88,19 @@ abstract class OrderDomainObjectAbstract extends \HiEvents\DomainObjects\Abstrac
     protected float $total_tax = 0.0;
     protected float $total_fee = 0.0;
     protected string $locale = 'en';
+    protected ?string $payment_provider = null;
+    protected ?string $notes = null;
+    protected ?string $statistics_decremented_at = null;
+    protected ?string $opted_into_marketing_at = null;
+    protected ?string $box_office_operator_name = null;
+    protected ?string $box_office_tender = null;
+    protected ?float $box_office_amount_tendered = null;
+    protected ?float $box_office_change_due = null;
+    protected ?string $box_office_reference = null;
+    protected ?string $box_office_completed_at = null;
+    protected ?string $payment_link_created_at = null;
+    protected ?string $offline_payment_reported_at = null;
+    protected ?string $offline_payment_note = null;
 
     public function toArray(): array
     {
@@ -76,6 +108,9 @@ abstract class OrderDomainObjectAbstract extends \HiEvents\DomainObjects\Abstrac
                     'id' => $this->id ?? null,
                     'event_id' => $this->event_id ?? null,
                     'promo_code_id' => $this->promo_code_id ?? null,
+                    'affiliate_id' => $this->affiliate_id ?? null,
+                    'box_office_id' => $this->box_office_id ?? null,
+                    'widget_id' => $this->widget_id ?? null,
                     'short_id' => $this->short_id ?? null,
                     'total_before_additions' => $this->total_before_additions ?? null,
                     'total_refunded' => $this->total_refunded ?? null,
@@ -102,6 +137,19 @@ abstract class OrderDomainObjectAbstract extends \HiEvents\DomainObjects\Abstrac
                     'total_tax' => $this->total_tax ?? null,
                     'total_fee' => $this->total_fee ?? null,
                     'locale' => $this->locale ?? null,
+                    'payment_provider' => $this->payment_provider ?? null,
+                    'notes' => $this->notes ?? null,
+                    'statistics_decremented_at' => $this->statistics_decremented_at ?? null,
+                    'opted_into_marketing_at' => $this->opted_into_marketing_at ?? null,
+                    'box_office_operator_name' => $this->box_office_operator_name ?? null,
+                    'box_office_tender' => $this->box_office_tender ?? null,
+                    'box_office_amount_tendered' => $this->box_office_amount_tendered ?? null,
+                    'box_office_change_due' => $this->box_office_change_due ?? null,
+                    'box_office_reference' => $this->box_office_reference ?? null,
+                    'box_office_completed_at' => $this->box_office_completed_at ?? null,
+                    'payment_link_created_at' => $this->payment_link_created_at ?? null,
+                    'offline_payment_reported_at' => $this->offline_payment_reported_at ?? null,
+                    'offline_payment_note' => $this->offline_payment_note ?? null,
                 ];
     }
 
@@ -136,6 +184,39 @@ abstract class OrderDomainObjectAbstract extends \HiEvents\DomainObjects\Abstrac
     public function getPromoCodeId(): ?int
     {
         return $this->promo_code_id;
+    }
+
+    public function setAffiliateId(?int $affiliate_id): self
+    {
+        $this->affiliate_id = $affiliate_id;
+        return $this;
+    }
+
+    public function getAffiliateId(): ?int
+    {
+        return $this->affiliate_id;
+    }
+
+    public function setBoxOfficeId(?int $box_office_id): self
+    {
+        $this->box_office_id = $box_office_id;
+        return $this;
+    }
+
+    public function getBoxOfficeId(): ?int
+    {
+        return $this->box_office_id;
+    }
+
+    public function setWidgetId(?int $widget_id): self
+    {
+        $this->widget_id = $widget_id;
+        return $this;
+    }
+
+    public function getWidgetId(): ?int
+    {
+        return $this->widget_id;
     }
 
     public function setShortId(string $short_id): self
@@ -422,5 +503,148 @@ abstract class OrderDomainObjectAbstract extends \HiEvents\DomainObjects\Abstrac
     public function getLocale(): string
     {
         return $this->locale;
+    }
+
+    public function setPaymentProvider(?string $payment_provider): self
+    {
+        $this->payment_provider = $payment_provider;
+        return $this;
+    }
+
+    public function getPaymentProvider(): ?string
+    {
+        return $this->payment_provider;
+    }
+
+    public function setNotes(?string $notes): self
+    {
+        $this->notes = $notes;
+        return $this;
+    }
+
+    public function getNotes(): ?string
+    {
+        return $this->notes;
+    }
+
+    public function setStatisticsDecrementedAt(?string $statistics_decremented_at): self
+    {
+        $this->statistics_decremented_at = $statistics_decremented_at;
+        return $this;
+    }
+
+    public function getStatisticsDecrementedAt(): ?string
+    {
+        return $this->statistics_decremented_at;
+    }
+
+    public function setOptedIntoMarketingAt(?string $opted_into_marketing_at): self
+    {
+        $this->opted_into_marketing_at = $opted_into_marketing_at;
+        return $this;
+    }
+
+    public function getOptedIntoMarketingAt(): ?string
+    {
+        return $this->opted_into_marketing_at;
+    }
+
+    public function setBoxOfficeOperatorName(?string $box_office_operator_name): self
+    {
+        $this->box_office_operator_name = $box_office_operator_name;
+        return $this;
+    }
+
+    public function getBoxOfficeOperatorName(): ?string
+    {
+        return $this->box_office_operator_name;
+    }
+
+    public function setBoxOfficeTender(?string $box_office_tender): self
+    {
+        $this->box_office_tender = $box_office_tender;
+        return $this;
+    }
+
+    public function getBoxOfficeTender(): ?string
+    {
+        return $this->box_office_tender;
+    }
+
+    public function setBoxOfficeAmountTendered(?float $box_office_amount_tendered): self
+    {
+        $this->box_office_amount_tendered = $box_office_amount_tendered;
+        return $this;
+    }
+
+    public function getBoxOfficeAmountTendered(): ?float
+    {
+        return $this->box_office_amount_tendered;
+    }
+
+    public function setBoxOfficeChangeDue(?float $box_office_change_due): self
+    {
+        $this->box_office_change_due = $box_office_change_due;
+        return $this;
+    }
+
+    public function getBoxOfficeChangeDue(): ?float
+    {
+        return $this->box_office_change_due;
+    }
+
+    public function setBoxOfficeReference(?string $box_office_reference): self
+    {
+        $this->box_office_reference = $box_office_reference;
+        return $this;
+    }
+
+    public function getBoxOfficeReference(): ?string
+    {
+        return $this->box_office_reference;
+    }
+
+    public function setBoxOfficeCompletedAt(?string $box_office_completed_at): self
+    {
+        $this->box_office_completed_at = $box_office_completed_at;
+        return $this;
+    }
+
+    public function getBoxOfficeCompletedAt(): ?string
+    {
+        return $this->box_office_completed_at;
+    }
+
+    public function setPaymentLinkCreatedAt(?string $payment_link_created_at): self
+    {
+        $this->payment_link_created_at = $payment_link_created_at;
+        return $this;
+    }
+
+    public function getPaymentLinkCreatedAt(): ?string
+    {
+        return $this->payment_link_created_at;
+    }
+
+    public function setOfflinePaymentReportedAt(?string $offline_payment_reported_at): self
+    {
+        $this->offline_payment_reported_at = $offline_payment_reported_at;
+        return $this;
+    }
+
+    public function getOfflinePaymentReportedAt(): ?string
+    {
+        return $this->offline_payment_reported_at;
+    }
+
+    public function setOfflinePaymentNote(?string $offline_payment_note): self
+    {
+        $this->offline_payment_note = $offline_payment_note;
+        return $this;
+    }
+
+    public function getOfflinePaymentNote(): ?string
+    {
+        return $this->offline_payment_note;
     }
 }

@@ -2,11 +2,12 @@
 
 namespace HiEvents\Http\Actions\Auth;
 
+use HiEvents\Exceptions\InvalidPasswordResetTokenException;
 use HiEvents\Exceptions\PasswordInvalidException;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Http\Request\Auth\ResetPasswordRequest;
-use HiEvents\Services\Handlers\Auth\DTO\ResetPasswordDTO;
-use HiEvents\Services\Handlers\Auth\ResetPasswordHandler;
+use HiEvents\Services\Application\Handlers\Auth\DTO\ResetPasswordDTO;
+use HiEvents\Services\Application\Handlers\Auth\ResetPasswordHandler;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\Routing\Exception\ResourceNotFoundException;
@@ -35,8 +36,10 @@ class ResetPasswordAction extends BaseAction
             ));
         } catch (PasswordInvalidException $exception) {
             throw ValidationException::withMessages([
-                'current_password' => $exception->getMessage(),
+                'password' => $exception->getMessage(),
             ]);
+        } catch (InvalidPasswordResetTokenException $e) {
+            throw new ResourceNotFoundException($e->getMessage());
         }
 
         return $this->jsonResponse(

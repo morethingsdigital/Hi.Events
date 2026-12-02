@@ -1,9 +1,17 @@
 import {EventStatus, QueryFilterOperator, QueryFilters} from "../types.ts";
-import {useParams} from "react-router-dom";
+import {useParams} from "react-router";
 
 export const getEventQueryFilters = (searchParams: Partial<QueryFilters>) => {
     const {eventsState, organizerId} = useParams();
-    let filter = {};
+    return getEventQueryFiltersWithParams(searchParams, eventsState, organizerId);
+};
+
+export const getEventQueryFiltersWithParams = (
+    searchParams: Partial<QueryFilters>, 
+    eventsState?: string, 
+    organizerId?: string
+) => {
+    let filter: Partial<QueryFilters> = {};
     if (eventsState === 'upcoming' || !eventsState) {
         filter = {
             additionalParams: {
@@ -13,10 +21,10 @@ export const getEventQueryFilters = (searchParams: Partial<QueryFilters>) => {
         };
     } else if (eventsState === 'ended') {
         filter = {
-            filterFields: {
-                end_date: {operator: QueryFilterOperator.LessThanOrEquals, value: 'now'},
-                status: {operator: QueryFilterOperator.NotEquals, value: EventStatus.ARCHIVED},
-            }
+            additionalParams: {
+                eventsStatus: 'ended',
+            },
+            filterFields: {}
         };
     } else if (eventsState === 'archived') {
         filter = {
@@ -27,7 +35,6 @@ export const getEventQueryFilters = (searchParams: Partial<QueryFilters>) => {
     }
 
     if (organizerId) {
-        // add the organizer filter on top of the other filters
         filter = {
             ...filter,
             filterFields: {
@@ -41,4 +48,4 @@ export const getEventQueryFilters = (searchParams: Partial<QueryFilters>) => {
         ...searchParams,
         ...filter,
     };
-}
+};

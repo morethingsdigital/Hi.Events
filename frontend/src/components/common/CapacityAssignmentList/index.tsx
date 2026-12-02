@@ -1,5 +1,6 @@
 import {CapacityAssignment, IdParam} from "../../../types";
-import {Badge, Button, Progress} from "@mantine/core";
+import {CreateButton} from "../CreateButton";
+import {Badge, Progress} from "@mantine/core";
 import {t, Trans} from "@lingui/macro";
 import {IconHelp, IconPencil, IconPlus, IconTrash} from "@tabler/icons-react";
 import Truncate from "../Truncate";
@@ -25,7 +26,7 @@ export const CapacityAssignmentList = ({capacityAssignments, openCreateModal}: C
     const [selectedCapacityAssignmentId, setSelectedCapacityAssignmentId] = useState<IdParam>();
     const deleteMutation = useDeleteCapacityAssignment();
 
-    const handleDeleteTicket = (capacityAssignmentId: IdParam, eventId: IdParam) => {
+    const handleDeleteProduct = (capacityAssignmentId: IdParam, eventId: IdParam) => {
         deleteMutation.mutate({capacityAssignmentId, eventId}, {
             onSuccess: () => {
                 showSuccess(t`Capacity Assignment deleted successfully`);
@@ -46,22 +47,19 @@ export const CapacityAssignmentList = ({capacityAssignments, openCreateModal}: C
                         <p>
                             <Trans>
                                 <p>
-                                    Capacity assignments let you manage capacity across tickets or an entire event. Ideal
-                                    for multi-day events, workshops, and more, where controlling attendance is crucial.
+                                    Set a single total attendance limit that applies to multiple ticket types at once.
                                 </p>
                                 <p>
-                                    For instance, you can associate a capacity assignment with <b>Day One</b> and <b>All
-                                    Days</b> ticket. Once the capacity is reached, both tickets will automatically stop
-                                    being available for sale.
+                                    For example, if you link a <b>Day Pass</b> and a <b>Full Weekend</b> ticket, they will both draw from the same pool of spots. Once the limit is reached, all linked tickets automatically stop selling.
                                 </p>
                             </Trans>
                         </p>
-                        <Button
+                        <CreateButton
                             size={'xs'}
                             leftSection={<IconPlus/>}
                             color={'green'}
                             onClick={() => openCreateModal()}>{t`Create Capacity Assignment`}
-                        </Button>
+                        </CreateButton>
                     </>
                 )}
             />
@@ -81,11 +79,11 @@ export const CapacityAssignmentList = ({capacityAssignments, openCreateModal}: C
                         <Card className={classes.capacityCard} key={assignment.id}>
                             <div className={classes.capacityAssignmentHeader}>
                                 <div className={classes.capacityAssignmentAppliesTo}>
-                                    {assignment.tickets && (
+                                    {assignment.products && (
                                         <Popover
-                                            title={assignment.tickets.map((ticket) => (
-                                                <div key={ticket.id}>
-                                                    {ticket.title}
+                                            title={assignment.products.map((product) => (
+                                                <div key={product.id}>
+                                                    {product.title}
                                                 </div>
                                             ))}
                                             position={'bottom'}
@@ -93,9 +91,9 @@ export const CapacityAssignmentList = ({capacityAssignments, openCreateModal}: C
                                         >
                                             <div className={classes.appliesToText}>
                                                 <div>
-                                                    {assignment.tickets.length > 1 &&
-                                                        <Trans>Applies to {assignment.tickets.length} tickets</Trans>}
-                                                    {assignment.tickets.length === 1 && t`Applies to 1 ticket`}
+                                                    {assignment.products.length > 1 &&
+                                                        <Trans>Applies to {assignment.products.length} products</Trans>}
+                                                    {assignment.products.length === 1 && t`Applies to 1 product`}
                                                 </div>
                                                 &nbsp;
                                                 <IconHelp size={16}/>
@@ -144,6 +142,7 @@ export const CapacityAssignmentList = ({capacityAssignments, openCreateModal}: C
                                                 items: [
                                                     {
                                                         label: t`Edit Capacity`,
+                                                        requiresEdit: true,
                                                         icon: <IconPencil size={14}/>,
                                                         onClick: () => {
                                                             setSelectedCapacityAssignmentId(assignment.id as IdParam);
@@ -157,12 +156,13 @@ export const CapacityAssignmentList = ({capacityAssignments, openCreateModal}: C
                                                 items: [
                                                     {
                                                         label: t`Delete Capacity`,
+                                                        requiresEdit: true,
                                                         icon: <IconTrash size={14}/>,
                                                         onClick: () => {
                                                             confirmationDialog(
                                                                 t`Are you sure you would like to delete this Capacity Assignment?`,
                                                                 () => {
-                                                                    handleDeleteTicket(
+                                                                    handleDeleteProduct(
                                                                         assignment.id as IdParam,
                                                                         assignment.event_id as IdParam,
                                                                     );

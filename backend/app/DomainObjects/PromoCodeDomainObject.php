@@ -3,6 +3,7 @@
 namespace HiEvents\DomainObjects;
 
 use Carbon\Carbon;
+use HiEvents\DomainObjects\Enums\PromoCodeDiscountAppliesToEnum;
 use HiEvents\DomainObjects\Enums\PromoCodeDiscountTypeEnum;
 use HiEvents\DomainObjects\Interfaces\IsSortable;
 use HiEvents\DomainObjects\SortingAndFiltering\AllowedSorts;
@@ -57,14 +58,13 @@ class PromoCodeDomainObject extends Generated\PromoCodeDomainObjectAbstract impl
         return true;
     }
 
-    public function appliesToTicket(TicketDomainObject $ticket): bool
+    public function appliesToProduct(ProductDomainObject $product): bool
     {
-        // If there's no ticket IDs we apply the promo to all tickets
-        if (!$this->getApplicableTicketIds()) {
+        if (! $this->getApplicableProductIds()) {
             return true;
         }
 
-        return in_array($ticket->getId(), array_map('intval', $this->getApplicableTicketIds()), true);
+        return in_array($product->getId(), array_map('intval', $this->getApplicableProductIds()), true);
     }
 
     public function isFixedDiscount(): bool
@@ -80,5 +80,11 @@ class PromoCodeDomainObject extends Generated\PromoCodeDomainObjectAbstract impl
     public function isNoDiscountCode(): bool
     {
         return $this->getDiscountType() === PromoCodeDiscountTypeEnum::NONE->name;
+    }
+
+    public function isOrderLevelDiscount(): bool
+    {
+        return $this->isFixedDiscount()
+            && $this->getDiscountAppliesTo() === PromoCodeDiscountAppliesToEnum::ORDER->name;
     }
 }

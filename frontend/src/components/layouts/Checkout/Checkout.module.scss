@@ -1,80 +1,181 @@
-@import "../../../styles/mixins";
+@use "../../../styles/mixins";
+
+$font-body:  'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$content-max-width: 700px;
+$header-row-padding-inline: 24px;
 
 .container {
   display: flex;
-  background-color: #3c2b5c05 !important;
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: $font-body;
 
-  .sidebar {
-    @include respond-below(md) {
-      display: none;
-    }
-  }
+  background-color: var(--checkout-background, #F9FAFB);
+  color: var(--checkout-text-primary, #1a1a1a);
 
   .countdown {
-    color: #0ca678;
+    color: var(--mantine-color-teal-6, #0ca678);
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
   }
 
-  .subTitle {
-    font-size: .95em;
-    margin-top: 10px;
+  .countdownCloseToExpiry {
+    color: var(--mantine-color-red-7, #ad2f26);
   }
 
   .mainContent {
     flex: 1;
-    border-right: 1px solid #e0e0e0;
-    //height: 100vh;
+    min-width: 0;
 
     .header {
-      height: 90px;
-      background-color: #ffffff;
-      border-bottom: 1px solid #e0e0e0;
+      background-color: var(--checkout-surface);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .headerRow {
       display: flex;
-      justify-content: center;
       align-items: center;
+      gap: 12px;
+      height: 58px;
+      max-width: $content-max-width + 2 * $header-row-padding-inline;
+      margin-inline: auto;
+      padding-inline: $header-row-padding-inline;
+    }
+
+    .backButton {
+      --ai-size: 34px;
+      color: var(--checkout-text-secondary);
+      flex-shrink: 0;
+    }
+
+    .headerDivider {
+      width: 1px;
+      height: 22px;
+      flex-shrink: 0;
+      background-color: var(--checkout-border);
+    }
+
+    .titleBlock {
+      display: flex;
       flex-direction: column;
-      box-shadow: 0 5px 5px 0 #0000000a;
-      text-align: center;
+      gap: 1px;
+      min-width: 0;
+    }
 
-      h1 {
-        font-size: 1.3em;
-        width: calc(100vw - 350px);
-        margin: 0 0 5px;
+    .eventName {
+      min-width: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--checkout-text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-        padding: 0 15px;
+    .headerRowComplete .eventName {
+      font-size: 14.5px;
+    }
 
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      color: var(--checkout-accent);
+    }
 
-        @include respond-below(md) {
-          width: calc(100vw - 60px);
-          font-size: 1em;
-        }
+    .eyebrowComplete {
+      color: var(--mantine-color-teal-6, #0ca678);
+    }
 
+    .eyebrowAwaiting {
+      color: var(--mantine-color-yellow-8, #a16207);
+    }
+
+    .headerSpacer {
+      flex: 1;
+    }
+
+    .timerCaption {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--checkout-text-tertiary);
+
+      @include mixins.respond-below(sm) {
+        display: none;
       }
     }
 
-    .main {
-      position: relative;
-      height: calc(100vh - 90px);
-      overflow-y: auto;
-      padding: 20px 60px;
-      @include scrollbar();
+    .timerChip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: var(--mantine-color-teal-6, #0ca678);
+      background-color: color-mix(in srgb, var(--mantine-color-teal-6, #0ca678) 12%, var(--checkout-surface));
 
-      @include respond-below(md) {
-        padding: 20px;
-      }
-
-      .innerContainer {
-        max-width: 700px;
-        margin: 0 auto;
+      &:has(.countdownCloseToExpiry) {
+        color: var(--mantine-color-red-7, #ad2f26);
+        background-color: color-mix(in srgb, var(--mantine-color-red-7, #ad2f26) 12%, var(--checkout-surface));
       }
     }
 
-    .footer {
-      height: 100px;
-      background-color: #ffffff;
+    .headerActions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+
+      :global(.mantine-ActionIcon-root) {
+        --ai-size: 34px;
+        color: var(--checkout-text-secondary);
+      }
+    }
+
+    .progressTrack {
+      height: 3px;
+      background-color: color-mix(in srgb, var(--checkout-text-tertiary) 12%, var(--checkout-surface));
+    }
+
+    .progressFill {
+      height: 100%;
+      background-color: var(--checkout-accent);
+      border-start-end-radius: 2px;
+      border-end-end-radius: 2px;
+      transition: width 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  }
+
+  a:not([class]) {
+    color: var(--checkout-accent);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  :global(.mantine-SegmentedControl-root) {
+    background-color: var(--checkout-background);
+  }
+
+  :global(.mantine-SegmentedControl-label[data-active]) {
+    color: var(--checkout-accent-contrast) !important;
+  }
+
+  :global(.mantine-SegmentedControl-root[data-disabled='true']) {
+    :global(.mantine-SegmentedControl-indicator) {
+      background-color: var(--checkout-border);
+    }
+
+    :global(.mantine-SegmentedControl-label) {
+      color: var(--checkout-text-tertiary);
     }
   }
 }

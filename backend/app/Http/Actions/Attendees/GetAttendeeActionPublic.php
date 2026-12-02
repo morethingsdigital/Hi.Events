@@ -2,9 +2,12 @@
 
 namespace HiEvents\Http\Actions\Attendees;
 
+use HiEvents\DomainObjects\EventLocationDomainObject;
+use HiEvents\DomainObjects\EventOccurrenceDomainObject;
 use HiEvents\DomainObjects\Generated\AttendeeDomainObjectAbstract;
-use HiEvents\DomainObjects\TicketDomainObject;
-use HiEvents\DomainObjects\TicketPriceDomainObject;
+use HiEvents\DomainObjects\LocationDomainObject;
+use HiEvents\DomainObjects\ProductDomainObject;
+use HiEvents\DomainObjects\ProductPriceDomainObject;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
@@ -28,17 +31,30 @@ class GetAttendeeActionPublic extends BaseAction
     {
         $attendee = $this->attendeeRepository
             ->loadRelation(new Relationship(
-                domainObject: TicketDomainObject::class,
+                domainObject: ProductDomainObject::class,
                 nested: [
                     new Relationship(
-                        domainObject: TicketPriceDomainObject::class,
+                        domainObject: ProductPriceDomainObject::class,
                     ),
-                ], name: 'ticket'))
+                ], name: 'product'))
+            ->loadRelation(new Relationship(
+                domainObject: EventOccurrenceDomainObject::class,
+                nested: [
+                    new Relationship(
+                        domainObject: EventLocationDomainObject::class,
+                        nested: [
+                            new Relationship(domainObject: LocationDomainObject::class, name: 'location'),
+                        ],
+                        name: 'event_location',
+                    ),
+                ],
+                name: 'event_occurrence',
+            ))
             ->findFirstWhere([
-                AttendeeDomainObjectAbstract::SHORT_ID => $attendeeShortId
+                AttendeeDomainObjectAbstract::SHORT_ID => $attendeeShortId,
             ]);
 
-        if (!$attendee) {
+        if (! $attendee) {
             return $this->notFoundResponse();
         }
 

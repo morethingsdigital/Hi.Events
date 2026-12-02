@@ -4,7 +4,8 @@ namespace HiEvents\Resources\Order;
 
 use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\Resources\BaseResource;
-use HiEvents\Resources\Ticket\TicketResourcePublic;
+use HiEvents\Resources\EventOccurrence\EventOccurrenceResourcePublic;
+use HiEvents\Resources\Product\ProductResourcePublic;
 use Illuminate\Http\Request;
 
 /**
@@ -12,6 +13,11 @@ use Illuminate\Http\Request;
  */
 class OrderItemResourcePublic extends BaseResource
 {
+    public function __construct($resource, private readonly bool $includeOnlineConnectionDetails = false)
+    {
+        parent::__construct($resource);
+    }
+
     public function toArray(Request $request): array
     {
         return [
@@ -22,14 +28,22 @@ class OrderItemResourcePublic extends BaseResource
             'price' => $this->getPrice(),
             'price_before_discount' => $this->getPriceBeforeDiscount(),
             'quantity' => $this->getQuantity(),
-            'ticket_id' => $this->getTicketId(),
-            'ticket_price_id' => $this->getTicketPriceId(),
+            'product_id' => $this->getProductId(),
+            'product_price_id' => $this->getProductPriceId(),
             'item_name' => $this->getItemName(),
             'total_service_fee' => $this->getTotalServiceFee(),
             'total_tax' => $this->getTotalTax(),
             'total_gross' => $this->getTotalGross(),
             'taxes_and_fees_rollup' => $this->getTaxesAndFeesRollup(),
-            'ticket' => $this->when((bool)$this->getTicket(), fn() => new TicketResourcePublic($this->getTicket())),
+            'event_occurrence_id' => $this->getEventOccurrenceId(),
+            'event_occurrence' => $this->when(
+                ! is_null($this->getEventOccurrence()),
+                fn () => new EventOccurrenceResourcePublic(
+                    $this->getEventOccurrence(),
+                    includeOnlineConnectionDetails: $this->includeOnlineConnectionDetails,
+                ),
+            ),
+            'product' => $this->when((bool) $this->getProduct(), fn () => new ProductResourcePublic($this->getProduct())),
         ];
     }
 }

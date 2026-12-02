@@ -3,12 +3,8 @@
 namespace HiEvents\Repository\Interfaces;
 
 use HiEvents\DomainObjects\PasswordResetDomainObject;
-use HiEvents\Repository\Eloquent\BaseRepository;
 
 /**
- * @extends BaseRepository<PasswordResetDomainObject>
+ * @extends RepositoryInterface<PasswordResetDomainObject>
  */
-interface PasswordResetRepositoryInterface extends RepositoryInterface
-{
-
-}
+interface PasswordResetRepositoryInterface extends RepositoryInterface {}

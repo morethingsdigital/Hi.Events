@@ -7,12 +7,14 @@ services:
         ports:
             - "1234:80"
         volumes:
-            - ./../../backend:/app
-            - ./../../backend/storage:/app/storage
-            - ./../../backend/bootstrap/cache:/app/bootstrap/cache
+            - ./../../backend:/var/www/html
+            - ./../../backend/storage:/var/www/html/storage
+            - ./../../backend/bootstrap/cache:/var/www/html/bootstrap/cache
+            - ./../../VERSION:/var/www/html/VERSION:ro
         environment:
               APP_ENV: '${APP_ENV:-local}'
               APP_KEY: '${APP_KEY}'
+              APP_API_ROUTE_PREFIX: ''
         depends_on:
             - redis
             - mailpit
@@ -32,6 +34,7 @@ services:
         volumes:
             - ./../../frontend:/app
             - /app/node_modules
+            - ./../../VERSION:/app/VERSION:ro
 
         command: yarn dev:csr
         environment:
@@ -49,6 +52,7 @@ services:
         volumes:
             - ./../../frontend:/app
             - /app/node_modules
+            - ./../../VERSION:/app/VERSION:ro
 
         command: yarn dev:ssr
         environment:
@@ -56,6 +60,7 @@ services:
             VITE_API_URL_SERVER: '${API_URL_SERVER}'
             VITE_STRIPE_PUBLISHABLE_KEY: '${STRIPE_PUBLIC_KEY}'
             VITE_FRONTEND_URL: '${FRONTEND_URL}'
+            VITE_APP_NAME: '${APP_NAME}'
         networks:
             - app
 
@@ -105,8 +110,11 @@ services:
             POSTGRES_DB: '${DB_DATABASE}'
             POSTGRES_USER: '${DB_USERNAME}'
             POSTGRES_PASSWORD: '${DB_PASSWORD:-secret}'
+            TEST_DB_NAME: '${TEST_DB_NAME:-hievents_test}'
         volumes:
             - 'app-pgsql:/var/lib/postgresql/data'
+            # Init scripts run once on a fresh data volume — creates hievents_test.
+            - './pgsql-init:/docker-entrypoint-initdb.d:ro'
         networks:
             - app
         healthcheck:

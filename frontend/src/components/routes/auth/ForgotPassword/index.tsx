@@ -1,11 +1,13 @@
-import {Button, TextInput,} from "@mantine/core";
+import {Button, TextInput} from "@mantine/core";
 import {useForm} from "@mantine/form";
 import {useMutation} from "@tanstack/react-query";
-import {showError} from "../../../../utilites/notifications.tsx";
 import {authClient} from "../../../../api/auth.client.ts";
 import {useState} from "react";
-import {NavLink} from "react-router-dom";
-import {Card} from "../../../common/Card";
+import {NavLink} from "react-router";
+import {t} from "@lingui/macro";
+import classes from "./ForgotPassword.module.scss";
+import {IconArrowLeft, IconCheck} from "@tabler/icons-react";
+import {Callout} from "../../../common/Callout";
 
 export const ForgotPassword = () => {
     const form = useForm({
@@ -14,6 +16,7 @@ export const ForgotPassword = () => {
         },
     });
     const [showSuccessMessage, setShowSuccessMessage] = useState(false);
+    const [error, setError] = useState<string | null>(null);
 
     const mutate = useMutation({
         mutationFn: (email: string) => {
@@ -26,41 +29,57 @@ export const ForgotPassword = () => {
             setShowSuccessMessage(true);
         },
 
-        onError: () => {
-            showError('Something went wrong, please try again, or contact support if the problem persists');
+        onError: (requestError: any) => {
+            setError(requestError?.response?.status === 429
+                ? t`Too many attempts. Please wait a minute and try again.`
+                : t`Something went wrong, please try again, or contact support if the problem persists`);
         }
     });
 
-    return (
-        <Card>
-            {showSuccessMessage && (
-                <div>
-                    <p>
-                        If you have an account with us, you will receive an email with instructions on how to reset your
-                        password.
-                    </p>
-                    <p>
-                        <NavLink to={'/auth/login'}>Back to login</NavLink>
-                    </p>
+    if (showSuccessMessage) {
+        return (
+            <div className={classes.successMessage}>
+                <div className={classes.successIcon}>
+                    <IconCheck size={24} />
                 </div>
-            )}
-            {!showSuccessMessage && (
-                <>
-                    <h3>Reset your password</h3>
-                    <form onSubmit={form.onSubmit((values) => mutate.mutate(values.email))}>
-                        <TextInput type={'email'} {...form.getInputProps('email')} label="Your email"
-                                   placeholder="joe@bloggs.com" required/>
-                        <Button fullWidth type="submit" disabled={mutate.isPending}>
-                            {mutate.isPending ? 'Working...' : 'Reset password'}
-                        </Button>
-                    </form>
-                    <footer>
-                        <NavLink to={'/auth/login'}>Back to login</NavLink>
-                    </footer>
-                </>
-            )}
-        </Card>
-    )
+                <h3>{t`Check your email`}</h3>
+                <p>
+                    {t`If you have an account with us, you will receive an email with instructions on how to reset your password.`}
+                </p>
+                <NavLink to={'/auth/login'}>
+                    <IconArrowLeft size={14} />
+                    {t`Back to sign in`}
+                </NavLink>
+            </div>
+        );
+    }
+
+    return (
+        <>
+            <header className={classes.header}>
+                <h2>{t`Reset password`}</h2>
+                <p>{t`Enter your email and we'll send you instructions to reset your password.`}</p>
+            </header>
+            {error && <Callout variant="danger" onDismiss={() => setError(null)}>{error}</Callout>}
+            <div className={classes.forgotPasswordCard}>
+                <form onSubmit={form.onSubmit((values) => mutate.mutate(values.email))}>
+                    <TextInput
+                        type="email"
+                        {...form.getInputProps('email')}
+                        label={t`Email`}
+                        placeholder="you@example.com"
+                        required
+                    />
+                    <Button color="secondary.5" type="submit" fullWidth loading={mutate.isPending} disabled={mutate.isPending}>
+                        {mutate.isPending ? t`Sending...` : t`Send reset link`}
+                    </Button>
+                </form>
+                <footer>
+                    <NavLink to={'/auth/login'}>{t`Back to sign in`}</NavLink>
+                </footer>
+            </div>
+        </>
+    );
 }
 
 export default ForgotPassword;

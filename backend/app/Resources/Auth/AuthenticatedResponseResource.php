@@ -4,7 +4,7 @@ namespace HiEvents\Resources\Auth;
 
 use HiEvents\Resources\Account\AccountResource;
 use HiEvents\Resources\User\UserResource;
-use HiEvents\Services\Handlers\Auth\DTO\AuthenticatedResponseDTO;
+use HiEvents\Services\Application\Handlers\Auth\DTO\AuthenticatedResponseDTO;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -20,6 +20,9 @@ class AuthenticatedResponseResource extends JsonResource
             'expires_in' => $this->expiresIn,
             'user' => new UserResource($this->user),
             'accounts' => AccountResource::collection($this->accounts),
+            $this->mergeWhen($this->recoveryCodesRemaining !== null, fn () => [
+                'two_factor_recovery_codes_remaining' => $this->recoveryCodesRemaining,
+            ]),
         ];
     }
 }

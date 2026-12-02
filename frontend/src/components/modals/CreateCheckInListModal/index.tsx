@@ -1,47 +1,57 @@
-import {CheckInListRequest, GenericModalProps, Ticket} from "../../../types.ts";
-import {Modal} from "../../common/Modal";
+import {CheckInList, CheckInListRequest, EventType, GenericModalProps, ProductCategory} from "../../../types.ts";
+import {Modal, ModalFooter} from "../../common/Modal";
 import {t} from "@lingui/macro";
 import {CheckInListForm} from "../../forms/CheckInListForm";
 import {useForm} from "@mantine/form";
 import {Button} from "@mantine/core";
 import {useCreateCheckInList} from "../../../mutations/useCreateCheckInList.ts";
-import {showSuccess} from "../../../utilites/notifications.tsx";
-import {useParams} from "react-router-dom";
+import {useParams} from "react-router";
 import {useFormErrorResponseHandler} from "../../../hooks/useFormErrorResponseHandler.tsx";
 import {useGetEvent} from "../../../queries/useGetEvent.ts";
 import {NoResultsSplash} from "../../common/NoResultsSplash";
 import {IconPlus} from "@tabler/icons-react";
+import {CheckInListSuccessModal} from "../CheckInListSuccessModal";
+import {useState} from "react";
+import {getProductsFromEvent} from "../../../utilites/helpers.ts";
 
-export const CreateCheckInListModal = ({onClose}: GenericModalProps) => {
+interface CreateCheckInListModalProps extends GenericModalProps {
+    initialOccurrenceId?: number | null;
+}
+
+export const CreateCheckInListModal = ({onClose, initialOccurrenceId}: CreateCheckInListModalProps) => {
     const {eventId} = useParams();
     const errorHandler = useFormErrorResponseHandler();
     const {data: event} = useGetEvent(eventId);
+    const [createdCheckInList, setCreatedCheckInList] = useState<CheckInList | null>(null);
     const form = useForm<CheckInListRequest>({
         initialValues: {
             name: '',
             description: '',
             expires_at: '',
             activates_at: '',
-            ticket_ids: [],
+            product_ids: [],
+            event_occurrence_id: initialOccurrenceId ?? null,
+            public_show_attendee_notes: true,
+            public_show_question_answers: true,
+            public_show_order_details: true,
         }
     });
     const createMutation = useCreateCheckInList();
-    const eventHasTickets = event?.tickets && event.tickets.length > 0;
+    const eventHasTickets = getProductsFromEvent(event)?.some(product => product.product_type === 'TICKET');
 
     const handleSubmit = (requestData: CheckInListRequest) => {
         createMutation.mutate({
             eventId: eventId,
             checkInListData: requestData,
         }, {
-            onSuccess: () => {
-                showSuccess(t`Check-In List created successfully`);
-                onClose();
+            onSuccess: (response) => {
+                setCreatedCheckInList(response.data);
             },
             onError: (error) => errorHandler(form, error),
         })
     }
 
-    const NoTickets = () => {
+    const NoProducts = () => {
         return (
             <NoResultsSplash
                 imageHref={'/blank-slate/tickets.svg'}
@@ -55,7 +65,7 @@ export const CreateCheckInListModal = ({onClose}: GenericModalProps) => {
                             size={'xs'}
                             leftSection={<IconPlus/>}
                             color={'green'}
-                            onClick={() => window.location.href = `/manage/event/${eventId}/tickets/#create-ticket`}
+                            onClick={() => window.location.href = `/manage/event/${eventId}/products/#create-product`}
                         >
                             {t`Create a Ticket`}
                         </Button>
@@ -65,19 +75,41 @@ export const CreateCheckInListModal = ({onClose}: GenericModalProps) => {
         );
     }
 
+    if (createdCheckInList) {
+        return (
+            <CheckInListSuccessModal
+                onClose={onClose}
+                checkInListName={createdCheckInList.name}
+                checkInListShortId={createdCheckInList.short_id}
+            />
+        );
+    }
+
     return (
-        <Modal opened onClose={onClose} heading={eventHasTickets ? t`Create Check-In List` : null}>
-            {!eventHasTickets && <NoTickets/>}
+        <Modal opened onClose={onClose} heading={t`Create Check-In List`}>
+            {!eventHasTickets && <NoProducts/>}
             {eventHasTickets && (
                 <form onSubmit={form.onSubmit(handleSubmit)}>
-                    {event && <CheckInListForm form={form} tickets={event.tickets as Ticket[]}/>}
-                    <Button
-                        type={'submit'}
-                        fullWidth
-                        loading={createMutation.isPending}
-                    >
-                        {t`Create Check-In List`}
-                    </Button>
+                    {event && (
+                        <CheckInListForm
+                            form={form}
+                            productCategories={event.product_categories as ProductCategory[]}
+                            eventType={event.type as EventType}
+                            occurrences={event.occurrences}
+                            timezone={event.timezone}
+                            isNewForOccurrence={!!initialOccurrenceId}
+                        />
+                    )}
+                    <ModalFooter>
+                        <Button variant="default" onClick={onClose}>{t`Cancel`}</Button>
+                        <Button
+                            type={'submit'}
+                            loading={createMutation.isPending}
+                            data-testid="checkin-list-submit-button"
+                        >
+                            {t`Create Check-In List`}
+                        </Button>
+                    </ModalFooter>
                 </form>
             )}
         </Modal>

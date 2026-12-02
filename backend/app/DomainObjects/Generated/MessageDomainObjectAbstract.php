@@ -13,36 +13,42 @@ abstract class MessageDomainObjectAbstract extends \HiEvents\DomainObjects\Abstr
     final public const ID = 'id';
     final public const EVENT_ID = 'event_id';
     final public const SENT_BY_USER_ID = 'sent_by_user_id';
+    final public const EVENT_OCCURRENCE_ID = 'event_occurrence_id';
     final public const SUBJECT = 'subject';
     final public const MESSAGE = 'message';
     final public const TYPE = 'type';
     final public const RECIPIENT_IDS = 'recipient_ids';
     final public const SENT_AT = 'sent_at';
     final public const ATTENDEE_IDS = 'attendee_ids';
-    final public const TICKET_IDS = 'ticket_ids';
+    final public const PRODUCT_IDS = 'product_ids';
     final public const ORDER_ID = 'order_id';
     final public const STATUS = 'status';
     final public const SEND_DATA = 'send_data';
     final public const CREATED_AT = 'created_at';
     final public const UPDATED_AT = 'updated_at';
     final public const DELETED_AT = 'deleted_at';
+    final public const ELIGIBILITY_FAILURES = 'eligibility_failures';
+    final public const SCHEDULED_AT = 'scheduled_at';
 
     protected int $id;
     protected int $event_id;
     protected int $sent_by_user_id;
+    protected ?int $event_occurrence_id = null;
     protected string $subject;
     protected string $message;
     protected string $type;
     protected array|string|null $recipient_ids = null;
     protected ?string $sent_at = null;
     protected array|string|null $attendee_ids = null;
-    protected array|string|null $ticket_ids = null;
+    protected array|string|null $product_ids = null;
     protected ?int $order_id = null;
     protected string $status;
     protected array|string|null $send_data = null;
     protected string $created_at;
     protected ?string $updated_at = null;
     protected ?string $deleted_at = null;
+    protected array|string|null $eligibility_failures = null;
+    protected ?string $scheduled_at = null;
 
     public function toArray(): array
     {
@@ -50,19 +56,22 @@ abstract class MessageDomainObjectAbstract extends \HiEvents\DomainObjects\Abstr
                     'id' => $this->id ?? null,
                     'event_id' => $this->event_id ?? null,
                     'sent_by_user_id' => $this->sent_by_user_id ?? null,
+                    'event_occurrence_id' => $this->event_occurrence_id ?? null,
                     'subject' => $this->subject ?? null,
                     'message' => $this->message ?? null,
                     'type' => $this->type ?? null,
                     'recipient_ids' => $this->recipient_ids ?? null,
                     'sent_at' => $this->sent_at ?? null,
                     'attendee_ids' => $this->attendee_ids ?? null,
-                    'ticket_ids' => $this->ticket_ids ?? null,
+                    'product_ids' => $this->product_ids ?? null,
                     'order_id' => $this->order_id ?? null,
                     'status' => $this->status ?? null,
                     'send_data' => $this->send_data ?? null,
                     'created_at' => $this->created_at ?? null,
                     'updated_at' => $this->updated_at ?? null,
                     'deleted_at' => $this->deleted_at ?? null,
+                    'eligibility_failures' => $this->eligibility_failures ?? null,
+                    'scheduled_at' => $this->scheduled_at ?? null,
                 ];
     }
 
@@ -97,6 +106,17 @@ abstract class MessageDomainObjectAbstract extends \HiEvents\DomainObjects\Abstr
     public function getSentByUserId(): int
     {
         return $this->sent_by_user_id;
+    }
+
+    public function setEventOccurrenceId(?int $event_occurrence_id): self
+    {
+        $this->event_occurrence_id = $event_occurrence_id;
+        return $this;
+    }
+
+    public function getEventOccurrenceId(): ?int
+    {
+        return $this->event_occurrence_id;
     }
 
     public function setSubject(string $subject): self
@@ -165,15 +185,15 @@ abstract class MessageDomainObjectAbstract extends \HiEvents\DomainObjects\Abstr
         return $this->attendee_ids;
     }
 
-    public function setTicketIds(array|string|null $ticket_ids): self
+    public function setProductIds(array|string|null $product_ids): self
     {
-        $this->ticket_ids = $ticket_ids;
+        $this->product_ids = $product_ids;
         return $this;
     }
 
-    public function getTicketIds(): array|string|null
+    public function getProductIds(): array|string|null
     {
-        return $this->ticket_ids;
+        return $this->product_ids;
     }
 
     public function setOrderId(?int $order_id): self
@@ -240,5 +260,27 @@ abstract class MessageDomainObjectAbstract extends \HiEvents\DomainObjects\Abstr
     public function getDeletedAt(): ?string
     {
         return $this->deleted_at;
+    }
+
+    public function setEligibilityFailures(array|string|null $eligibility_failures): self
+    {
+        $this->eligibility_failures = $eligibility_failures;
+        return $this;
+    }
+
+    public function getEligibilityFailures(): array|string|null
+    {
+        return $this->eligibility_failures;
+    }
+
+    public function setScheduledAt(?string $scheduled_at): self
+    {
+        $this->scheduled_at = $scheduled_at;
+        return $this;
+    }
+
+    public function getScheduledAt(): ?string
+    {
+        return $this->scheduled_at;
     }
 }

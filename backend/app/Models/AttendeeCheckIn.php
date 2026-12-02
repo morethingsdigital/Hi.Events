@@ -3,27 +3,20 @@
 namespace HiEvents\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class AttendeeCheckIn extends BaseModel
 {
-    protected function getCastMap(): array
-    {
-        return [];
-    }
+    use SoftDeletes;
 
-    protected function getFillableFields(): array
-    {
-        return [];
-    }
-
-    public function tickets(): BelongsTo
+    public function products(): BelongsTo
     {
         return $this->belongsTo(
-            related: Ticket::class,
+            related: Product::class,
         );
     }
 
-    public function checkInList(): BelongsTo
+    public function check_in_list(): BelongsTo
     {
         return $this->belongsTo(CheckInList::class);
     }

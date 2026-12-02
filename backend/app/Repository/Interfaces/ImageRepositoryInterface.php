@@ -2,7 +2,9 @@
 
 namespace HiEvents\Repository\Interfaces;
 
-interface ImageRepositoryInterface extends RepositoryInterface
-{
+use HiEvents\DomainObjects\ImageDomainObject;
 
-}
+/**
+ * @extends RepositoryInterface<ImageDomainObject>
+ */
+interface ImageRepositoryInterface extends RepositoryInterface {}

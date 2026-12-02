@@ -3,11 +3,8 @@
 namespace HiEvents\Repository\Interfaces;
 
 use HiEvents\DomainObjects\StripePaymentDomainObject;
-use HiEvents\Repository\Eloquent\BaseRepository;
 
 /**
- * @extends BaseRepository<StripePaymentDomainObject>
+ * @extends RepositoryInterface<StripePaymentDomainObject>
  */
-interface StripePaymentsRepositoryInterface extends RepositoryInterface
-{
-}
+interface StripePaymentsRepositoryInterface extends RepositoryInterface {}

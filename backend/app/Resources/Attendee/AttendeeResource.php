@@ -4,9 +4,11 @@ namespace HiEvents\Resources\Attendee;
 
 use HiEvents\DomainObjects\AttendeeDomainObject;
 use HiEvents\DomainObjects\Enums\QuestionBelongsTo;
+use HiEvents\Resources\CheckInList\AttendeeCheckInResource;
+use HiEvents\Resources\EventOccurrence\EventOccurrenceResource;
 use HiEvents\Resources\Order\OrderResource;
+use HiEvents\Resources\Product\ProductResource;
 use HiEvents\Resources\Question\QuestionAnswerViewResource;
-use HiEvents\Resources\Ticket\TicketResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -20,35 +22,46 @@ class AttendeeResource extends JsonResource
         return [
             'id' => $this->getId(),
             'order_id' => $this->getOrderId(),
-            'ticket_id' => $this->getTicketId(),
-            'ticket_price_id' => $this->getTicketPriceId(),
+            'product_id' => $this->getProductId(),
+            'product_price_id' => $this->getProductPriceId(),
             'event_id' => $this->getEventId(),
             'email' => $this->getEmail(),
+            /** @var 'ACTIVE'|'AWAITING_PAYMENT'|'CANCELLED' */
             'status' => $this->getStatus(),
             'first_name' => $this->getFirstName(),
             'last_name' => $this->getLastName(),
             'public_id' => $this->getPublicId(),
             'short_id' => $this->getShortId(),
+            'event_occurrence_id' => $this->getEventOccurrenceId(),
+            'seat_uid' => $this->getSeatUid(),
+            'seat_label' => $this->getSeatLabel(),
             'locale' => $this->getLocale(),
-            'ticket' => $this->when(
-                !is_null($this->getTicket()),
-                fn() => new TicketResource($this->getTicket()),
+            'notes' => $this->getNotes(),
+            'event_occurrence' => $this->when(
+                ! is_null($this->getEventOccurrence()),
+                fn () => new EventOccurrenceResource($this->getEventOccurrence()),
+            ),
+            'product' => $this->when(
+                ! is_null($this->getProduct()),
+                fn () => new ProductResource($this->getProduct()),
+            ),
+            'check_ins' => $this->when(
+                condition: $this->getCheckIns() !== null,
+                value: fn () => AttendeeCheckInResource::collection($this->getCheckIns()),
             ),
             'order' => $this->when(
-                !is_null($this->getOrder()),
-                fn() => new OrderResource($this->getOrder())
+                condition: ! is_null($this->getOrder()),
+                value: fn () => new OrderResource($this->getOrder())
             ),
             'question_answers' => $this->when(
-                $this->getQuestionAndAnswerViews() !== null,
-                fn() => QuestionAnswerViewResource::collection(
+                condition: $this->getQuestionAndAnswerViews() !== null,
+                value: fn () => QuestionAnswerViewResource::collection(
                     $this->getQuestionAndAnswerViews()
-                        ?->filter(fn($qav) => $qav->getBelongsTo() === QuestionBelongsTo::TICKET->name)
+                        ?->filter(fn ($qav) => $qav->getBelongsTo() === QuestionBelongsTo::PRODUCT->name)
                 )
             ),
-
             'created_at' => $this->getCreatedAt(),
             'updated_at' => $this->getUpdatedAt(),
         ];
     }
-
 }
