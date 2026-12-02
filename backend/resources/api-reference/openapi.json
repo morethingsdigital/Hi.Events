@@ -1655,6 +1655,49 @@
         "security": []
       }
     },
+    "/public/attendees/get-ticket-info/{attendeePublicId}": {
+      "get": {
+        "operationId": "attendees.getAttendeeTicketInfoActionPublic",
+        "summary": "Get Attendee Ticket Info (public)",
+        "tags": [
+          "Attendees"
+        ],
+        "parameters": [
+          {
+            "name": "attendeePublicId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "`AttendeeCheckinLimitedResourcePublic`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AttendeeCheckinLimitedResourcePublic"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "security": []
+      }
+    },
     "/events/{eventId}/box-offices": {
       "post": {
         "operationId": "actions.createBoxOfficeAction",
@@ -26349,6 +26392,58 @@
         ],
         "title": "AttendeeCheckInResource"
       },
+      "AttendeeCheckinLimitedResourcePublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "public_id": {
+            "type": "string"
+          },
+          "ticket_id": {
+            "type": "integer"
+          },
+          "ticket_price_id": {
+            "type": "integer"
+          },
+          "product_id": {
+            "type": "integer"
+          },
+          "product_price_id": {
+            "type": "integer"
+          },
+          "ticket": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProductMinimalResourcePublic"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "product": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProductMinimalResourcePublic"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "public_id",
+          "ticket_id",
+          "ticket_price_id",
+          "product_id",
+          "product_price_id"
+        ],
+        "title": "AttendeeCheckinLimitedResourcePublic"
+      },
       "AttendeeDetailPublicResource": {
         "type": "object",
         "properties": {
@@ -33834,6 +33929,7 @@
                   "null"
                 ],
                 "enum": [
+                  "Weissenhof Grotesk",
                   "Outfit",
                   "Inter",
                   "Roboto",
@@ -34396,6 +34492,9 @@
           },
           "price_including_taxes_and_fees": {
             "type": "number"
+          },
+          "price_including_taxes": {
+            "type": "number"
           }
         },
         "required": [
@@ -34414,7 +34513,8 @@
           "is_locked_behind_earlier_tier",
           "is_hidden",
           "off_sale_reason",
-          "price_including_taxes_and_fees"
+          "price_including_taxes_and_fees",
+          "price_including_taxes"
         ],
         "title": "ProductPriceResource"
       },
@@ -34446,6 +34546,9 @@
             ]
           },
           "price_including_taxes_and_fees": {
+            "type": "number"
+          },
+          "price_including_taxes": {
             "type": "number"
           },
           "price_before_discount": {
@@ -34523,6 +34626,7 @@
           "sale_start_date",
           "sale_end_date",
           "price_including_taxes_and_fees",
+          "price_including_taxes",
           "price_before_discount",
           "price_before_discount_including_taxes_and_fees",
           "is_discounted",
@@ -36916,6 +37020,7 @@
                   "null"
                 ],
                 "enum": [
+                  "Weissenhof Grotesk",
                   "Outfit",
                   "Inter",
                   "Roboto",
@@ -37613,6 +37718,7 @@
                   "null"
                 ],
                 "enum": [
+                  "Weissenhof Grotesk",
                   "Outfit",
                   "Inter",
                   "Roboto",
@@ -38253,6 +38359,7 @@
                   "null"
                 ],
                 "enum": [
+                  "Weissenhof Grotesk",
                   "Outfit",
                   "Inter",
                   "Roboto",

@@ -9,6 +9,8 @@ services:
         env_file:
             - .env
         environment:
+            # EMAH: nginx strips /api/ before proxying, so the backend must serve routes without the prefix.
+            APP_API_ROUTE_PREFIX: ''
             APP_SAAS_MODE_ENABLED: '${E2E_SAAS_MODE:-false}'
             APP_ENFORCE_EMAIL_CONFIRMATION_DURING_REGISTRATION: '${E2E_SAAS_MODE:-false}'
             STRIPE_PUBLIC_KEY: '${STRIPE_PUBLIC_KEY:-}'
