@@ -568,7 +568,7 @@ msgstr "{peopleAdded, plural, one {# person tillagd} other {# personer tillagda}
 msgid "{productCount} ticket types configured"
 msgstr "{productCount} biljettyper konfigurerade"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:224
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:228
 msgid "{provider} video found"
 msgstr "{provider}-video hittad"
 
@@ -940,15 +940,15 @@ msgstr "Några snabba steg så är du redo att börja sälja."
 msgid "A focused reading column. Tickets appear wherever you place them in Sections."
 msgstr "En fokuserad läskolumn. Biljetterna visas där du placerar dem under Sektioner."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:238
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:242
 msgid "A gallery can have up to {MAX_GALLERY_PHOTOS} photos."
 msgstr "Ett galleri kan innehålla upp till {MAX_GALLERY_PHOTOS} foton."
 
-#: src/utilites/homepageSections.ts:56
+#: src/utilites/homepageSections.ts:58
 msgid "A grid of photos that opens full screen."
 msgstr "Ett rutnät med foton som öppnas i helskärm."
 
-#: src/utilites/homepageSections.ts:54
+#: src/utilites/homepageSections.ts:56
 msgid "A heading and formatted text. Travel info, house rules, anything."
 msgstr "En rubrik och formaterad text. Resväg, husregler, vad som helst."
 
@@ -1009,7 +1009,7 @@ msgstr "En URL krävs när en knappetikett är angiven"
 msgid "A weekday pattern"
 msgstr "Ett veckodagsmönster"
 
-#: src/utilites/homepageSections.ts:60
+#: src/utilites/homepageSections.ts:62
 msgid "A YouTube or Vimeo video, loaded when someone presses play."
 msgstr "En YouTube- eller Vimeo-video som laddas när någon trycker på spela."
 
@@ -1335,6 +1335,10 @@ msgstr "Lägg till en beskrivning för den här kassan"
 msgid "Add a description for this check-in list"
 msgstr "Lägg till en beskrivning för denna incheckningslista"
 
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/sectionEmptyState.ts:88
+msgid "Add a link starting with https:// below."
+msgstr "Lägg till en länk som börjar med https:// nedan."
+
 #: src/components/forms/QuestionForm/ConditionFields.tsx:50
 msgid "Add a question with options above this one to show it only for certain answers."
 msgstr "Lägg till en fråga med alternativ ovanför för att bara visa den här vid vissa svar."
@@ -1519,7 +1523,7 @@ msgstr "Lägg till produkt"
 msgid "Add Product to Category"
 msgstr "Lägg till produkt i kategori"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:177
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:181
 #: src/components/routes/event/Questions/AddQuestionMenu.tsx:31
 msgid "Add question"
 msgstr "Lägg till fråga"
@@ -1529,8 +1533,8 @@ msgstr "Lägg till fråga"
 msgid "Add reader"
 msgstr "Lägg till läsare"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:220
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:227
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:222
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:229
 msgid "Add section"
 msgstr "Lägg till sektion"
 
@@ -2113,15 +2117,15 @@ msgstr "Alltid till försäljning"
 msgid "Always shown"
 msgstr "Visas alltid"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:82
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:86
 msgid "Always shown. Move it to change where your events list appears."
 msgstr "Visas alltid. Flytta den för att ändra var din evenemangslista visas."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:97
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:101
 msgid "Always shown. Move it to change where your tickets appear."
 msgstr "Visas alltid. Flytta den för att ändra var dina biljetter visas."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:96
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:100
 msgid "Always shown. On large screens tickets sit beside your page content; move it to change where they appear on phones and tablets."
 msgstr "Visas alltid. På stora skärmar visas biljetterna bredvid sidans innehåll; flytta den för att ändra var de visas på mobiler och surfplattor."
 
@@ -2185,6 +2189,10 @@ msgstr "Ett fel uppstod vid kontroll av exportstatus."
 msgid "An error occurred while loading the page"
 msgstr "Ett fel uppstod vid inläsning av sidan"
 
+#: src/utilites/homepageSections.ts:66
+msgid "An eye-catching banner with a button, e.g. to tickets sold on another site."
+msgstr "En iögonfallande banner med en knapp, t.ex. till biljetter som säljs på en annan webbplats."
+
 #: src/ee/seating/components/SeatMapDesigner/problems.ts:38
 msgid "An item in {0} is missing its name"
 msgstr "En rad i {0} saknar namn"
@@ -2246,11 +2254,11 @@ msgstr "Meddelanden"
 msgid "Anonymize"
 msgstr "Anonymisera"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:199
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:203
 msgid "Answer"
 msgstr "Svar"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:202
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:206
 msgid "Answer {number}"
 msgstr "Svar {number}"
 
@@ -3452,6 +3460,7 @@ msgid "Button"
 msgstr "Knapp"
 
 #: src/components/routes/admin/Announcements/index.tsx:455
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:401
 msgid "Button label"
 msgstr "Knappetikett"
 
@@ -6614,7 +6623,7 @@ msgstr "Kostbehov"
 msgid "Different location"
 msgstr "Annan plats"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:84
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:88
 msgid "Directly below Events, it's a Past tab on the events list. Anywhere else, it shows your most recent past events."
 msgstr "Direkt under Evenemang är det en flik Tidigare i evenemangslistan. Någon annanstans visar den dina senaste tidigare evenemang."
 
@@ -6881,16 +6890,16 @@ msgstr "Dra i handtaget för att ändra ordning. Dra ett namn till spelschemat f
 msgid "Drag to draw a stage. Change it to a bar, dance floor, entrance, pillar or wall on the right."
 msgstr "Dra för att rita en scen. Ändra den till en bar, dansgolv, entré, pelare eller vägg till höger."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:293
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:295
 #: src/components/routes/event/Lineup/PeopleRail.tsx:140
 msgid "Drag to reorder {label}"
 msgstr "Dra för att ändra ordning på {label}"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:181
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:183
 msgid "Drag to reorder. Hidden sections stay saved but don't show on your organizer page."
 msgstr "Dra för att ändra ordning. Dolda sektioner sparas men visas inte på din arrangörssida."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:180
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:182
 msgid "Drag to reorder. Sections marked Empty appear on your event page once they have content."
 msgstr "Dra för att ändra ordning. Sektioner markerade som Tom visas på din evenemangssida när de har innehåll."
 
@@ -6989,7 +6998,7 @@ msgstr "t.ex. 180 (3 timmar)"
 msgid "e.g. Founder at Acme, or Berlin techno"
 msgstr "t.ex. Grundare på Acme, eller Berlintechno"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:152
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:156
 msgid "e.g. Is there parking?"
 msgstr "t.ex. Finns det parkering?"
 
@@ -7199,7 +7208,7 @@ msgstr "Redigera uppgifter"
 msgid "Edit fee"
 msgstr "Redigera avgift"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:344
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:346
 msgid "Edit in Tickets & Products"
 msgstr "Redigera under Biljetter och produkter"
 
@@ -7207,11 +7216,11 @@ msgstr "Redigera under Biljetter och produkter"
 msgid "Edit individual seats"
 msgstr "Redigera enskilda platser"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:72
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:76
 msgid "Edit it in Event Settings"
 msgstr "Redigera i Evenemangsinställningar"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:76
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:80
 msgid "Edit it in Settings"
 msgstr "Redigera i Inställningar"
 
@@ -7504,7 +7513,7 @@ msgid "Emoji is required for modals"
 msgstr "Emoji krävs för modaler"
 
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:77
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:303
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:305
 msgid "Empty"
 msgstr "Tom"
 
@@ -7623,7 +7632,7 @@ msgstr "Engelska"
 msgid "Enter a capacity value or choose unlimited."
 msgstr "Ange en kapacitet eller välj obegränsat."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:378
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:455
 msgid "Enter a full link starting with https://"
 msgstr "Ange en fullständig länk som börjar med https://"
 
@@ -8066,7 +8075,7 @@ msgstr "Evenemang uppdaterat"
 msgid "Events"
 msgstr "Evenemang"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:306
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:308
 msgid "Events are always shown"
 msgstr "Evenemang visas alltid"
 
@@ -8725,6 +8734,10 @@ msgstr "Funktionsflaggor"
 msgid "Featured"
 msgstr "Utvald"
 
+#: src/utilites/homepageSections.ts:49
+msgid "Featured link"
+msgstr "Utvald länk"
+
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:105
 msgid "Features"
 msgstr "Funktioner"
@@ -9273,7 +9286,9 @@ msgstr "Sätt igång"
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:74
 #: src/components/common/WidgetEditor/editorSettings.ts:15
 #: src/components/common/WidgetEditor/WidgetPreview.tsx:175
+#: src/components/layouts/EventHomepage/Sections/FeaturedLinkSection.tsx:34
 #: src/components/layouts/OrganizerEventsWidget/index.tsx:57
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:402
 msgid "Get tickets"
 msgstr "Köp biljetter"
 
@@ -9481,7 +9496,7 @@ msgstr "Har du en kampanjkod?"
 msgid "Head"
 msgstr "Honnörsbord"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:351
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:353
 msgid "Heading"
 msgstr "Rubrik"
 
@@ -9597,7 +9612,7 @@ msgstr "Dold i kassan"
 msgid "Hidden at checkout. Only your team can see and fill in this question."
 msgstr "Dold i kassan. Endast ditt team kan se och fylla i den här frågan."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:87
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:91
 msgid "Hidden automatically when empty."
 msgstr "Döljs automatiskt när den är tom."
 
@@ -9637,7 +9652,7 @@ msgstr "Dölj"
 msgid "Hide \"Have a promo code?\""
 msgstr "Dölj ”Har du en kampanjkod?”"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:312
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:314
 msgid "Hide {label}"
 msgstr "Dölj {label}"
 
@@ -9699,7 +9714,7 @@ msgstr "Dölj produkt om användaren saknar giltig kampanjkod"
 msgid "Hide product when sold out"
 msgstr "Dölj produkt när den är slutsåld"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:306
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:308
 msgid "Hide section"
 msgstr "Dölj sektion"
 
@@ -10881,7 +10896,7 @@ msgstr "Line-up & schema"
 msgid "Lineup & Schedule"
 msgstr "Line-up och schema"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:87
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:91
 msgid "Lineup & Schedule page"
 msgstr "Line-up och schema-sidan"
 
@@ -10892,6 +10907,10 @@ msgstr "Line-up och schema är dolda på evenemangssidan, så widgeten kan inte 
 #: src/components/common/WidgetEditor/sectionAvailability.ts:37
 msgid "Lineup is hidden on your event page, so the widget can't show it."
 msgstr "Line-upen är dold på evenemangssidan, så widgeten kan inte visa den."
+
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:410
+msgid "Link"
+msgstr "Länk"
 
 #: src/components/routes/event/Lineup/ProfileLinksField.tsx:39
 msgid "Link {linkNumber}"
@@ -11098,7 +11117,7 @@ msgstr "Logotypen visas i sidhuvudet"
 msgid "Logo will be displayed on the ticket"
 msgstr "Logotypen visas på biljetten"
 
-#: src/utilites/homepageSections.ts:62
+#: src/utilites/homepageSections.ts:64
 msgid "Logos of your sponsors and partners, with links."
 msgstr "Logotyper för dina sponsorer och partner, med länkar."
 
@@ -11219,7 +11238,7 @@ msgstr "Hantera order"
 msgid "Manage payment and invoicing settings for this event."
 msgstr "Hantera betalnings- och fakturainställningar för detta evenemang."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:87
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:91
 msgid "Manage people, stages and times on the"
 msgstr "Hantera personer, scener och tider på"
 
@@ -11626,7 +11645,7 @@ msgstr "Flytten avbröts. {label} är tillbaka på sin ursprungliga position."
 
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:202
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:603
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:143
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:147
 msgid "Move down"
 msgstr "Flytta ned"
 
@@ -11634,7 +11653,7 @@ msgstr "Flytta ned"
 msgid "Move its seats to another band first"
 msgstr "Flytta först dess platser till en annan prisgrupp"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:262
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:266
 msgid "Move left"
 msgstr "Flytta vänster"
 
@@ -11648,7 +11667,7 @@ msgstr "Flytta till område"
 
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:195
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:595
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:140
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:144
 msgid "Move up"
 msgstr "Flytta upp"
 
@@ -12719,7 +12738,7 @@ msgstr "Delas inte"
 msgid "Not shown to buyers."
 msgstr "Visas inte för köpare."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:329
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:331
 msgid "Not shown yet."
 msgstr "Visas inte ännu."
 
@@ -13963,7 +13982,7 @@ msgstr "Tidigare fakturor"
 msgid "Paste"
 msgstr "Klistra in"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:224
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:228
 msgid "Paste a YouTube or Vimeo link"
 msgstr "Klistra in en YouTube- eller Vimeo-länk"
 
@@ -15124,8 +15143,8 @@ msgstr "Antal detta datum"
 msgid "Question"
 msgstr "Fråga"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:139
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:156
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:143
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:160
 msgid "Question {number}"
 msgstr "Fråga {number}"
 
@@ -15167,7 +15186,7 @@ msgstr "Frågor"
 msgid "Questions & Answers"
 msgstr "Frågor och svar"
 
-#: src/utilites/homepageSections.ts:58
+#: src/utilites/homepageSections.ts:60
 msgid "Questions and answers people can expand."
 msgstr "Frågor och svar som kan fällas ut."
 
@@ -15635,6 +15654,10 @@ msgstr "Ta bort Hi.Events-varumärket"
 msgid "Remove Hi.Events branding from everything your attendees see, and put your own logo in their emails."
 msgstr "Ta bort Hi.Events-varumärket från allt dina deltagare ser och visa din egen logotyp i deras mejl."
 
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:373
+msgid "Remove image"
+msgstr "Ta bort bild"
+
 #: src/components/routes/settings/ApiKeys/index.tsx:82
 msgid "Remove key"
 msgstr "Ta bort nyckel"
@@ -15663,7 +15686,7 @@ msgstr "Ta bort undantag"
 msgid "Remove overrides for this date"
 msgstr "Ta bort åsidosättningar för detta datum"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:265
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:269
 msgid "Remove photo"
 msgstr "Ta bort foto"
 
@@ -15671,7 +15694,7 @@ msgstr "Ta bort foto"
 msgid "Remove photo {position}"
 msgstr "Ta bort foto {position}"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:146
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:150
 msgid "Remove question"
 msgstr "Ta bort fråga"
 
@@ -15683,7 +15706,7 @@ msgstr "Ta bort plats {0}"
 msgid "Remove seat map"
 msgstr "Ta bort sittplatskarta"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:370
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:372
 msgid "Remove section"
 msgstr "Ta bort sektion"
 
@@ -15691,7 +15714,7 @@ msgstr "Ta bort sektion"
 msgid "Remove sold out dates and times from the event page entirely. When disabled, they remain visible and are labelled as sold out."
 msgstr "Tar bort slutsålda datum och tider helt från evenemangssidan. När inaktiverat förblir de synliga och märks som slutsålda."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:323
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:327
 msgid "Remove sponsor"
 msgstr "Ta bort sponsor"
 
@@ -16945,7 +16968,7 @@ msgstr "Sektion"
 msgid "Section name"
 msgstr "Sektionsnamn"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:318
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:320
 msgid "Section settings for {label}"
 msgstr "Sektionsinställningar för {label}"
 
@@ -17627,7 +17650,7 @@ msgstr "Kort svar"
 msgid "Show"
 msgstr "Visa"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:312
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:314
 msgid "Show {label}"
 msgstr "Visa {label}"
 
@@ -17721,7 +17744,7 @@ msgstr "Visa återstående kapacitet på evenemangets datum"
 msgid "Show remaining capacity to buyers"
 msgstr "Visa återstående kapacitet för köpare"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:306
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:308
 msgid "Show section"
 msgstr "Visa sektion"
 
@@ -17806,7 +17829,7 @@ msgstr "Visas under frågan. Använd för instruktioner, villkor eller extra sam
 msgid "Shows remaining"
 msgstr "Visar återstående"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:89
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:93
 msgid "Shows the venue and a map. Hidden automatically for online events."
 msgstr "Visar platsen och en karta. Döljs automatiskt för onlineevenemang."
 
@@ -17814,23 +17837,23 @@ msgstr "Visar platsen och en karta. Döljs automatiskt för onlineevenemang."
 msgid "Shows tickets"
 msgstr "Visar biljetter"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:93
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:97
 msgid "Shows up to three of your other upcoming events. Hidden automatically when there are none."
 msgstr "Visar upp till tre av dina andra kommande evenemang. Döljs automatiskt när det inte finns några."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:72
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:76
 msgid "Shows your event description."
 msgstr "Visar evenemangets beskrivning."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:75
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:79
 msgid "Shows your organizer description. Placed above every other section, it appears in your profile card."
 msgstr "Visar din arrangörsbeskrivning. Placerad ovanför alla andra sektioner visas den i ditt profilkort."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:91
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:95
 msgid "Shows your organizer profile with a contact button."
 msgstr "Visar din arrangörsprofil med en kontaktknapp."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:80
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:84
 msgid "Shows your social links and a contact button. Placed above every other section, it appears in your profile card."
 msgstr "Visar dina sociala länkar och en kontaktknapp. Placerad ovanför alla andra sektioner visas den i ditt profilkort."
 
@@ -18332,7 +18355,7 @@ msgstr "Dela upp incheckningen på dagar, områden eller biljettyper. Dela länk
 msgid "Split door sales by entrance, date, or ticket type. You'll get a link and a PIN to share with staff — no account needed on their end."
 msgstr "Dela upp dörrförsäljningen per entré, datum eller biljettyp. Du får en länk och en PIN att dela med personalen – inget konto behövs hos dem."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:317
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:321
 msgid "Sponsor name"
 msgstr "Sponsorns namn"
 
@@ -19249,7 +19272,8 @@ msgid "Test sign-in"
 msgstr "Testinloggning"
 
 #: src/components/common/WidgetEditor/AppearancePanel.tsx:83
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:55
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:57
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:393
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:99
 #: src/utilites/homepageSections.ts:39
 msgid "Text"
@@ -19272,7 +19296,7 @@ msgstr "Tack för din prenumeration. Varumärkesändringarna gäller så snart S
 msgid "Thanks,"
 msgstr "Tack,"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:225
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:229
 msgid "That doesn't look like a YouTube or Vimeo video link"
 msgstr "Det ser inte ut som en YouTube- eller Vimeo-videolänk"
 
@@ -19775,7 +19799,7 @@ msgstr "Detta konto är schemalagt för radering"
 msgid "This account is scheduled for deletion on <0>{scheduledDate}</0>"
 msgstr "Detta konto är schemalagt för radering den <0>{scheduledDate}</0>"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:203
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:207
 msgid "This answer is too long. Shorten it before saving."
 msgstr "Svaret är för långt. Korta ner det innan du sparar."
 
@@ -20351,7 +20375,7 @@ msgstr "Biljetten skickades igen"
 msgid "Ticket sales have ended for this event"
 msgstr "Biljettförsäljningen för det här evenemanget är avslutad"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:343
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:345
 msgid "Ticket titles come from your product categories."
 msgstr "Biljettrubrikerna kommer från dina produktkategorier."
 
@@ -20401,7 +20425,7 @@ msgstr "Biljetter och {extraSections} till"
 msgid "Tickets and products"
 msgstr "Biljetter och produkter"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:306
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:308
 msgid "Tickets are always shown"
 msgstr "Biljetter visas alltid"
 
@@ -21257,7 +21281,7 @@ msgstr "Upp till {max} per order"
 msgid "up to {perDateAllocation} per date"
 msgstr "upp till {perDateAllocation} per datum"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:288
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:292
 msgid "Up to 40 photos, at least 400 × 300px. The first one is shown largest."
 msgstr "Upp till 40 foton, minst 400 × 300px. Det första visas störst."
 
@@ -21368,6 +21392,10 @@ msgstr "Ladda upp en omslagsbild för att använda den som bakgrund."
 msgid "Upload a logo for your organizer"
 msgstr "Ladda upp en logotyp för din arrangör"
 
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:389
+msgid "Upload an image (optional)"
+msgstr "Ladda upp en bild (valfritt)"
+
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:112
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:171
 msgid "Upload Image"
@@ -21377,7 +21405,7 @@ msgstr "Ladda upp bild"
 msgid "Upload some photos below."
 msgstr "Ladda upp några foton nedan."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:343
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:347
 msgid "Upload sponsor logos"
 msgstr "Ladda upp sponsorlogotyper"
 
@@ -21436,8 +21464,9 @@ msgstr "Använd <0>Liquid-mallar</0> för att anpassa dina mejl"
 msgid "Use a different account"
 msgstr "Använd ett annat konto"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:278
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:337
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:282
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:341
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:382
 #: src/components/routes/event/Lineup/ProfileImagesField.tsx:136
 msgid "Use a JPG, PNG or WebP image under 5MB."
 msgstr "Använd en JPG-, PNG- eller WebP-bild under 5 MB."
@@ -21768,7 +21797,7 @@ msgstr "via {providerName}"
 msgid "Video"
 msgstr "Video"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:220
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:224
 msgid "Video link"
 msgstr "Videolänk"
 
@@ -22779,11 +22808,11 @@ msgstr "Du är offline"
 msgid "You belong to more than one account. Choose where you'd like to go."
 msgstr "Du tillhör mer än ett konto. Välj vart du vill gå."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:218
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:220
 msgid "You can add up to {MAX_SECTIONS} sections."
 msgstr "Du kan lägga till upp till {MAX_SECTIONS} sektioner."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:299
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:303
 msgid "You can add up to {MAX_SPONSORS} sponsors."
 msgstr "Du kan lägga till upp till {MAX_SPONSORS} sponsorer."
 
@@ -23062,7 +23091,7 @@ msgstr "Du är inloggad som {0}"
 msgid "You're unsubscribed"
 msgstr "Du är avregistrerad"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:331
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:335
 msgid "You've added the maximum of {MAX_SPONSORS} sponsors."
 msgstr "Du har lagt till maxantalet {MAX_SPONSORS} sponsorer."
 

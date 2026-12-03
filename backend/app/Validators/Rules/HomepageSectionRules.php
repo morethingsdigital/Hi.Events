@@ -30,6 +30,8 @@ class HomepageSectionRules
             'homepage_sections.*.sponsors.*.image_id' => ['required', 'integer'],
             'homepage_sections.*.sponsors.*.name' => ['nullable', 'string', 'max:100'],
             'homepage_sections.*.sponsors.*.url' => ['nullable', 'string', 'url:https', 'max:500'],
+            'homepage_sections.*.link_url' => ['nullable', 'string', 'url:https', 'max:500'],
+            'homepage_sections.*.link_label' => ['nullable', 'string', 'max:60'],
         ];
     }
 
@@ -69,6 +71,11 @@ class HomepageSectionRules
             'homepage_sections.*.sponsors.*.url' => $invalidSection,
             'homepage_sections.*.sponsors.*.url.url' => __('Sponsor links must start with https://'),
             'homepage_sections.*.sponsors.*.url.max' => __('Sponsor links can be up to :max characters.'),
+            'homepage_sections.*.link_url' => $invalidSection,
+            'homepage_sections.*.link_url.url' => __('Links must start with https://'),
+            'homepage_sections.*.link_url.max' => __('Links can be up to :max characters.'),
+            'homepage_sections.*.link_label' => $invalidSection,
+            'homepage_sections.*.link_label.max' => __('Button labels can be up to :max characters.'),
         ];
     }
 }

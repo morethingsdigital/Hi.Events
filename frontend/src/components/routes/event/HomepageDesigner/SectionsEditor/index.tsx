@@ -8,6 +8,7 @@ import {
     IconCalendarPlus,
     IconChevronDown,
     IconCircleDashed,
+    IconExternalLink,
     IconEye,
     IconEyeOff,
     IconGripVertical,
@@ -69,6 +70,7 @@ const ICONS: Record<HomepageSectionType, TablerIcon> = {
     FAQ: IconHelpCircle,
     VIDEO: IconPlayerPlay,
     SPONSORS: IconUsersGroup,
+    FEATURED_LINK: IconExternalLink,
 };
 
 interface SectionsEditorProps {

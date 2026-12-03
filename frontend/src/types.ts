@@ -635,7 +635,8 @@ export type HomepageSectionType =
     | 'GALLERY'
     | 'FAQ'
     | 'VIDEO'
-    | 'SPONSORS';
+    | 'SPONSORS'
+    | 'FEATURED_LINK';
 
 export interface HomepageSectionFaq {
     question: string;
@@ -658,6 +659,8 @@ export interface HomepageSection {
     video_url?: string | null;
     image_ids?: number[];
     sponsors?: HomepageSectionSponsor[];
+    link_url?: string | null;
+    link_label?: string | null;
 }
 
 export type PaymentProvider = 'STRIPE' | 'OFFLINE';

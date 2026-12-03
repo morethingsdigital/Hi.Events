@@ -42,7 +42,7 @@ class HomepageSectionImageCloneService
         };
 
         $remapped = array_map(function (array $section) use ($copy) {
-            if (($section['type'] ?? null) === HomepageSectionType::GALLERY->value) {
+            if (in_array($section['type'] ?? null, [HomepageSectionType::GALLERY->value, HomepageSectionType::FEATURED_LINK->value], true)) {
                 $section['image_ids'] = array_values(array_filter(array_map($copy, $section['image_ids'] ?? [])));
             }
 

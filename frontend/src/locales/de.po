@@ -568,7 +568,7 @@ msgstr "{peopleAdded, plural, one {# Person hinzugefügt} other {# Personen hinz
 msgid "{productCount} ticket types configured"
 msgstr "{productCount} Tickettypen konfiguriert"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:224
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:228
 msgid "{provider} video found"
 msgstr "{provider}-Video gefunden"
 
@@ -940,15 +940,15 @@ msgstr "Nur wenige Schritte, dann können Sie mit dem Verkauf beginnen."
 msgid "A focused reading column. Tickets appear wherever you place them in Sections."
 msgstr "Eine fokussierte Lesespalte. Tickets erscheinen dort, wo Sie sie unter „Abschnitte“ platzieren."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:238
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:242
 msgid "A gallery can have up to {MAX_GALLERY_PHOTOS} photos."
 msgstr "Eine Galerie kann bis zu {MAX_GALLERY_PHOTOS} Fotos enthalten."
 
-#: src/utilites/homepageSections.ts:56
+#: src/utilites/homepageSections.ts:58
 msgid "A grid of photos that opens full screen."
 msgstr "Ein Fotoraster, das im Vollbild öffnet."
 
-#: src/utilites/homepageSections.ts:54
+#: src/utilites/homepageSections.ts:56
 msgid "A heading and formatted text. Travel info, house rules, anything."
 msgstr "Eine Überschrift und formatierter Text. Anreise, Hausregeln, alles Mögliche."
 
@@ -1009,7 +1009,7 @@ msgstr "Eine URL ist erforderlich, wenn eine Button-Beschriftung festgelegt ist"
 msgid "A weekday pattern"
 msgstr "Wochentagsmuster"
 
-#: src/utilites/homepageSections.ts:60
+#: src/utilites/homepageSections.ts:62
 msgid "A YouTube or Vimeo video, loaded when someone presses play."
 msgstr "Ein YouTube- oder Vimeo-Video, das beim Abspielen geladen wird."
 
@@ -1335,6 +1335,10 @@ msgstr "Beschreibung für diese Abendkasse hinzufügen"
 msgid "Add a description for this check-in list"
 msgstr "Fügen Sie eine Beschreibung für diese Eincheckliste hinzu"
 
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/sectionEmptyState.ts:88
+msgid "Add a link starting with https:// below."
+msgstr "Fügen Sie unten einen Link ein, der mit https:// beginnt."
+
 #: src/components/forms/QuestionForm/ConditionFields.tsx:50
 msgid "Add a question with options above this one to show it only for certain answers."
 msgstr "Füge darüber eine Frage mit Optionen hinzu, um diese nur bei bestimmten Antworten anzuzeigen."
@@ -1519,7 +1523,7 @@ msgstr "Produkt hinzufügen"
 msgid "Add Product to Category"
 msgstr "Produkt zur Kategorie hinzufügen"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:177
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:181
 #: src/components/routes/event/Questions/AddQuestionMenu.tsx:31
 msgid "Add question"
 msgstr "Frage hinzufügen"
@@ -1529,8 +1533,8 @@ msgstr "Frage hinzufügen"
 msgid "Add reader"
 msgstr "Leser hinzufügen"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:220
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:227
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:222
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:229
 msgid "Add section"
 msgstr "Abschnitt hinzufügen"
 
@@ -2113,15 +2117,15 @@ msgstr "Immer im Verkauf"
 msgid "Always shown"
 msgstr "Immer sichtbar"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:82
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:86
 msgid "Always shown. Move it to change where your events list appears."
 msgstr "Immer sichtbar. Verschiebe ihn, um festzulegen, wo deine Veranstaltungsliste erscheint."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:97
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:101
 msgid "Always shown. Move it to change where your tickets appear."
 msgstr "Wird immer angezeigt. Verschieben Sie den Abschnitt, um festzulegen, wo Ihre Tickets erscheinen."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:96
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:100
 msgid "Always shown. On large screens tickets sit beside your page content; move it to change where they appear on phones and tablets."
 msgstr "Wird immer angezeigt. Auf großen Bildschirmen stehen die Tickets neben dem Seiteninhalt; verschieben Sie den Abschnitt, um festzulegen, wo sie auf Smartphones und Tablets erscheinen."
 
@@ -2185,6 +2189,10 @@ msgstr "Ein Fehler ist aufgetreten beim Überprüfen des Exportstatus."
 msgid "An error occurred while loading the page"
 msgstr "Beim Laden der Seite ist ein Fehler aufgetreten"
 
+#: src/utilites/homepageSections.ts:66
+msgid "An eye-catching banner with a button, e.g. to tickets sold on another site."
+msgstr "Ein auffälliger Banner mit Button, z. B. zu Tickets, die auf einer anderen Seite verkauft werden."
+
 #: src/ee/seating/components/SeatMapDesigner/problems.ts:38
 msgid "An item in {0} is missing its name"
 msgstr "Einem Artikel in {0} fehlt der Name"
@@ -2246,11 +2254,11 @@ msgstr "Ankündigungen"
 msgid "Anonymize"
 msgstr "Anonymisieren"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:199
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:203
 msgid "Answer"
 msgstr "Antwort"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:202
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:206
 msgid "Answer {number}"
 msgstr "Antwort {number}"
 
@@ -3452,6 +3460,7 @@ msgid "Button"
 msgstr "Schaltfläche"
 
 #: src/components/routes/admin/Announcements/index.tsx:455
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:401
 msgid "Button label"
 msgstr "Button-Beschriftung"
 
@@ -6614,7 +6623,7 @@ msgstr "Ernährungswünsche"
 msgid "Different location"
 msgstr "Anderer Ort"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:84
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:88
 msgid "Directly below Events, it's a Past tab on the events list. Anywhere else, it shows your most recent past events."
 msgstr "Direkt unter Veranstaltungen ist es ein Tab „Vergangen“ in der Veranstaltungsliste. An anderer Stelle zeigt es deine neuesten vergangenen Veranstaltungen."
 
@@ -6881,16 +6890,16 @@ msgstr "Ziehen Sie am Griff, um die Reihenfolge zu ändern. Ziehen Sie einen Nam
 msgid "Drag to draw a stage. Change it to a bar, dance floor, entrance, pillar or wall on the right."
 msgstr "Ziehe, um eine Bühne zu zeichnen. Wandle sie rechts in eine Bar, Tanzfläche, einen Eingang, Pfeiler oder eine Wand um."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:293
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:295
 #: src/components/routes/event/Lineup/PeopleRail.tsx:140
 msgid "Drag to reorder {label}"
 msgstr "{label} zum Neuordnen ziehen"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:181
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:183
 msgid "Drag to reorder. Hidden sections stay saved but don't show on your organizer page."
 msgstr "Zum Neuordnen ziehen. Ausgeblendete Abschnitte bleiben gespeichert, erscheinen aber nicht auf deiner Veranstalterseite."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:180
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:182
 msgid "Drag to reorder. Sections marked Empty appear on your event page once they have content."
 msgstr "Zum Neuordnen ziehen. Mit „Leer“ markierte Abschnitte erscheinen auf Ihrer Veranstaltungsseite, sobald sie Inhalte haben."
 
@@ -6989,7 +6998,7 @@ msgstr "z.B. 180 (3 Stunden)"
 msgid "e.g. Founder at Acme, or Berlin techno"
 msgstr "z. B. Gründer bei Acme oder Berlin Techno"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:152
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:156
 msgid "e.g. Is there parking?"
 msgstr "z. B. Gibt es Parkplätze?"
 
@@ -7199,7 +7208,7 @@ msgstr "Details bearbeiten"
 msgid "Edit fee"
 msgstr "Gebühr bearbeiten"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:344
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:346
 msgid "Edit in Tickets & Products"
 msgstr "Bearbeiten unter Tickets & Produkte"
 
@@ -7207,11 +7216,11 @@ msgstr "Bearbeiten unter Tickets & Produkte"
 msgid "Edit individual seats"
 msgstr "Einzelne Plätze bearbeiten"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:72
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:76
 msgid "Edit it in Event Settings"
 msgstr "Bearbeiten Sie es in den Veranstaltungseinstellungen"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:76
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:80
 msgid "Edit it in Settings"
 msgstr "In den Einstellungen bearbeiten"
 
@@ -7504,7 +7513,7 @@ msgid "Emoji is required for modals"
 msgstr "Für Modals ist ein Emoji erforderlich"
 
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:77
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:303
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:305
 msgid "Empty"
 msgstr "Leer"
 
@@ -7623,7 +7632,7 @@ msgstr "Englisch"
 msgid "Enter a capacity value or choose unlimited."
 msgstr "Geben Sie eine Kapazität ein oder wählen Sie unbegrenzt."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:378
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:455
 msgid "Enter a full link starting with https://"
 msgstr "Gib einen vollständigen Link ein, der mit https:// beginnt"
 
@@ -8066,7 +8075,7 @@ msgstr "Veranstaltung aktualisiert"
 msgid "Events"
 msgstr "Veranstaltungen"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:306
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:308
 msgid "Events are always shown"
 msgstr "Veranstaltungen werden immer angezeigt"
 
@@ -8725,6 +8734,10 @@ msgstr "Feature-Flags"
 msgid "Featured"
 msgstr "Featured"
 
+#: src/utilites/homepageSections.ts:49
+msgid "Featured link"
+msgstr "Hervorgehobener Link"
+
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:105
 msgid "Features"
 msgstr "Funktionen"
@@ -9273,7 +9286,9 @@ msgstr "Erste Schritte"
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:74
 #: src/components/common/WidgetEditor/editorSettings.ts:15
 #: src/components/common/WidgetEditor/WidgetPreview.tsx:175
+#: src/components/layouts/EventHomepage/Sections/FeaturedLinkSection.tsx:34
 #: src/components/layouts/OrganizerEventsWidget/index.tsx:57
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:402
 msgid "Get tickets"
 msgstr "Tickets erhalten"
 
@@ -9481,7 +9496,7 @@ msgstr "Haben Sie einen Promo-Code?"
 msgid "Head"
 msgstr "Ehrentisch"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:351
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:353
 msgid "Heading"
 msgstr "Überschrift"
 
@@ -9597,7 +9612,7 @@ msgstr "Im Checkout ausgeblendet"
 msgid "Hidden at checkout. Only your team can see and fill in this question."
 msgstr "Im Checkout ausgeblendet. Nur dein Team kann diese Frage sehen und ausfüllen."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:87
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:91
 msgid "Hidden automatically when empty."
 msgstr "Wird automatisch ausgeblendet, wenn leer."
 
@@ -9637,7 +9652,7 @@ msgstr "Verstecken"
 msgid "Hide \"Have a promo code?\""
 msgstr "„Haben Sie einen Promo-Code?“ ausblenden"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:312
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:314
 msgid "Hide {label}"
 msgstr "{label} ausblenden"
 
@@ -9699,7 +9714,7 @@ msgstr "Produkt ausblenden, es sei denn, der Benutzer hat einen gültigen Promo-
 msgid "Hide product when sold out"
 msgstr "Produkt bei Ausverkauf ausblenden"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:306
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:308
 msgid "Hide section"
 msgstr "Abschnitt ausblenden"
 
@@ -10881,7 +10896,7 @@ msgstr "Lineup & Programm"
 msgid "Lineup & Schedule"
 msgstr "Line-up & Zeitplan"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:87
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:91
 msgid "Lineup & Schedule page"
 msgstr "Seite Line-up & Zeitplan"
 
@@ -10892,6 +10907,10 @@ msgstr "Line-up und Terminplan sind auf deiner Veranstaltungsseite ausgeblendet,
 #: src/components/common/WidgetEditor/sectionAvailability.ts:37
 msgid "Lineup is hidden on your event page, so the widget can't show it."
 msgstr "Das Line-up ist auf deiner Veranstaltungsseite ausgeblendet, daher kann das Widget es nicht anzeigen."
+
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:410
+msgid "Link"
+msgstr "Link"
 
 #: src/components/routes/event/Lineup/ProfileLinksField.tsx:39
 msgid "Link {linkNumber}"
@@ -11098,7 +11117,7 @@ msgstr "Logo wird in der Kopfzeile angezeigt"
 msgid "Logo will be displayed on the ticket"
 msgstr "Logo wird auf dem Ticket angezeigt"
 
-#: src/utilites/homepageSections.ts:62
+#: src/utilites/homepageSections.ts:64
 msgid "Logos of your sponsors and partners, with links."
 msgstr "Logos deiner Sponsoren und Partner, mit Links."
 
@@ -11219,7 +11238,7 @@ msgstr "Bestellung verwalten"
 msgid "Manage payment and invoicing settings for this event."
 msgstr "Zahlungs- und Rechnungseinstellungen für diese Veranstaltung verwalten."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:87
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:91
 msgid "Manage people, stages and times on the"
 msgstr "Personen, Bühnen und Zeiten verwalten Sie auf der"
 
@@ -11626,7 +11645,7 @@ msgstr "Verschieben abgebrochen. {label} ist wieder an der ursprünglichen Posit
 
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:202
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:603
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:143
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:147
 msgid "Move down"
 msgstr "Nach unten"
 
@@ -11634,7 +11653,7 @@ msgstr "Nach unten"
 msgid "Move its seats to another band first"
 msgstr "Verschieben Sie zuerst die Plätze in eine andere Preiskategorie"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:262
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:266
 msgid "Move left"
 msgstr "Nach links"
 
@@ -11648,7 +11667,7 @@ msgstr "In Bereich verschieben"
 
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:195
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:595
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:140
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:144
 msgid "Move up"
 msgstr "Nach oben"
 
@@ -12719,7 +12738,7 @@ msgstr "Nicht geteilt"
 msgid "Not shown to buyers."
 msgstr "Für Käufer nicht sichtbar."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:329
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:331
 msgid "Not shown yet."
 msgstr "Noch nicht angezeigt."
 
@@ -13963,7 +13982,7 @@ msgstr "Frühere Rechnungen"
 msgid "Paste"
 msgstr "Einfügen"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:224
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:228
 msgid "Paste a YouTube or Vimeo link"
 msgstr "Fügen Sie einen YouTube- oder Vimeo-Link ein"
 
@@ -15124,8 +15143,8 @@ msgstr "Menge an diesem Termin"
 msgid "Question"
 msgstr "Frage"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:139
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:156
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:143
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:160
 msgid "Question {number}"
 msgstr "Frage {number}"
 
@@ -15167,7 +15186,7 @@ msgstr "Fragen"
 msgid "Questions & Answers"
 msgstr "Fragen & Antworten"
 
-#: src/utilites/homepageSections.ts:58
+#: src/utilites/homepageSections.ts:60
 msgid "Questions and answers people can expand."
 msgstr "Fragen und Antworten zum Aufklappen."
 
@@ -15635,6 +15654,10 @@ msgstr "Hi.Events-Branding entfernen"
 msgid "Remove Hi.Events branding from everything your attendees see, and put your own logo in their emails."
 msgstr "Entfernen Sie das Hi.Events-Branding überall dort, wo Ihre Teilnehmer es sehen, und verwenden Sie Ihr eigenes Logo in deren E-Mails."
 
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:373
+msgid "Remove image"
+msgstr "Bild entfernen"
+
 #: src/components/routes/settings/ApiKeys/index.tsx:82
 msgid "Remove key"
 msgstr "Schlüssel entfernen"
@@ -15663,7 +15686,7 @@ msgstr "Überschreibung entfernen"
 msgid "Remove overrides for this date"
 msgstr "Überschreibungen für diesen Termin entfernen"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:265
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:269
 msgid "Remove photo"
 msgstr "Foto entfernen"
 
@@ -15671,7 +15694,7 @@ msgstr "Foto entfernen"
 msgid "Remove photo {position}"
 msgstr "Foto {position} entfernen"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:146
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:150
 msgid "Remove question"
 msgstr "Frage entfernen"
 
@@ -15683,7 +15706,7 @@ msgstr "Platz {0} entfernen"
 msgid "Remove seat map"
 msgstr "Sitzplan entfernen"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:370
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:372
 msgid "Remove section"
 msgstr "Abschnitt entfernen"
 
@@ -15691,7 +15714,7 @@ msgstr "Abschnitt entfernen"
 msgid "Remove sold out dates and times from the event page entirely. When disabled, they remain visible and are labelled as sold out."
 msgstr "Entfernt ausverkaufte Termine und Uhrzeiten vollständig von der Veranstaltungsseite. Wenn deaktiviert, bleiben sie sichtbar und werden als ausverkauft gekennzeichnet."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:323
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:327
 msgid "Remove sponsor"
 msgstr "Sponsor entfernen"
 
@@ -16945,7 +16968,7 @@ msgstr "Abschnitt"
 msgid "Section name"
 msgstr "Abschnittsname"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:318
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:320
 msgid "Section settings for {label}"
 msgstr "Abschnittseinstellungen für {label}"
 
@@ -17627,7 +17650,7 @@ msgstr "Kurze Antwort"
 msgid "Show"
 msgstr "Anzeigen"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:312
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:314
 msgid "Show {label}"
 msgstr "{label} einblenden"
 
@@ -17721,7 +17744,7 @@ msgstr "Verbleibende Kapazität bei Veranstaltungsterminen anzeigen"
 msgid "Show remaining capacity to buyers"
 msgstr "Verbleibende Kapazität für Käufer anzeigen"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:306
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:308
 msgid "Show section"
 msgstr "Abschnitt anzeigen"
 
@@ -17806,7 +17829,7 @@ msgstr "Wird unter der Frage angezeigt. Nutze sie für Anweisungen, Bedingungen 
 msgid "Shows remaining"
 msgstr "Zeigt Restbestand"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:89
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:93
 msgid "Shows the venue and a map. Hidden automatically for online events."
 msgstr "Zeigt den Veranstaltungsort und eine Karte. Bei Online-Veranstaltungen automatisch ausgeblendet."
 
@@ -17814,23 +17837,23 @@ msgstr "Zeigt den Veranstaltungsort und eine Karte. Bei Online-Veranstaltungen a
 msgid "Shows tickets"
 msgstr "Zeigt Tickets"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:93
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:97
 msgid "Shows up to three of your other upcoming events. Hidden automatically when there are none."
 msgstr "Zeigt bis zu drei Ihrer anderen bevorstehenden Veranstaltungen. Wird automatisch ausgeblendet, wenn es keine gibt."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:72
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:76
 msgid "Shows your event description."
 msgstr "Zeigt Ihre Veranstaltungsbeschreibung."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:75
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:79
 msgid "Shows your organizer description. Placed above every other section, it appears in your profile card."
 msgstr "Zeigt deine Veranstalterbeschreibung. Über allen anderen Abschnitten platziert, erscheint sie in deiner Profilkarte."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:91
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:95
 msgid "Shows your organizer profile with a contact button."
 msgstr "Zeigt Ihr Veranstalterprofil mit einer Kontaktschaltfläche."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:80
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:84
 msgid "Shows your social links and a contact button. Placed above every other section, it appears in your profile card."
 msgstr "Zeigt deine Social-Media-Links und einen Kontakt-Button. Über allen anderen Abschnitten platziert, erscheinen sie in deiner Profilkarte."
 
@@ -18332,7 +18355,7 @@ msgstr "Teilen Sie den Check-in nach Tagen, Bereichen oder Tickettypen auf. Teil
 msgid "Split door sales by entrance, date, or ticket type. You'll get a link and a PIN to share with staff — no account needed on their end."
 msgstr "Teile Verkäufe an der Tür nach Eingang, Datum oder Ticketart auf. Du erhältst einen Link und eine PIN zum Teilen mit dem Personal – kein Konto auf deren Seite nötig."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:317
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:321
 msgid "Sponsor name"
 msgstr "Sponsorname"
 
@@ -19249,7 +19272,8 @@ msgid "Test sign-in"
 msgstr "Test-Anmeldung"
 
 #: src/components/common/WidgetEditor/AppearancePanel.tsx:83
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:55
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:57
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:393
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:99
 #: src/utilites/homepageSections.ts:39
 msgid "Text"
@@ -19272,7 +19296,7 @@ msgstr "Danke für Ihr Abonnement. Ihre Branding-Änderungen gelten, sobald Stri
 msgid "Thanks,"
 msgstr "Danke,"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:225
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:229
 msgid "That doesn't look like a YouTube or Vimeo video link"
 msgstr "Das sieht nicht nach einem YouTube- oder Vimeo-Videolink aus"
 
@@ -19775,7 +19799,7 @@ msgstr "Dieses Konto ist zur Löschung vorgemerkt"
 msgid "This account is scheduled for deletion on <0>{scheduledDate}</0>"
 msgstr "Dieses Konto wird am <0>{scheduledDate}</0> gelöscht"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:203
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:207
 msgid "This answer is too long. Shorten it before saving."
 msgstr "Diese Antwort ist zu lang. Kürzen Sie sie vor dem Speichern."
 
@@ -20351,7 +20375,7 @@ msgstr "Ticket erfolgreich erneut gesendet"
 msgid "Ticket sales have ended for this event"
 msgstr "Der Ticketverkauf für diese Veranstaltung ist beendet"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:343
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:345
 msgid "Ticket titles come from your product categories."
 msgstr "Ticket-Titel stammen aus deinen Produktkategorien."
 
@@ -20401,7 +20425,7 @@ msgstr "Tickets und {extraSections} weitere"
 msgid "Tickets and products"
 msgstr "Tickets und Produkte"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:306
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:308
 msgid "Tickets are always shown"
 msgstr "Tickets werden immer angezeigt"
 
@@ -21257,7 +21281,7 @@ msgstr "Bis zu {max} pro Bestellung"
 msgid "up to {perDateAllocation} per date"
 msgstr "bis zu {perDateAllocation} pro Termin"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:288
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:292
 msgid "Up to 40 photos, at least 400 × 300px. The first one is shown largest."
 msgstr "Bis zu 40 Fotos, mindestens 400 × 300px. Das erste wird am größten angezeigt."
 
@@ -21368,6 +21392,10 @@ msgstr "Lade ein Titelbild hoch, um es als Hintergrund zu verwenden."
 msgid "Upload a logo for your organizer"
 msgstr "Laden Sie ein Logo für Ihren Veranstalter hoch"
 
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:389
+msgid "Upload an image (optional)"
+msgstr "Bild hochladen (optional)"
+
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:112
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:171
 msgid "Upload Image"
@@ -21377,7 +21405,7 @@ msgstr "Bild hochladen"
 msgid "Upload some photos below."
 msgstr "Laden Sie unten einige Fotos hoch."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:343
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:347
 msgid "Upload sponsor logos"
 msgstr "Sponsorenlogos hochladen"
 
@@ -21436,8 +21464,9 @@ msgstr "Verwenden Sie <0>Liquid-Templating</0>, um Ihre E-Mails zu personalisier
 msgid "Use a different account"
 msgstr "Anderes Konto verwenden"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:278
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:337
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:282
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:341
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:382
 #: src/components/routes/event/Lineup/ProfileImagesField.tsx:136
 msgid "Use a JPG, PNG or WebP image under 5MB."
 msgstr "Verwenden Sie ein JPG-, PNG- oder WebP-Bild unter 5 MB."
@@ -21768,7 +21797,7 @@ msgstr "über {providerName}"
 msgid "Video"
 msgstr "Video"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:220
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:224
 msgid "Video link"
 msgstr "Videolink"
 
@@ -22779,11 +22808,11 @@ msgstr "Sie sind offline"
 msgid "You belong to more than one account. Choose where you'd like to go."
 msgstr "Sie gehören zu mehr als einem Konto. Wählen Sie aus, wohin Sie möchten."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:218
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:220
 msgid "You can add up to {MAX_SECTIONS} sections."
 msgstr "Sie können bis zu {MAX_SECTIONS} Abschnitte hinzufügen."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:299
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:303
 msgid "You can add up to {MAX_SPONSORS} sponsors."
 msgstr "Sie können bis zu {MAX_SPONSORS} Sponsoren hinzufügen."
 
@@ -23062,7 +23091,7 @@ msgstr "Sie sind als {0} angemeldet"
 msgid "You're unsubscribed"
 msgstr "Du bist abgemeldet"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:331
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:335
 msgid "You've added the maximum of {MAX_SPONSORS} sponsors."
 msgstr "Sie haben die maximale Anzahl von {MAX_SPONSORS} Sponsoren hinzugefügt."
 

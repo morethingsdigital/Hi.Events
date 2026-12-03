@@ -2,7 +2,7 @@ import {t} from "@lingui/macro";
 import {HomepageSection, HomepageSectionType} from "../types.ts";
 import {EVENT_DEFAULT_SECTIONS, ORGANIZER_DEFAULT_SECTIONS, withDefaultSections} from "./homepageSectionLayout.ts";
 
-export const CUSTOM_SECTION_TYPES: HomepageSectionType[] = ['TEXT', 'GALLERY', 'FAQ', 'VIDEO', 'SPONSORS'];
+export const CUSTOM_SECTION_TYPES: HomepageSectionType[] = ['TEXT', 'GALLERY', 'FAQ', 'VIDEO', 'SPONSORS', 'FEATURED_LINK'];
 
 export const homepageSectionHeading = (sections: HomepageSection[] | null | undefined, type: HomepageSectionType, fallback: string): string =>
     resolveHomepageSections(sections).find(section => section.type === type)?.heading || fallback;
@@ -45,6 +45,8 @@ export const sectionTypeLabel = (type: HomepageSectionType): string => {
             return t`Video`;
         case 'SPONSORS':
             return t`Sponsors`;
+        case 'FEATURED_LINK':
+            return t`Featured link`;
     }
 };
 
@@ -60,6 +62,8 @@ export const sectionTypeDescription = (type: HomepageSectionType): string => {
             return t`A YouTube or Vimeo video, loaded when someone presses play.`;
         case 'SPONSORS':
             return t`Logos of your sponsors and partners, with links.`;
+        case 'FEATURED_LINK':
+            return t`An eye-catching banner with a button, e.g. to tickets sold on another site.`;
         default:
             return '';
     }

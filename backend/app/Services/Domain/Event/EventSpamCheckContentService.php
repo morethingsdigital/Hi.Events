@@ -320,6 +320,7 @@ class EventSpamCheckContentService
             $content[$prefix.' heading'] = $section['heading'] ?? null;
             $content[$prefix.' body'] = $section['body'] ?? null;
             $content[$prefix.' video'] = $section['video_url'] ?? null;
+            $content[$prefix.' link'] = trim(($section['link_label'] ?? '').' '.($section['link_url'] ?? '')) ?: null;
 
             foreach ($section['faqs'] ?? [] as $faqIndex => $faq) {
                 $content[$prefix.' question '.($faqIndex + 1)] = $faq['question'] ?? null;

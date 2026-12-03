@@ -5,6 +5,7 @@ import {FaqSection} from "./FaqSection.tsx";
 import {VideoSection} from "./VideoSection.tsx";
 import {GallerySection} from "./GallerySection.tsx";
 import {SponsorsSection} from "./SponsorsSection.tsx";
+import {FeaturedLinkSection} from "./FeaturedLinkSection.tsx";
 
 interface CustomHomepageSectionProps {
     images: Image[];
@@ -24,6 +25,8 @@ export const CustomHomepageSection = ({images, section, sectionClasses}: CustomH
             return <GallerySection images={images} section={section} sectionClasses={sectionClasses}/>;
         case 'SPONSORS':
             return <SponsorsSection images={images} section={section} sectionClasses={sectionClasses}/>;
+        case 'FEATURED_LINK':
+            return <FeaturedLinkSection images={images} section={section} sectionClasses={sectionClasses}/>;
         default:
             return null;
     }

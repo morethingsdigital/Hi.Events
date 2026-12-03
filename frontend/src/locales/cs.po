@@ -568,7 +568,7 @@ msgstr "{peopleAdded, plural, one {# osoba přidána} few {# osoby přidány} ma
 msgid "{productCount} ticket types configured"
 msgstr "Nastavené typy vstupenek: {productCount}"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:224
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:228
 msgid "{provider} video found"
 msgstr "Nalezeno video z {provider}"
 
@@ -940,15 +940,15 @@ msgstr "Pár rychlých kroků a můžete začít prodávat."
 msgid "A focused reading column. Tickets appear wherever you place them in Sections."
 msgstr "Soustředěný sloupec pro čtení. Vstupenky se zobrazí tam, kam je umístíte v Sekcích."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:238
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:242
 msgid "A gallery can have up to {MAX_GALLERY_PHOTOS} photos."
 msgstr "Galerie může obsahovat nejvýše {MAX_GALLERY_PHOTOS} fotek."
 
-#: src/utilites/homepageSections.ts:56
+#: src/utilites/homepageSections.ts:58
 msgid "A grid of photos that opens full screen."
 msgstr "Mřížka fotografií, která se otevírá na celou obrazovku."
 
-#: src/utilites/homepageSections.ts:54
+#: src/utilites/homepageSections.ts:56
 msgid "A heading and formatted text. Travel info, house rules, anything."
 msgstr "Nadpis a formátovaný text. Informace o dopravě, provozní řád, cokoli."
 
@@ -1009,7 +1009,7 @@ msgstr "Pokud je zadán popisek tlačítka, je vyžadována URL adresa"
 msgid "A weekday pattern"
 msgstr "Podle dne v týdnu"
 
-#: src/utilites/homepageSections.ts:60
+#: src/utilites/homepageSections.ts:62
 msgid "A YouTube or Vimeo video, loaded when someone presses play."
 msgstr "Video z YouTube nebo Vimeo, které se načte po stisknutí přehrávání."
 
@@ -1335,6 +1335,10 @@ msgstr "Přidejte popis této pokladny na místě"
 msgid "Add a description for this check-in list"
 msgstr "Přidejte popis pro tento seznam odbavení"
 
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/sectionEmptyState.ts:88
+msgid "Add a link starting with https:// below."
+msgstr "Níže přidejte odkaz začínající https://."
+
 #: src/components/forms/QuestionForm/ConditionFields.tsx:50
 msgid "Add a question with options above this one to show it only for certain answers."
 msgstr "Nad tuto otázku přidejte otázku s možnostmi, aby se zobrazovala jen u určitých odpovědí."
@@ -1519,7 +1523,7 @@ msgstr "Přidat produkt"
 msgid "Add Product to Category"
 msgstr "Přidat produkt do kategorie"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:177
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:181
 #: src/components/routes/event/Questions/AddQuestionMenu.tsx:31
 msgid "Add question"
 msgstr "Přidat otázku"
@@ -1529,8 +1533,8 @@ msgstr "Přidat otázku"
 msgid "Add reader"
 msgstr "Přidat čtečku"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:220
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:227
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:222
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:229
 msgid "Add section"
 msgstr "Přidat sekci"
 
@@ -2113,15 +2117,15 @@ msgstr "Vždy v prodeji"
 msgid "Always shown"
 msgstr "Vždy zobrazeno"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:82
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:86
 msgid "Always shown. Move it to change where your events list appears."
 msgstr "Zobrazuje se vždy. Přesunutím změníte, kde se zobrazí seznam vašich událostí."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:97
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:101
 msgid "Always shown. Move it to change where your tickets appear."
 msgstr "Zobrazuje se vždy. Přesunutím změníte, kde se zobrazí vaše vstupenky."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:96
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:100
 msgid "Always shown. On large screens tickets sit beside your page content; move it to change where they appear on phones and tablets."
 msgstr "Zobrazuje se vždy. Na velkých obrazovkách jsou vstupenky vedle obsahu stránky; přesunutím změníte, kde se zobrazí na telefonech a tabletech."
 
@@ -2185,6 +2189,10 @@ msgstr "Při kontrole stavu exportu došlo k chybě."
 msgid "An error occurred while loading the page"
 msgstr "Při načítání stránky došlo k chybě"
 
+#: src/utilites/homepageSections.ts:66
+msgid "An eye-catching banner with a button, e.g. to tickets sold on another site."
+msgstr "Výrazný banner s tlačítkem, např. na vstupenky prodávané na jiném webu."
+
 #: src/ee/seating/components/SeatMapDesigner/problems.ts:38
 msgid "An item in {0} is missing its name"
 msgstr "Položce v {0} chybí název"
@@ -2246,11 +2254,11 @@ msgstr "Oznámení"
 msgid "Anonymize"
 msgstr "Anonymizovat"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:199
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:203
 msgid "Answer"
 msgstr "Odpověď"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:202
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:206
 msgid "Answer {number}"
 msgstr "Odpověď {number}"
 
@@ -3452,6 +3460,7 @@ msgid "Button"
 msgstr "Tlačítko"
 
 #: src/components/routes/admin/Announcements/index.tsx:455
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:401
 msgid "Button label"
 msgstr "Popisek tlačítka"
 
@@ -6614,7 +6623,7 @@ msgstr "Stravovací požadavky"
 msgid "Different location"
 msgstr "Jiné místo"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:84
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:88
 msgid "Directly below Events, it's a Past tab on the events list. Anywhere else, it shows your most recent past events."
 msgstr "Pokud je přímo pod sekcí Události, zobrazí se jako karta Minulé v seznamu událostí. Kdekoli jinde zobrazuje vaše nejnovější minulé události."
 
@@ -6881,16 +6890,16 @@ msgstr "Přetažením úchytu změníte pořadí. Přetažením jména do rozvrh
 msgid "Drag to draw a stage. Change it to a bar, dance floor, entrance, pillar or wall on the right."
 msgstr "Tažením nakreslete pódium. Vpravo ho můžete změnit na bar, taneční parket, vchod, sloup nebo zeď."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:293
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:295
 #: src/components/routes/event/Lineup/PeopleRail.tsx:140
 msgid "Drag to reorder {label}"
 msgstr "Přetažením změníte pořadí: {label}"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:181
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:183
 msgid "Drag to reorder. Hidden sections stay saved but don't show on your organizer page."
 msgstr "Přetažením změníte pořadí. Skryté sekce zůstanou uložené, ale na stránce organizátora se nezobrazí."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:180
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:182
 msgid "Drag to reorder. Sections marked Empty appear on your event page once they have content."
 msgstr "Přetažením změníte pořadí. Sekce označené jako „Prázdné“ se na stránce vaší události zobrazí, jakmile budou mít obsah."
 
@@ -6989,7 +6998,7 @@ msgstr "např. 180 (3 hodiny)"
 msgid "e.g. Founder at Acme, or Berlin techno"
 msgstr "např. Zakladatel společnosti Acme nebo berlínské techno"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:152
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:156
 msgid "e.g. Is there parking?"
 msgstr "např. Je k dispozici parkování?"
 
@@ -7199,7 +7208,7 @@ msgstr "Upravit podrobnosti"
 msgid "Edit fee"
 msgstr "Upravit poplatek"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:344
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:346
 msgid "Edit in Tickets & Products"
 msgstr "Upravit v sekci Vstupenky a produkty"
 
@@ -7207,11 +7216,11 @@ msgstr "Upravit v sekci Vstupenky a produkty"
 msgid "Edit individual seats"
 msgstr "Upravit jednotlivá místa"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:72
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:76
 msgid "Edit it in Event Settings"
 msgstr "Upravte to v Nastavení události"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:76
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:80
 msgid "Edit it in Settings"
 msgstr "Upravit v Nastavení"
 
@@ -7504,7 +7513,7 @@ msgid "Emoji is required for modals"
 msgstr "U modálních oken je emoji povinné"
 
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:77
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:303
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:305
 msgid "Empty"
 msgstr "Prázdné"
 
@@ -7623,7 +7632,7 @@ msgstr "Angličtina"
 msgid "Enter a capacity value or choose unlimited."
 msgstr "Zadejte hodnotu kapacity nebo zvolte neomezenou."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:378
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:455
 msgid "Enter a full link starting with https://"
 msgstr "Zadejte úplný odkaz začínající https://"
 
@@ -8066,7 +8075,7 @@ msgstr "Událost aktualizována"
 msgid "Events"
 msgstr "Události"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:306
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:308
 msgid "Events are always shown"
 msgstr "Události se zobrazují vždy"
 
@@ -8725,6 +8734,10 @@ msgstr "Přepínače funkcí"
 msgid "Featured"
 msgstr "Zvýraznění"
 
+#: src/utilites/homepageSections.ts:49
+msgid "Featured link"
+msgstr "Zvýrazněný odkaz"
+
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:105
 msgid "Features"
 msgstr "Funkce"
@@ -9273,7 +9286,9 @@ msgstr "Začít"
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:74
 #: src/components/common/WidgetEditor/editorSettings.ts:15
 #: src/components/common/WidgetEditor/WidgetPreview.tsx:175
+#: src/components/layouts/EventHomepage/Sections/FeaturedLinkSection.tsx:34
 #: src/components/layouts/OrganizerEventsWidget/index.tsx:57
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:402
 msgid "Get tickets"
 msgstr "Získat vstupenky"
 
@@ -9481,7 +9496,7 @@ msgstr "Máte promo kód?"
 msgid "Head"
 msgstr "Čestný stůl"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:351
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:353
 msgid "Heading"
 msgstr "Nadpis"
 
@@ -9597,7 +9612,7 @@ msgstr "Skryto při nákupu"
 msgid "Hidden at checkout. Only your team can see and fill in this question."
 msgstr "Skryto při nákupu. Tuto otázku vidí a vyplňuje pouze váš tým."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:87
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:91
 msgid "Hidden automatically when empty."
 msgstr "Automaticky skryto, pokud je prázdné."
 
@@ -9637,7 +9652,7 @@ msgstr "Skrýt"
 msgid "Hide \"Have a promo code?\""
 msgstr "Skrýt „Máte promo kód?“"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:312
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:314
 msgid "Hide {label}"
 msgstr "Skrýt {label}"
 
@@ -9699,7 +9714,7 @@ msgstr "Skrýt produkt, pokud uživatel nemá odpovídající promo kód"
 msgid "Hide product when sold out"
 msgstr "Skrýt produkt při vyprodání"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:306
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:308
 msgid "Hide section"
 msgstr "Skrýt sekci"
 
@@ -10881,7 +10896,7 @@ msgstr "Line-up a program"
 msgid "Lineup & Schedule"
 msgstr "Line-up a program"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:87
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:91
 msgid "Lineup & Schedule page"
 msgstr "stránce Line-up a program"
 
@@ -10892,6 +10907,10 @@ msgstr "Line-up a program jsou na stránce události skryté, takže je widget n
 #: src/components/common/WidgetEditor/sectionAvailability.ts:37
 msgid "Lineup is hidden on your event page, so the widget can't show it."
 msgstr "Line-up je na stránce události skrytý, takže ho widget nemůže zobrazit."
+
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:410
+msgid "Link"
+msgstr "Odkaz"
 
 #: src/components/routes/event/Lineup/ProfileLinksField.tsx:39
 msgid "Link {linkNumber}"
@@ -11098,7 +11117,7 @@ msgstr "Logo se zobrazí v záhlaví"
 msgid "Logo will be displayed on the ticket"
 msgstr "Logo se zobrazí na vstupence"
 
-#: src/utilites/homepageSections.ts:62
+#: src/utilites/homepageSections.ts:64
 msgid "Logos of your sponsors and partners, with links."
 msgstr "Loga vašich sponzorů a partnerů s odkazy."
 
@@ -11219,7 +11238,7 @@ msgstr "Spravovat objednávku"
 msgid "Manage payment and invoicing settings for this event."
 msgstr "Spravujte nastavení plateb a fakturace pro tuto akci."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:87
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:91
 msgid "Manage people, stages and times on the"
 msgstr "Lidi, pódia a časy spravujte na"
 
@@ -11626,7 +11645,7 @@ msgstr "Přesun zrušen. Položka {label} je zpět na původní pozici."
 
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:202
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:603
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:143
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:147
 msgid "Move down"
 msgstr "Posunout dolů"
 
@@ -11634,7 +11653,7 @@ msgstr "Posunout dolů"
 msgid "Move its seats to another band first"
 msgstr "Nejprve přesuňte jeho místa do jiného pásma"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:262
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:266
 msgid "Move left"
 msgstr "Posunout doleva"
 
@@ -11648,7 +11667,7 @@ msgstr "Přesunout do oblasti"
 
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:195
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:595
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:140
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:144
 msgid "Move up"
 msgstr "Posunout nahoru"
 
@@ -12719,7 +12738,7 @@ msgstr "Nesdíleno"
 msgid "Not shown to buyers."
 msgstr "Kupujícím se nezobrazuje."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:329
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:331
 msgid "Not shown yet."
 msgstr "Zatím se nezobrazuje."
 
@@ -13963,7 +13982,7 @@ msgstr "Předchozí faktury"
 msgid "Paste"
 msgstr "Vložit"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:224
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:228
 msgid "Paste a YouTube or Vimeo link"
 msgstr "Vložte odkaz na YouTube nebo Vimeo"
 
@@ -15124,8 +15143,8 @@ msgstr "Množství pro tento termín"
 msgid "Question"
 msgstr "Otázka"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:139
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:156
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:143
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:160
 msgid "Question {number}"
 msgstr "Otázka {number}"
 
@@ -15167,7 +15186,7 @@ msgstr "Otázky"
 msgid "Questions & Answers"
 msgstr "Otázky a odpovědi"
 
-#: src/utilites/homepageSections.ts:58
+#: src/utilites/homepageSections.ts:60
 msgid "Questions and answers people can expand."
 msgstr "Otázky a odpovědi, které lze rozbalit."
 
@@ -15635,6 +15654,10 @@ msgstr "Odstranit branding Hi.Events"
 msgid "Remove Hi.Events branding from everything your attendees see, and put your own logo in their emails."
 msgstr "Odstraňte branding Hi.Events ze všeho, co vidí vaši účastníci, a vložte do jejich e-mailů vlastní logo."
 
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:373
+msgid "Remove image"
+msgstr "Odebrat obrázek"
+
 #: src/components/routes/settings/ApiKeys/index.tsx:82
 msgid "Remove key"
 msgstr "Odebrat klíč"
@@ -15663,7 +15686,7 @@ msgstr "Odstranit přepsání"
 msgid "Remove overrides for this date"
 msgstr "Odebrat vlastní nastavení pro tento termín"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:265
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:269
 msgid "Remove photo"
 msgstr "Odebrat fotku"
 
@@ -15671,7 +15694,7 @@ msgstr "Odebrat fotku"
 msgid "Remove photo {position}"
 msgstr "Odebrat fotku {position}"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:146
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:150
 msgid "Remove question"
 msgstr "Odebrat otázku"
 
@@ -15683,7 +15706,7 @@ msgstr "Odebrat místo {0}"
 msgid "Remove seat map"
 msgstr "Odebrat plánek sálu"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:370
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:372
 msgid "Remove section"
 msgstr "Odebrat sekci"
 
@@ -15691,7 +15714,7 @@ msgstr "Odebrat sekci"
 msgid "Remove sold out dates and times from the event page entirely. When disabled, they remain visible and are labelled as sold out."
 msgstr "Zcela odstranit vyprodaná data a časy ze stránky události. Pokud je vypnuto, zůstanou viditelné a budou označeny jako vyprodané."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:323
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:327
 msgid "Remove sponsor"
 msgstr "Odebrat sponzora"
 
@@ -16945,7 +16968,7 @@ msgstr "Sekce"
 msgid "Section name"
 msgstr "Název sekce"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:318
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:320
 msgid "Section settings for {label}"
 msgstr "Nastavení sekce {label}"
 
@@ -17627,7 +17650,7 @@ msgstr "Krátká odpověď"
 msgid "Show"
 msgstr "Zobrazit"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:312
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:314
 msgid "Show {label}"
 msgstr "Zobrazit {label}"
 
@@ -17721,7 +17744,7 @@ msgstr "Zobrazovat zbývající kapacitu u termínů události"
 msgid "Show remaining capacity to buyers"
 msgstr "Zobrazovat kupujícím zbývající kapacitu"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:306
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:308
 msgid "Show section"
 msgstr "Zobrazit sekci"
 
@@ -17806,7 +17829,7 @@ msgstr "Zobrazí se pod otázkou. Použijte pro pokyny, podmínky nebo doplňuj�
 msgid "Shows remaining"
 msgstr "Zobrazuje zbývající počet"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:89
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:93
 msgid "Shows the venue and a map. Hidden automatically for online events."
 msgstr "Zobrazuje místo konání a mapu. U online událostí se automaticky skryje."
 
@@ -17814,23 +17837,23 @@ msgstr "Zobrazuje místo konání a mapu. U online událostí se automaticky skr
 msgid "Shows tickets"
 msgstr "Zobrazí vstupenky"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:93
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:97
 msgid "Shows up to three of your other upcoming events. Hidden automatically when there are none."
 msgstr "Zobrazuje až tři vaše další nadcházející události. Pokud žádné nejsou, automaticky se skryje."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:72
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:76
 msgid "Shows your event description."
 msgstr "Zobrazuje popis vaší události."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:75
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:79
 msgid "Shows your organizer description. Placed above every other section, it appears in your profile card."
 msgstr "Zobrazuje popis organizátora. Pokud je umístěn nad všemi ostatními sekcemi, zobrazí se ve vaší profilové kartě."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:91
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:95
 msgid "Shows your organizer profile with a contact button."
 msgstr "Zobrazuje váš profil organizátora s tlačítkem pro kontakt."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:80
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:84
 msgid "Shows your social links and a contact button. Placed above every other section, it appears in your profile card."
 msgstr "Zobrazuje vaše odkazy na sociální sítě a tlačítko pro kontakt. Pokud je umístěna nad všemi ostatními sekcemi, zobrazí se ve vaší profilové kartě."
 
@@ -18332,7 +18355,7 @@ msgstr "Rozdělte odbavení podle dnů, zón nebo typů vstupenek. Sdílejte odk
 msgid "Split door sales by entrance, date, or ticket type. You'll get a link and a PIN to share with staff — no account needed on their end."
 msgstr "Rozdělte prodej na místě podle vchodu, data nebo typu vstupenky. Získáte odkaz a PIN ke sdílení s personálem — ten žádný účet nepotřebuje."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:317
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:321
 msgid "Sponsor name"
 msgstr "Název sponzora"
 
@@ -19249,7 +19272,8 @@ msgid "Test sign-in"
 msgstr "Testovací přihlášení"
 
 #: src/components/common/WidgetEditor/AppearancePanel.tsx:83
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:55
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:57
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:393
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:99
 #: src/utilites/homepageSections.ts:39
 msgid "Text"
@@ -19272,7 +19296,7 @@ msgstr "Děkujeme za předplatné. Změny brandingu se projeví, jakmile Stripe 
 msgid "Thanks,"
 msgstr "Děkujeme,"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:225
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:229
 msgid "That doesn't look like a YouTube or Vimeo video link"
 msgstr "Toto nevypadá jako odkaz na video na YouTube nebo Vimeo"
 
@@ -19775,7 +19799,7 @@ msgstr "Tento účet je naplánován ke smazání"
 msgid "This account is scheduled for deletion on <0>{scheduledDate}</0>"
 msgstr "Smazání tohoto účtu je naplánováno na <0>{scheduledDate}</0>"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:203
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:207
 msgid "This answer is too long. Shorten it before saving."
 msgstr "Tato odpověď je příliš dlouhá. Před uložením ji zkraťte."
 
@@ -20351,7 +20375,7 @@ msgstr "Vstupenka byla úspěšně odeslána znovu"
 msgid "Ticket sales have ended for this event"
 msgstr "Prodej vstupenek na tuto událost skončil"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:343
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:345
 msgid "Ticket titles come from your product categories."
 msgstr "Názvy vstupenek vycházejí z kategorií vašich produktů."
 
@@ -20401,7 +20425,7 @@ msgstr "Vstupenky a další ({extraSections})"
 msgid "Tickets and products"
 msgstr "Vstupenky a produkty"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:306
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:308
 msgid "Tickets are always shown"
 msgstr "Vstupenky se zobrazují vždy"
 
@@ -21257,7 +21281,7 @@ msgstr "Max. {max} na objednávku"
 msgid "up to {perDateAllocation} per date"
 msgstr "až {perDateAllocation} na termín"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:288
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:292
 msgid "Up to 40 photos, at least 400 × 300px. The first one is shown largest."
 msgstr "Až 40 fotek, alespoň 400 × 300 px. První se zobrazí největší."
 
@@ -21368,6 +21392,10 @@ msgstr "Nahrajte titulní obrázek, abyste ho mohli použít jako pozadí."
 msgid "Upload a logo for your organizer"
 msgstr "Nahrajte logo pro svého organizátora"
 
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:389
+msgid "Upload an image (optional)"
+msgstr "Nahrát obrázek (volitelné)"
+
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:112
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:171
 msgid "Upload Image"
@@ -21377,7 +21405,7 @@ msgstr "Nahrát obrázek"
 msgid "Upload some photos below."
 msgstr "Níže nahrajte několik fotek."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:343
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:347
 msgid "Upload sponsor logos"
 msgstr "Nahrát loga sponzorů"
 
@@ -21436,8 +21464,9 @@ msgstr "Použijte <0>šablonování Liquid</0> k personalizaci svých e-mailů"
 msgid "Use a different account"
 msgstr "Použít jiný účet"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:278
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:337
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:282
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:341
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:382
 #: src/components/routes/event/Lineup/ProfileImagesField.tsx:136
 msgid "Use a JPG, PNG or WebP image under 5MB."
 msgstr "Použijte obrázek JPG, PNG nebo WebP menší než 5 MB."
@@ -21768,7 +21797,7 @@ msgstr "přes {providerName}"
 msgid "Video"
 msgstr "Video"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:220
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:224
 msgid "Video link"
 msgstr "Odkaz na video"
 
@@ -22779,11 +22808,11 @@ msgstr "Jste offline"
 msgid "You belong to more than one account. Choose where you'd like to go."
 msgstr "Patříte do více než jednoho účtu. Vyberte, kam chcete přejít."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:218
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:220
 msgid "You can add up to {MAX_SECTIONS} sections."
 msgstr "Můžete přidat nejvýše {MAX_SECTIONS} sekcí."
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:299
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:303
 msgid "You can add up to {MAX_SPONSORS} sponsors."
 msgstr "Můžete přidat nejvýše {MAX_SPONSORS} sponzorů."
 
@@ -23062,7 +23091,7 @@ msgstr "Jste přihlášeni jako {0}"
 msgid "You're unsubscribed"
 msgstr "Odběr byl odhlášen"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:331
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:335
 msgid "You've added the maximum of {MAX_SPONSORS} sponsors."
 msgstr "Přidali jste maximální počet sponzorů ({MAX_SPONSORS})."
 

@@ -84,6 +84,8 @@ const customSectionEmptyState = (section: HomepageSection, imageIds: Set<number>
             return (section.image_ids ?? []).some(id => imageIds.has(id)) ? null : {reason: t`Upload some photos below.`};
         case 'SPONSORS':
             return (section.sponsors ?? []).some(sponsor => imageIds.has(sponsor.image_id)) ? null : {reason: t`Upload sponsor logos below.`};
+        case 'FEATURED_LINK':
+            return section.link_url?.startsWith('https://') ? null : {reason: t`Add a link starting with https:// below.`};
         default:
             return null;
     }

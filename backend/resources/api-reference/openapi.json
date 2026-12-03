@@ -33978,7 +33978,8 @@
                     "GALLERY",
                     "FAQ",
                     "VIDEO",
-                    "SPONSORS"
+                    "SPONSORS",
+                    "FEATURED_LINK"
                   ]
                 },
                 "enabled": {
@@ -34074,6 +34075,21 @@
                     ]
                   },
                   "maxItems": 60
+                },
+                "link_url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "uri",
+                  "maxLength": 500
+                },
+                "link_label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 60
                 }
               },
               "required": [
@@ -37085,7 +37101,8 @@
                     "GALLERY",
                     "FAQ",
                     "VIDEO",
-                    "SPONSORS"
+                    "SPONSORS",
+                    "FEATURED_LINK"
                   ]
                 },
                 "enabled": {
@@ -37181,6 +37198,21 @@
                     ]
                   },
                   "maxItems": 60
+                },
+                "link_url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "uri",
+                  "maxLength": 500
+                },
+                "link_label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 60
                 }
               },
               "required": [

@@ -58,7 +58,7 @@ export class DesignerPage {
     await this.page.getByTestId(`homepage-section-toggle-${type}`).click();
   }
 
-  async addSection(type: 'text' | 'gallery' | 'faq' | 'video' | 'sponsors'): Promise<Locator> {
+  async addSection(type: 'text' | 'gallery' | 'faq' | 'video' | 'sponsors' | 'featured_link'): Promise<Locator> {
     await this.page.getByTestId('homepage-add-section-button').click();
     await this.page.getByTestId(`homepage-add-section-${type}`).click();
     return this.sectionRow(type).last();

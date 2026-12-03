@@ -122,6 +122,24 @@ class HomepageSectionsSanitizerTest extends TestCase
         ], $result);
     }
 
+    public function test_featured_link_keeps_https_link_and_one_owned_image(): void
+    {
+        $result = $this->sanitizer->sanitizeForOrganizer([
+            ['id' => 'l1', 'type' => 'FEATURED_LINK', 'heading' => ' <b>Open Air</b> ', 'body' => '<p>On sale<script>x</script></p>',
+                'link_label' => ' <i>Tickets</i> ', 'link_url' => ' https://www.eventim.de/event/x ', 'image_ids' => [99, 30, 31]],
+            ['id' => 'l2', 'type' => 'FEATURED_LINK', 'link_url' => 'http://insecure.example', 'link_label' => '   ', 'image_ids' => [10]],
+            ['id' => 'l3', 'type' => 'FEATURED_LINK', 'link_url' => 'javascript:alert(1)'],
+        ], 7);
+
+        $this->assertSame([
+            ['id' => 'events', 'type' => 'EVENTS', 'enabled' => true],
+            ['id' => 'l1', 'type' => 'FEATURED_LINK', 'enabled' => true, 'heading' => 'Open Air', 'body' => '<p>On sale</p>',
+                'link_url' => 'https://www.eventim.de/event/x', 'link_label' => 'Tickets', 'image_ids' => [30]],
+            ['id' => 'l2', 'type' => 'FEATURED_LINK', 'enabled' => true, 'image_ids' => []],
+            ['id' => 'l3', 'type' => 'FEATURED_LINK', 'enabled' => true, 'image_ids' => []],
+        ], $result);
+    }
+
     public function test_organizer_events_section_cannot_be_hidden(): void
     {
         $result = $this->sanitizer->sanitizeForOrganizer([['id' => 'events', 'type' => 'EVENTS', 'enabled' => false]], 7);

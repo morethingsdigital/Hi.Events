@@ -16,6 +16,7 @@ const MAX_GALLERY_PHOTOS = 40;
 const MAX_SPONSORS = 60;
 const MAX_FAQ_ANSWER_LENGTH = 5000;
 const MAX_TEXT_LENGTH = 50000;
+const MAX_FEATURED_LINK_TEXT_LENGTH = 1000;
 
 export type SectionsEditorVariant = 'event' | 'organizer';
 
@@ -39,6 +40,7 @@ const isFaqAnswerTooLong = (answer?: string | null): boolean => (answer ?? '').l
 
 export const sectionExceedsLimits = (section: HomepageSection): boolean =>
     (section.type === 'TEXT' && (section.body ?? '').length > MAX_TEXT_LENGTH)
+    || (section.type === 'FEATURED_LINK' && (section.body ?? '').length > MAX_FEATURED_LINK_TEXT_LENGTH)
     || (section.type === 'FAQ' && (section.faqs ?? []).some(faq => isFaqAnswerTooLong(faq.answer)));
 
 export const SectionContentEditor = (props: SectionContentEditorProps) => {
@@ -67,6 +69,8 @@ export const SectionContentEditor = (props: SectionContentEditorProps) => {
             return <GalleryEditor {...props}/>;
         case 'SPONSORS':
             return <SponsorsEditor {...props}/>;
+        case 'FEATURED_LINK':
+            return <FeaturedLinkEditor {...props}/>;
         case 'ABOUT':
             return variant === 'event'
                 ? <p className={classes.help}>{t`Shows your event description.`} <NavLink to={`/manage/event/${entityId}/settings`}>{t`Edit it in Event Settings`}</NavLink></p>
@@ -316,7 +320,7 @@ const SponsorsEditor = ({variant, entityId, section, images, disabled, onChange,
                         <div className={classes.stack}>
                             <TextInput size="xs" placeholder={t`Sponsor name`} value={sponsor.name ?? ''} maxLength={100} disabled={disabled}
                                        onChange={event => updateSponsor(sponsor.image_id, {name: event.currentTarget.value})}/>
-                            <SponsorUrlInput url={sponsor.url ?? ''} disabled={disabled} onChange={url => updateSponsor(sponsor.image_id, {url})}/>
+                            <HttpsUrlInput url={sponsor.url ?? ''} disabled={disabled} onChange={url => updateSponsor(sponsor.image_id, {url})}/>
                         </div>
                         <ActionIcon size="sm" variant="subtle" color="red" disabled={disabled}
                                     onClick={() => onChange(current => ({sponsors: (current.sponsors ?? []).filter(candidate => candidate.image_id !== sponsor.image_id)}))}
@@ -347,6 +351,71 @@ const SponsorsEditor = ({variant, entityId, section, images, disabled, onChange,
     );
 };
 
+const FeaturedLinkEditor = ({variant, entityId, section, images, disabled, onChange, onImagesChanged}: SectionContentEditorProps) => {
+    const imageId = section.image_ids?.[0];
+    const image = images.find(candidate => Number(candidate.id) === imageId);
+    const {uploading, upload} = useImageUploads({
+        entityId,
+        type: variant === 'event' ? 'EVENT_GALLERY' : 'ORGANIZER_GALLERY',
+        room: image ? 0 : 1,
+        onUploaded: newIds => {
+            onChange({image_ids: newIds.slice(0, 1)});
+            onImagesChanged();
+        },
+    });
+
+    return (
+        <div className={classes.stack}>
+            {image ? (
+                <div className={classes.featuredImage}>
+                    <img src={image.url} alt=""/>
+                    <div className={classes.thumbActions}>
+                        <ActionIcon size={24} variant="filled" color="dark" disabled={disabled} onClick={() => onChange({image_ids: []})} aria-label={t`Remove image`}>
+                            <IconX size={14}/>
+                        </ActionIcon>
+                    </div>
+                </div>
+            ) : uploading > 0 ? <Loader size="xs"/> : !disabled && (
+                <Dropzone
+                    className={classes.logoDropzone}
+                    onDrop={upload}
+                    onReject={() => showError(t`Use a JPG, PNG or WebP image under 5MB.`)}
+                    accept={IMAGE_MIME_TYPE}
+                    maxSize={MAX_FILE_SIZE}
+                    multiple={false}
+                >
+                    <IconPhotoPlus size={16} stroke={1.5}/>
+                    <span>{t`Upload an image (optional)`}</span>
+                </Dropzone>
+            )}
+            <Editor
+                label={t`Text`}
+                editorType="simple"
+                value={section.body ?? ''}
+                onChange={value => onChange({body: value})}
+                maxLength={MAX_FEATURED_LINK_TEXT_LENGTH}
+            />
+            <TextInput
+                size="xs"
+                label={t`Button label`}
+                placeholder={t`Get tickets`}
+                value={section.link_label ?? ''}
+                maxLength={60}
+                disabled={disabled}
+                onChange={event => onChange({link_label: event.currentTarget.value || null})}
+                data-testid="homepage-featured-link-label"
+            />
+            <HttpsUrlInput
+                label={t`Link`}
+                url={section.link_url ?? ''}
+                disabled={disabled}
+                onChange={link_url => onChange({link_url: link_url || null})}
+                data-testid="homepage-featured-link-url"
+            />
+        </div>
+    );
+};
+
 const normaliseSponsorUrl = (value: string): string => {
     const trimmed = value.trim();
     if (!trimmed) {
@@ -365,12 +434,19 @@ const isHttpsUrl = (value: string): boolean => {
     }
 };
 
-const SponsorUrlInput = ({url, disabled, onChange}: { url: string, disabled?: boolean, onChange: (url: string) => void }) => {
+const HttpsUrlInput = ({label, url, disabled, onChange, 'data-testid': testId}: {
+    label?: string,
+    url: string,
+    disabled?: boolean,
+    onChange: (url: string) => void,
+    'data-testid'?: string,
+}) => {
     const [checked, setChecked] = useState(false);
 
     return (
         <TextInput
             size="xs"
+            label={label}
             placeholder="https://"
             value={url}
             maxLength={500}
@@ -380,6 +456,7 @@ const SponsorUrlInput = ({url, disabled, onChange}: { url: string, disabled?: bo
                 setChecked(false);
                 onChange(event.currentTarget.value);
             }}
+            data-testid={testId}
             onBlur={() => {
                 setChecked(true);
                 const normalised = normaliseSponsorUrl(url);

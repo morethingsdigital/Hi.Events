@@ -21,6 +21,7 @@ enum HomepageSectionType: string
     case FAQ = 'FAQ';
     case VIDEO = 'VIDEO';
     case SPONSORS = 'SPONSORS';
+    case FEATURED_LINK = 'FEATURED_LINK';
 
     /**
      * @return self[]
@@ -43,7 +44,7 @@ enum HomepageSectionType: string
      */
     public static function customTypes(): array
     {
-        return [self::TEXT, self::GALLERY, self::FAQ, self::VIDEO, self::SPONSORS];
+        return [self::TEXT, self::GALLERY, self::FAQ, self::VIDEO, self::SPONSORS, self::FEATURED_LINK];
     }
 
     /**

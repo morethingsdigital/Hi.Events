@@ -568,7 +568,7 @@ msgstr "{peopleAdded, plural, other {已新增 # 人}}"
 msgid "{productCount} ticket types configured"
 msgstr "已設定 {productCount} 種門票類型"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:224
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:228
 msgid "{provider} video found"
 msgstr "已找到 {provider} 影片"
 
@@ -940,15 +940,15 @@ msgstr "只需幾個簡單步驟，你就可以開始售票。"
 msgid "A focused reading column. Tickets appear wherever you place them in Sections."
 msgstr "專注的單欄閱讀版面。門票會顯示在你於區塊中放置的位置。"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:238
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:242
 msgid "A gallery can have up to {MAX_GALLERY_PHOTOS} photos."
 msgstr "相簿最多可包含 {MAX_GALLERY_PHOTOS} 張相片。"
 
-#: src/utilites/homepageSections.ts:56
+#: src/utilites/homepageSections.ts:58
 msgid "A grid of photos that opens full screen."
 msgstr "相片網格，點擊可全螢幕查看。"
 
-#: src/utilites/homepageSections.ts:54
+#: src/utilites/homepageSections.ts:56
 msgid "A heading and formatted text. Travel info, house rules, anything."
 msgstr "標題及格式化文字。交通資訊、場地規則等皆可。"
 
@@ -1009,7 +1009,7 @@ msgstr "設定按鈕文字後必須填寫連結"
 msgid "A weekday pattern"
 msgstr "按星期模式"
 
-#: src/utilites/homepageSections.ts:60
+#: src/utilites/homepageSections.ts:62
 msgid "A YouTube or Vimeo video, loaded when someone presses play."
 msgstr "YouTube 或 Vimeo 影片，按下播放時才載入。"
 
@@ -1335,6 +1335,10 @@ msgstr "為此售票處新增說明"
 msgid "Add a description for this check-in list"
 msgstr "為此簽到列表添加描述"
 
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/sectionEmptyState.ts:88
+msgid "Add a link starting with https:// below."
+msgstr "請在下方加入以 https:// 開頭的連結。"
+
 #: src/components/forms/QuestionForm/ConditionFields.tsx:50
 msgid "Add a question with options above this one to show it only for certain answers."
 msgstr "在上方新增一個有選項的問題，即可只在特定答案時顯示此問題。"
@@ -1519,7 +1523,7 @@ msgstr "添加產品"
 msgid "Add Product to Category"
 msgstr "將產品添加到類別"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:177
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:181
 #: src/components/routes/event/Questions/AddQuestionMenu.tsx:31
 msgid "Add question"
 msgstr "新增問題"
@@ -1529,8 +1533,8 @@ msgstr "新增問題"
 msgid "Add reader"
 msgstr "新增讀卡機"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:220
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:227
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:222
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:229
 msgid "Add section"
 msgstr "新增區塊"
 
@@ -2113,15 +2117,15 @@ msgstr "一直發售"
 msgid "Always shown"
 msgstr "一律顯示"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:82
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:86
 msgid "Always shown. Move it to change where your events list appears."
 msgstr "始終顯示。移動它以更改活動列表的顯示位置。"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:97
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:101
 msgid "Always shown. Move it to change where your tickets appear."
 msgstr "一律顯示。移動它可更改門票的顯示位置。"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:96
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:100
 msgid "Always shown. On large screens tickets sit beside your page content; move it to change where they appear on phones and tablets."
 msgstr "一律顯示。在大螢幕上，門票會顯示在頁面內容旁邊；移動它可調整門票在手機和平板電腦上的位置。"
 
@@ -2185,6 +2189,10 @@ msgstr "檢查導出狀態時發生錯誤。"
 msgid "An error occurred while loading the page"
 msgstr "加載頁面時出現錯誤"
 
+#: src/utilites/homepageSections.ts:66
+msgid "An eye-catching banner with a button, e.g. to tickets sold on another site."
+msgstr "附按鈕的醒目橫幅，例如連結至其他網站發售的門票。"
+
 #: src/ee/seating/components/SeatMapDesigner/problems.ts:38
 msgid "An item in {0} is missing its name"
 msgstr "{0} 中有一項缺少名稱"
@@ -2246,11 +2254,11 @@ msgstr "公告"
 msgid "Anonymize"
 msgstr "匿名化"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:199
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:203
 msgid "Answer"
 msgstr "答案"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:202
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:206
 msgid "Answer {number}"
 msgstr "答案 {number}"
 
@@ -3452,6 +3460,7 @@ msgid "Button"
 msgstr "按鈕"
 
 #: src/components/routes/admin/Announcements/index.tsx:455
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:401
 msgid "Button label"
 msgstr "按鈕文字"
 
@@ -6614,7 +6623,7 @@ msgstr "飲食需求"
 msgid "Different location"
 msgstr "不同地點"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:84
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:88
 msgid "Directly below Events, it's a Past tab on the events list. Anywhere else, it shows your most recent past events."
 msgstr "緊接在「活動」下方時，它是活動列表中的「往期」分頁。放在其他位置時，會顯示您最近的往期活動。"
 
@@ -6881,16 +6890,16 @@ msgstr "拖動手柄以排序。將名字拖到時間表上即可安排時間。
 msgid "Drag to draw a stage. Change it to a bar, dance floor, entrance, pillar or wall on the right."
 msgstr "拖曳繪製舞台。在右側將其更改為吧枱、舞池、入口、柱子或牆。"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:293
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:295
 #: src/components/routes/event/Lineup/PeopleRail.tsx:140
 msgid "Drag to reorder {label}"
 msgstr "拖曳以重新排序 {label}"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:181
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:183
 msgid "Drag to reorder. Hidden sections stay saved but don't show on your organizer page."
 msgstr "拖曳以重新排序。隱藏的區塊會保留，但不會顯示在您的主辦方頁面上。"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:180
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:182
 msgid "Drag to reorder. Sections marked Empty appear on your event page once they have content."
 msgstr "拖曳以重新排序。標記為「空」的分區在有內容後會顯示在活動頁面上。"
 
@@ -6989,7 +6998,7 @@ msgstr "例如 180（3小時）"
 msgid "e.g. Founder at Acme, or Berlin techno"
 msgstr "例如：Acme 創辦人，或柏林 Techno"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:152
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:156
 msgid "e.g. Is there parking?"
 msgstr "例如：有泊車位嗎？"
 
@@ -7199,7 +7208,7 @@ msgstr "編輯詳情"
 msgid "Edit fee"
 msgstr "編輯費用"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:344
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:346
 msgid "Edit in Tickets & Products"
 msgstr "在「票券與產品」中編輯"
 
@@ -7207,11 +7216,11 @@ msgstr "在「票券與產品」中編輯"
 msgid "Edit individual seats"
 msgstr "編輯單個座位"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:72
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:76
 msgid "Edit it in Event Settings"
 msgstr "在活動設定中編輯"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:76
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:80
 msgid "Edit it in Settings"
 msgstr "在設定中編輯"
 
@@ -7504,7 +7513,7 @@ msgid "Emoji is required for modals"
 msgstr "彈窗必須設定表情符號"
 
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:77
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:303
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:305
 msgid "Empty"
 msgstr "空"
 
@@ -7623,7 +7632,7 @@ msgstr "英語"
 msgid "Enter a capacity value or choose unlimited."
 msgstr "請輸入容量數值或選擇不限。"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:378
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:455
 msgid "Enter a full link starting with https://"
 msgstr "請輸入以 https:// 開頭的完整連結"
 
@@ -8066,7 +8075,7 @@ msgstr "活動已更新"
 msgid "Events"
 msgstr "活動"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:306
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:308
 msgid "Events are always shown"
 msgstr "活動始終顯示"
 
@@ -8725,6 +8734,10 @@ msgstr "功能開關"
 msgid "Featured"
 msgstr "特邀"
 
+#: src/utilites/homepageSections.ts:49
+msgid "Featured link"
+msgstr "精選連結"
+
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:105
 msgid "Features"
 msgstr "功能"
@@ -9273,7 +9286,9 @@ msgstr "開始使用"
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:74
 #: src/components/common/WidgetEditor/editorSettings.ts:15
 #: src/components/common/WidgetEditor/WidgetPreview.tsx:175
+#: src/components/layouts/EventHomepage/Sections/FeaturedLinkSection.tsx:34
 #: src/components/layouts/OrganizerEventsWidget/index.tsx:57
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:402
 msgid "Get tickets"
 msgstr "購票"
 
@@ -9481,7 +9496,7 @@ msgstr "有促銷代碼嗎？"
 msgid "Head"
 msgstr "主家席"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:351
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:353
 msgid "Heading"
 msgstr "標題"
 
@@ -9597,7 +9612,7 @@ msgstr "結賬時隱藏"
 msgid "Hidden at checkout. Only your team can see and fill in this question."
 msgstr "結賬時隱藏。只有您的團隊可以查看和填寫此問題。"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:87
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:91
 msgid "Hidden automatically when empty."
 msgstr "內容為空時自動隱藏。"
 
@@ -9637,7 +9652,7 @@ msgstr "隱藏"
 msgid "Hide \"Have a promo code?\""
 msgstr "隱藏「有促銷代碼嗎？」"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:312
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:314
 msgid "Hide {label}"
 msgstr "隱藏 {label}"
 
@@ -9699,7 +9714,7 @@ msgstr "除非用户有適用的促銷代碼，否則隱藏產品"
 msgid "Hide product when sold out"
 msgstr "售罄時隱藏產品"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:306
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:308
 msgid "Hide section"
 msgstr "隱藏區塊"
 
@@ -10881,7 +10896,7 @@ msgstr "陣容與時間表"
 msgid "Lineup & Schedule"
 msgstr "陣容與時間表"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:87
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:91
 msgid "Lineup & Schedule page"
 msgstr "陣容與排程頁面"
 
@@ -10892,6 +10907,10 @@ msgstr "陣容和排程在活動頁面上已隱藏，因此小工具無法顯示
 #: src/components/common/WidgetEditor/sectionAvailability.ts:37
 msgid "Lineup is hidden on your event page, so the widget can't show it."
 msgstr "陣容在活動頁面上已隱藏，因此小工具無法顯示。"
+
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:410
+msgid "Link"
+msgstr "連結"
 
 #: src/components/routes/event/Lineup/ProfileLinksField.tsx:39
 msgid "Link {linkNumber}"
@@ -11098,7 +11117,7 @@ msgstr "標誌將顯示於頁首"
 msgid "Logo will be displayed on the ticket"
 msgstr "標誌將顯示在門票上"
 
-#: src/utilites/homepageSections.ts:62
+#: src/utilites/homepageSections.ts:64
 msgid "Logos of your sponsors and partners, with links."
 msgstr "您的贊助商及合作夥伴的標誌，附連結。"
 
@@ -11219,7 +11238,7 @@ msgstr "管理訂單"
 msgid "Manage payment and invoicing settings for this event."
 msgstr "管理此活動的支付和發票設置。"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:87
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:91
 msgid "Manage people, stages and times on the"
 msgstr "管理人員、舞台及時間，請前往"
 
@@ -11626,7 +11645,7 @@ msgstr "已取消移動。{label} 已回到原來位置。"
 
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:202
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:603
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:143
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:147
 msgid "Move down"
 msgstr "下移"
 
@@ -11634,7 +11653,7 @@ msgstr "下移"
 msgid "Move its seats to another band first"
 msgstr "請先將其座位移到其他價位區"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:262
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:266
 msgid "Move left"
 msgstr "向左移"
 
@@ -11648,7 +11667,7 @@ msgstr "移至區域"
 
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:195
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:595
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:140
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:144
 msgid "Move up"
 msgstr "上移"
 
@@ -12719,7 +12738,7 @@ msgstr "未分享"
 msgid "Not shown to buyers."
 msgstr "不會向買家顯示。"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:329
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:331
 msgid "Not shown yet."
 msgstr "尚未顯示。"
 
@@ -13963,7 +13982,7 @@ msgstr "過往發票"
 msgid "Paste"
 msgstr "貼上"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:224
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:228
 msgid "Paste a YouTube or Vimeo link"
 msgstr "貼上 YouTube 或 Vimeo 連結"
 
@@ -15124,8 +15143,8 @@ msgstr "此日期數量"
 msgid "Question"
 msgstr "問題"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:139
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:156
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:143
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:160
 msgid "Question {number}"
 msgstr "問題 {number}"
 
@@ -15167,7 +15186,7 @@ msgstr "問題"
 msgid "Questions & Answers"
 msgstr "問與答"
 
-#: src/utilites/homepageSections.ts:58
+#: src/utilites/homepageSections.ts:60
 msgid "Questions and answers people can expand."
 msgstr "可展開查看的問與答。"
 
@@ -15635,6 +15654,10 @@ msgstr "移除 Hi.Events 品牌"
 msgid "Remove Hi.Events branding from everything your attendees see, and put your own logo in their emails."
 msgstr "從參加者看到的所有內容中移除 Hi.Events 品牌，並在他們的電郵中使用您自己的標誌。"
 
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:373
+msgid "Remove image"
+msgstr "移除圖片"
+
 #: src/components/routes/settings/ApiKeys/index.tsx:82
 msgid "Remove key"
 msgstr "移除金鑰"
@@ -15663,7 +15686,7 @@ msgstr "移除覆寫"
 msgid "Remove overrides for this date"
 msgstr "移除此日期的覆寫設定"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:265
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:269
 msgid "Remove photo"
 msgstr "移除相片"
 
@@ -15671,7 +15694,7 @@ msgstr "移除相片"
 msgid "Remove photo {position}"
 msgstr "移除第 {position} 張相片"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:146
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:150
 msgid "Remove question"
 msgstr "移除問題"
 
@@ -15683,7 +15706,7 @@ msgstr "移除座位 {0}"
 msgid "Remove seat map"
 msgstr "移除座位圖"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:370
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:372
 msgid "Remove section"
 msgstr "移除區塊"
 
@@ -15691,7 +15714,7 @@ msgstr "移除區塊"
 msgid "Remove sold out dates and times from the event page entirely. When disabled, they remain visible and are labelled as sold out."
 msgstr "從活動頁面完全移除已售罄的日期和時間。停用時，它們仍然可見並標示為已售罄。"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:323
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:327
 msgid "Remove sponsor"
 msgstr "移除贊助商"
 
@@ -16945,7 +16968,7 @@ msgstr "分區"
 msgid "Section name"
 msgstr "分區名稱"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:318
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:320
 msgid "Section settings for {label}"
 msgstr "{label} 的區塊設定"
 
@@ -17627,7 +17650,7 @@ msgstr "簡短回答"
 msgid "Show"
 msgstr "顯示"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:312
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:314
 msgid "Show {label}"
 msgstr "顯示 {label}"
 
@@ -17721,7 +17744,7 @@ msgstr "在活動日期上顯示餘下容量"
 msgid "Show remaining capacity to buyers"
 msgstr "向買家顯示餘下容量"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:306
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:308
 msgid "Show section"
 msgstr "顯示區塊"
 
@@ -17806,7 +17829,7 @@ msgstr "顯示在問題下方。可用於說明、條款或補充資料。"
 msgid "Shows remaining"
 msgstr "顯示餘下數量"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:89
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:93
 msgid "Shows the venue and a map. Hidden automatically for online events."
 msgstr "顯示場地及地圖。網上活動會自動隱藏。"
 
@@ -17814,23 +17837,23 @@ msgstr "顯示場地及地圖。網上活動會自動隱藏。"
 msgid "Shows tickets"
 msgstr "顯示門票"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:93
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:97
 msgid "Shows up to three of your other upcoming events. Hidden automatically when there are none."
 msgstr "最多顯示您的三場其他即將舉行的活動。沒有時會自動隱藏。"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:72
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:76
 msgid "Shows your event description."
 msgstr "顯示你的活動描述。"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:75
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:79
 msgid "Shows your organizer description. Placed above every other section, it appears in your profile card."
 msgstr "顯示您的主辦方簡介。放在所有其他區塊之上時，會顯示在您的個人資料卡中。"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:91
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:95
 msgid "Shows your organizer profile with a contact button."
 msgstr "顯示你的主辦方資料及聯絡按鈕。"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:80
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:84
 msgid "Shows your social links and a contact button. Placed above every other section, it appears in your profile card."
 msgstr "顯示您的社交連結及聯絡按鈕。放在所有其他區塊之上時，會顯示在您的個人資料卡中。"
 
@@ -18332,7 +18355,7 @@ msgstr "按日子、區域或門票類型分拆簽到。將連結分享給工作
 msgid "Split door sales by entrance, date, or ticket type. You'll get a link and a PIN to share with staff — no account needed on their end."
 msgstr "按入口、日期或票種拆分門口銷售。你會獲得連結和 PIN 碼分享給工作人員，他們無需帳戶。"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:317
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:321
 msgid "Sponsor name"
 msgstr "贊助商名稱"
 
@@ -19249,7 +19272,8 @@ msgid "Test sign-in"
 msgstr "測試登入"
 
 #: src/components/common/WidgetEditor/AppearancePanel.tsx:83
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:55
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:57
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:393
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:99
 #: src/utilites/homepageSections.ts:39
 msgid "Text"
@@ -19272,7 +19296,7 @@ msgstr "感謝您的訂閱。Stripe 確認付款後，品牌更改即會生效�
 msgid "Thanks,"
 msgstr "多謝，"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:225
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:229
 msgid "That doesn't look like a YouTube or Vimeo video link"
 msgstr "這看來不是 YouTube 或 Vimeo 影片連結"
 
@@ -19775,7 +19799,7 @@ msgstr "此帳戶已計劃刪除"
 msgid "This account is scheduled for deletion on <0>{scheduledDate}</0>"
 msgstr "此帳戶已計劃於 <0>{scheduledDate}</0> 刪除"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:203
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:207
 msgid "This answer is too long. Shorten it before saving."
 msgstr "此答案太長，請縮短後再儲存。"
 
@@ -20351,7 +20375,7 @@ msgstr "門票重新發送成功"
 msgid "Ticket sales have ended for this event"
 msgstr "此活動的售票已結束"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:343
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:345
 msgid "Ticket titles come from your product categories."
 msgstr "票券標題來自你的產品分類。"
 
@@ -20401,7 +20425,7 @@ msgstr "門票及其他 {extraSections} 項"
 msgid "Tickets and products"
 msgstr "門票和產品"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:306
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:308
 msgid "Tickets are always shown"
 msgstr "門票一律顯示"
 
@@ -21257,7 +21281,7 @@ msgstr "每張訂單最多 {max} 件"
 msgid "up to {perDateAllocation} per date"
 msgstr "每個日期最多 {perDateAllocation}"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:288
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:292
 msgid "Up to 40 photos, at least 400 × 300px. The first one is shown largest."
 msgstr "最多 40 張相片，尺寸至少 400 × 300px。第一張顯示最大。"
 
@@ -21368,6 +21392,10 @@ msgstr "上載封面圖片即可將其用作背景。"
 msgid "Upload a logo for your organizer"
 msgstr "上傳主辦單位的標誌"
 
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:389
+msgid "Upload an image (optional)"
+msgstr "上載圖片（可選）"
+
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:112
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:171
 msgid "Upload Image"
@@ -21377,7 +21405,7 @@ msgstr "上傳圖片"
 msgid "Upload some photos below."
 msgstr "請在下方上載一些相片。"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:343
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:347
 msgid "Upload sponsor logos"
 msgstr "上載贊助商標誌"
 
@@ -21436,8 +21464,9 @@ msgstr "使用 <0>Liquid 模板</0> 個性化您的郵件"
 msgid "Use a different account"
 msgstr "使用其他帳戶"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:278
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:337
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:282
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:341
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:382
 #: src/components/routes/event/Lineup/ProfileImagesField.tsx:136
 msgid "Use a JPG, PNG or WebP image under 5MB."
 msgstr "請使用小於 5MB 的 JPG、PNG 或 WebP 圖片。"
@@ -21768,7 +21797,7 @@ msgstr "透過 {providerName}"
 msgid "Video"
 msgstr "影片"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:220
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:224
 msgid "Video link"
 msgstr "影片連結"
 
@@ -22779,11 +22808,11 @@ msgstr "您處於離線狀態"
 msgid "You belong to more than one account. Choose where you'd like to go."
 msgstr "您屬於多個帳戶。請選擇要前往的帳戶。"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:218
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:220
 msgid "You can add up to {MAX_SECTIONS} sections."
 msgstr "您最多可新增 {MAX_SECTIONS} 個區塊。"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:299
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:303
 msgid "You can add up to {MAX_SPONSORS} sponsors."
 msgstr "您最多可新增 {MAX_SPONSORS} 個贊助商。"
 
@@ -23062,7 +23091,7 @@ msgstr "您已以 {0} 身份登入"
 msgid "You're unsubscribed"
 msgstr "你已取消訂閱"
 
-#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:331
+#: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:335
 msgid "You've added the maximum of {MAX_SPONSORS} sponsors."
 msgstr "您已達到 {MAX_SPONSORS} 個贊助商的上限。"
 

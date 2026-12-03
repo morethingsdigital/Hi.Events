@@ -121,12 +121,23 @@ class HomepageSectionsSanitizer
                 ->unique()
                 ->values()
                 ->all()],
+            HomepageSectionType::FEATURED_LINK => [
+                'body' => $this->html($section['body'] ?? null),
+                'link_url' => $this->httpsUrl($section['link_url'] ?? null),
+                'link_label' => $this->plainText($section['link_label'] ?? null),
+                'image_ids' => collect($section['image_ids'] ?? [])
+                    ->map(fn ($id) => (int) $id)
+                    ->filter(fn (int $id) => in_array($id, $galleryImageIds, true))
+                    ->take(1)
+                    ->values()
+                    ->all(),
+            ],
             HomepageSectionType::SPONSORS => ['sponsors' => collect($section['sponsors'] ?? [])
                 ->filter(fn (array $sponsor) => in_array((int) ($sponsor['image_id'] ?? 0), $sponsorImageIds, true))
                 ->map(fn (array $sponsor) => array_filter([
                     'image_id' => (int) $sponsor['image_id'],
                     'name' => $this->plainText($sponsor['name'] ?? null),
-                    'url' => isset($sponsor['url']) && str_starts_with(trim($sponsor['url']), 'https://') ? trim($sponsor['url']) : null,
+                    'url' => $this->httpsUrl($sponsor['url'] ?? null),
                 ], static fn ($value) => $value !== null))
                 ->values()
                 ->all()],
@@ -147,6 +158,13 @@ class HomepageSectionsSanitizer
             ])
             ->map(fn (ImageDomainObject $image) => $image->getId())
             ->all();
+    }
+
+    private function httpsUrl(?string $value): ?string
+    {
+        $url = trim((string) $value);
+
+        return str_starts_with($url, 'https://') ? $url : null;
     }
 
     private function plainText(?string $value): ?string

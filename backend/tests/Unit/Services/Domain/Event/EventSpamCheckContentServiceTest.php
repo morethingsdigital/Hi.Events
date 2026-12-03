@@ -326,6 +326,7 @@ class EventSpamCheckContentServiceTest extends TestCase
                     ['id' => 'events', 'type' => 'EVENTS', 'enabled' => true],
                     ['id' => 'a', 'type' => 'TEXT', 'heading' => 'Our story', 'body' => '<p>Since 2010</p>'],
                     ['id' => 'v', 'type' => 'VIDEO', 'video_url' => 'https://youtu.be/abcdefgh'],
+                    ['id' => 'l', 'type' => 'FEATURED_LINK', 'link_label' => 'Tickets at Eventim', 'link_url' => 'https://www.eventim.de/event/x'],
                 ])));
 
         $content = $this->service->buildForEvent($event)->supplementaryContent;
@@ -333,6 +334,7 @@ class EventSpamCheckContentServiceTest extends TestCase
         $this->assertSame('Our story', $content['organizer homepage section 2 heading']);
         $this->assertSame('<p>Since 2010</p>', $content['organizer homepage section 2 body']);
         $this->assertSame('https://youtu.be/abcdefgh', $content['organizer homepage section 3 video']);
+        $this->assertSame('Tickets at Eventim https://www.eventim.de/event/x', $content['organizer homepage section 4 link']);
     }
 
     public function test_all_html_covers_description_and_supplementary_content(): void
